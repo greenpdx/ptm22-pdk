@@ -1,0 +1,85 @@
+# ptm22's LVS deck, for KLayout. Made by tools/make.py from tools/rules.py.
+#   klayout -b -r ptm22.lvs -rd input=<gds> -rd schematic=<spice> -rd report=<lvsdb>
+source($input)
+schematic($schematic)
+report_lvs($report)
+deep
+
+nwell = input(1, 0)
+diff = input(2, 0)
+nimp = input(3, 0)
+pimp = input(4, 0)
+poly = input(5, 0)
+cont = input(6, 0)
+m1 = input(10, 0) + input(10, 2)
+m2 = input(12, 0) + input(12, 2)
+m3 = input(14, 0) + input(14, 2)
+m4 = input(16, 0) + input(16, 2)
+m5 = input(18, 0) + input(18, 2)
+m6 = input(20, 0) + input(20, 2)
+m7 = input(22, 0) + input(22, 2)
+m8 = input(24, 0) + input(24, 2)
+v1 = input(11, 0)
+v2 = input(13, 0)
+v3 = input(15, 0)
+v4 = input(17, 0)
+v5 = input(19, 0)
+v6 = input(21, 0)
+v7 = input(23, 0)
+m1_text = labels(10, 5)
+bulk = polygon_layer
+
+pdiff = diff & pimp
+ndiff = diff & nimp
+pgate = (pdiff & poly) & nwell
+ngate = (ndiff & poly).not(nwell)
+psd = (pdiff & nwell) - pgate
+nsd = ndiff.not(nwell) - ngate
+ntap = ndiff & nwell
+ptap = pdiff.not(nwell)
+# n+ diffusion with no gate: an antenna diode to the substrate.
+ndio = nsd.not_interacting(ngate)
+
+extract_devices(mos4("ptm22_pfet"), { "SD" => psd, "G" => pgate, "W" => nwell, "tS" => psd, "tD" => psd, "tG" => poly, "tW" => nwell })
+extract_devices(mos4("ptm22_nfet"), { "SD" => nsd, "G" => ngate, "W" => bulk, "tS" => nsd, "tD" => nsd, "tG" => poly, "tW" => bulk })
+extract_devices(diode("ptm22_ndiode"), { "P" => ndio, "N" => ndio, "tA" => bulk, "tC" => ndio })
+
+connect(psd, cont)
+connect(nsd, cont)
+connect(ntap, cont)
+connect(ptap, cont)
+connect(ndio, cont)
+connect(poly, cont)
+connect(cont, m1)
+connect(m1, v1)
+connect(v1, m2)
+connect(m2, v2)
+connect(v2, m3)
+connect(m3, v3)
+connect(v3, m4)
+connect(m4, v4)
+connect(v4, m5)
+connect(m5, v5)
+connect(v5, m6)
+connect(m6, v6)
+connect(v6, m7)
+connect(m7, v7)
+connect(v7, m8)
+connect(m1, m1_text)
+connect(nwell, ntap)
+connect_global(bulk, "VSS")
+connect_global(ptap, "VSS")
+# The rails, joined to the well and the substrate as the row's taps join them.
+vdd_rail = m1.interacting(m1_text.texts("VDD"))
+vss_rail = m1.interacting(m1_text.texts("VSS"))
+connect(vdd_rail, m1)
+connect(nwell, vdd_rail)
+connect(vss_rail, m1)
+connect_global(vss_rail, "VSS")
+
+# Fingers side by side are one transistor, in both. A cell of no
+# devices (a fill, the tap) is kept: its rails are its pins.
+netlist.make_top_level_pins
+netlist.combine_devices
+schematic.combine_devices
+puts(compare ? "LVS match" : "LVS mismatch")

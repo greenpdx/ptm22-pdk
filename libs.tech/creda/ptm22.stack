@@ -1,0 +1,26 @@
+# ptm22's stack: where each layer sits and how thick it is, in microns
+# above the substrate. Made by tools/make.py from tools/rules.py.
+#
+# The layer the standard cells mark their box with: BOUNDARY.
+cell-area 100/0
+
+# layer   bottom   thickness
+1/0      -0.3     0.3       # NWELL
+2/0      0.0      0.04      # DIFF
+5/0      0.045    0.05      # POLY
+6/0      0.04     0.08      # CONT
+10/0      0.12     0.06      # M1
+11/0      0.18     0.06      # V1
+12/0      0.24     0.06      # M2
+13/0      0.3      0.06      # V2
+14/0      0.36     0.06      # M3
+15/0      0.42     0.08      # V3
+16/0      0.5      0.12      # M4
+17/0      0.62     0.1       # V4
+18/0      0.72     0.12      # M5
+19/0      0.84     0.1       # V5
+20/0      0.94     0.12      # M6
+21/0      1.06     0.4       # V6
+22/0      1.46     0.72      # M7
+23/0      2.18     0.5       # V7
+24/0      2.68     0.72      # M8

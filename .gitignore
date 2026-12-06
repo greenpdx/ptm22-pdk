@@ -1,0 +1,5 @@
+build/
+__pycache__/
+# PTM's model cards, and the corner file made from them: get them from PTM (see README.md).
+models/*.pm
+libs.tech/ngspice/ptm22.lib

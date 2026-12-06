@@ -1,0 +1,658 @@
+* ptm22_sc: ptm22's standard cells, transistor netlists. Made by tools/cells.py.
+* Devices ptm22_nfet and ptm22_pfet: .lib ptm22.lib tt (or ss, ff).
+* ptm22_ndiode: an antenna diode.
+.model ptm22_ndiode d (is=1e-17 n=1.0)
+.subckt ptm22_sc__inv_1 A Y VDD VSS
+M1 Y A VSS VSS ptm22_nfet w=90n l=22n
+M2 Y A VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__inv_1
+
+.subckt ptm22_sc__buf_1 A X VDD VSS
+M1 an A VSS VSS ptm22_nfet w=90n l=22n
+M2 an A VDD VDD ptm22_pfet w=136n l=22n
+M3 X an VSS VSS ptm22_nfet w=90n l=22n
+M4 X an VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__buf_1
+
+.subckt ptm22_sc__inv_2 A Y VDD VSS
+M1 Y A VSS VSS ptm22_nfet w=90n l=22n
+M2 Y A VSS VSS ptm22_nfet w=90n l=22n
+M3 Y A VDD VDD ptm22_pfet w=136n l=22n
+M4 Y A VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__inv_2
+
+.subckt ptm22_sc__buf_2 A X VDD VSS
+M1 an A VSS VSS ptm22_nfet w=90n l=22n
+M2 an A VDD VDD ptm22_pfet w=136n l=22n
+M3 X an VSS VSS ptm22_nfet w=90n l=22n
+M4 X an VSS VSS ptm22_nfet w=90n l=22n
+M5 X an VDD VDD ptm22_pfet w=136n l=22n
+M6 X an VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__buf_2
+
+.subckt ptm22_sc__inv_4 A Y VDD VSS
+M1 Y A VSS VSS ptm22_nfet w=120n l=22n
+M2 Y A VSS VSS ptm22_nfet w=120n l=22n
+M3 Y A VSS VSS ptm22_nfet w=120n l=22n
+M4 Y A VDD VDD ptm22_pfet w=136n l=22n
+M5 Y A VDD VDD ptm22_pfet w=136n l=22n
+M6 Y A VDD VDD ptm22_pfet w=136n l=22n
+M7 Y A VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__inv_4
+
+.subckt ptm22_sc__buf_4 A X VDD VSS
+M1 an A VSS VSS ptm22_nfet w=90n l=22n
+M2 an A VDD VDD ptm22_pfet w=136n l=22n
+M3 X an VSS VSS ptm22_nfet w=120n l=22n
+M4 X an VSS VSS ptm22_nfet w=120n l=22n
+M5 X an VSS VSS ptm22_nfet w=120n l=22n
+M6 X an VDD VDD ptm22_pfet w=136n l=22n
+M7 X an VDD VDD ptm22_pfet w=136n l=22n
+M8 X an VDD VDD ptm22_pfet w=136n l=22n
+M9 X an VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__buf_4
+
+.subckt ptm22_sc__inv_8 A Y VDD VSS
+M1 Y A VSS VSS ptm22_nfet w=120n l=22n
+M2 Y A VSS VSS ptm22_nfet w=120n l=22n
+M3 Y A VSS VSS ptm22_nfet w=120n l=22n
+M4 Y A VSS VSS ptm22_nfet w=120n l=22n
+M5 Y A VSS VSS ptm22_nfet w=120n l=22n
+M6 Y A VSS VSS ptm22_nfet w=120n l=22n
+M7 Y A VDD VDD ptm22_pfet w=136n l=22n
+M8 Y A VDD VDD ptm22_pfet w=136n l=22n
+M9 Y A VDD VDD ptm22_pfet w=136n l=22n
+M10 Y A VDD VDD ptm22_pfet w=136n l=22n
+M11 Y A VDD VDD ptm22_pfet w=136n l=22n
+M12 Y A VDD VDD ptm22_pfet w=136n l=22n
+M13 Y A VDD VDD ptm22_pfet w=136n l=22n
+M14 Y A VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__inv_8
+
+.subckt ptm22_sc__buf_8 A X VDD VSS
+M1 an A VSS VSS ptm22_nfet w=90n l=22n
+M2 an A VSS VSS ptm22_nfet w=90n l=22n
+M3 an A VDD VDD ptm22_pfet w=136n l=22n
+M4 an A VDD VDD ptm22_pfet w=136n l=22n
+M5 X an VSS VSS ptm22_nfet w=120n l=22n
+M6 X an VSS VSS ptm22_nfet w=120n l=22n
+M7 X an VSS VSS ptm22_nfet w=120n l=22n
+M8 X an VSS VSS ptm22_nfet w=120n l=22n
+M9 X an VSS VSS ptm22_nfet w=120n l=22n
+M10 X an VSS VSS ptm22_nfet w=120n l=22n
+M11 X an VDD VDD ptm22_pfet w=136n l=22n
+M12 X an VDD VDD ptm22_pfet w=136n l=22n
+M13 X an VDD VDD ptm22_pfet w=136n l=22n
+M14 X an VDD VDD ptm22_pfet w=136n l=22n
+M15 X an VDD VDD ptm22_pfet w=136n l=22n
+M16 X an VDD VDD ptm22_pfet w=136n l=22n
+M17 X an VDD VDD ptm22_pfet w=136n l=22n
+M18 X an VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__buf_8
+
+.subckt ptm22_sc__clkbuf_1 A X VDD VSS
+M1 an A VSS VSS ptm22_nfet w=90n l=22n
+M2 an A VDD VDD ptm22_pfet w=136n l=22n
+M3 X an VSS VSS ptm22_nfet w=90n l=22n
+M4 X an VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__clkbuf_1
+
+.subckt ptm22_sc__clkbuf_4 A X VDD VSS
+M1 an A VSS VSS ptm22_nfet w=90n l=22n
+M2 an A VDD VDD ptm22_pfet w=136n l=22n
+M3 X an VSS VSS ptm22_nfet w=120n l=22n
+M4 X an VSS VSS ptm22_nfet w=120n l=22n
+M5 X an VSS VSS ptm22_nfet w=120n l=22n
+M6 X an VDD VDD ptm22_pfet w=136n l=22n
+M7 X an VDD VDD ptm22_pfet w=136n l=22n
+M8 X an VDD VDD ptm22_pfet w=136n l=22n
+M9 X an VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__clkbuf_4
+
+.subckt ptm22_sc__nand2_1 A B Y VDD VSS
+M1 Y A n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 B VSS VSS ptm22_nfet w=136n l=22n
+M3 Y A VDD VDD ptm22_pfet w=136n l=22n
+M4 Y B VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__nand2_1
+
+.subckt ptm22_sc__nand2_2 A B Y VDD VSS
+M1 Y A n1 VSS ptm22_nfet w=120n l=22n
+M2 Y A n1 VSS ptm22_nfet w=120n l=22n
+M3 Y A n1 VSS ptm22_nfet w=120n l=22n
+M4 n1 B VSS VSS ptm22_nfet w=120n l=22n
+M5 n1 B VSS VSS ptm22_nfet w=120n l=22n
+M6 n1 B VSS VSS ptm22_nfet w=120n l=22n
+M7 Y A VDD VDD ptm22_pfet w=136n l=22n
+M8 Y A VDD VDD ptm22_pfet w=136n l=22n
+M9 Y B VDD VDD ptm22_pfet w=136n l=22n
+M10 Y B VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__nand2_2
+
+.subckt ptm22_sc__nand3_1 A B C Y VDD VSS
+M1 Y A n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 B n2 VSS ptm22_nfet w=136n l=22n
+M3 n2 C VSS VSS ptm22_nfet w=136n l=22n
+M4 Y A VDD VDD ptm22_pfet w=136n l=22n
+M5 Y B VDD VDD ptm22_pfet w=136n l=22n
+M6 Y C VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__nand3_1
+
+.subckt ptm22_sc__nor2_1 A B Y VDD VSS
+M1 Y A VSS VSS ptm22_nfet w=90n l=22n
+M2 Y B VSS VSS ptm22_nfet w=90n l=22n
+M3 Y A n1 VDD ptm22_pfet w=136n l=22n
+M4 n1 B VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__nor2_1
+
+.subckt ptm22_sc__nor2_2 A B Y VDD VSS
+M1 Y A VSS VSS ptm22_nfet w=90n l=22n
+M2 Y A VSS VSS ptm22_nfet w=90n l=22n
+M3 Y B VSS VSS ptm22_nfet w=90n l=22n
+M4 Y B VSS VSS ptm22_nfet w=90n l=22n
+M5 Y A n1 VDD ptm22_pfet w=136n l=22n
+M6 Y A n1 VDD ptm22_pfet w=136n l=22n
+M7 Y A n1 VDD ptm22_pfet w=136n l=22n
+M8 Y A n1 VDD ptm22_pfet w=136n l=22n
+M9 n1 B VDD VDD ptm22_pfet w=136n l=22n
+M10 n1 B VDD VDD ptm22_pfet w=136n l=22n
+M11 n1 B VDD VDD ptm22_pfet w=136n l=22n
+M12 n1 B VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__nor2_2
+
+.subckt ptm22_sc__nor3_1 A B C Y VDD VSS
+M1 Y A VSS VSS ptm22_nfet w=90n l=22n
+M2 Y B VSS VSS ptm22_nfet w=90n l=22n
+M3 Y C VSS VSS ptm22_nfet w=90n l=22n
+M4 Y A n1 VDD ptm22_pfet w=136n l=22n
+M5 n1 B n2 VDD ptm22_pfet w=136n l=22n
+M6 n2 C VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__nor3_1
+
+.subckt ptm22_sc__aoi21_1 A1 A2 B1 Y VDD VSS
+M1 Y A1 n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 A2 VSS VSS ptm22_nfet w=136n l=22n
+M3 Y B1 VSS VSS ptm22_nfet w=90n l=22n
+M4 Y A1 n2 VDD ptm22_pfet w=136n l=22n
+M5 Y A2 n2 VDD ptm22_pfet w=136n l=22n
+M6 n2 B1 VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__aoi21_1
+
+.subckt ptm22_sc__aoi22_1 A1 A2 B1 B2 Y VDD VSS
+M1 Y A1 n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 A2 VSS VSS ptm22_nfet w=136n l=22n
+M3 Y B1 n2 VSS ptm22_nfet w=136n l=22n
+M4 n2 B2 VSS VSS ptm22_nfet w=136n l=22n
+M5 Y A1 n3 VDD ptm22_pfet w=136n l=22n
+M6 Y A2 n3 VDD ptm22_pfet w=136n l=22n
+M7 n3 B1 VDD VDD ptm22_pfet w=136n l=22n
+M8 n3 B2 VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__aoi22_1
+
+.subckt ptm22_sc__oai21_1 A1 A2 B1 Y VDD VSS
+M1 Y A1 n1 VSS ptm22_nfet w=136n l=22n
+M2 Y A2 n1 VSS ptm22_nfet w=136n l=22n
+M3 n1 B1 VSS VSS ptm22_nfet w=136n l=22n
+M4 Y A1 n2 VDD ptm22_pfet w=136n l=22n
+M5 n2 A2 VDD VDD ptm22_pfet w=136n l=22n
+M6 Y B1 VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__oai21_1
+
+.subckt ptm22_sc__oai22_1 A1 A2 B1 B2 Y VDD VSS
+M1 Y A1 n1 VSS ptm22_nfet w=136n l=22n
+M2 Y A2 n1 VSS ptm22_nfet w=136n l=22n
+M3 n1 B1 VSS VSS ptm22_nfet w=136n l=22n
+M4 n1 B2 VSS VSS ptm22_nfet w=136n l=22n
+M5 Y A1 n2 VDD ptm22_pfet w=136n l=22n
+M6 n2 A2 VDD VDD ptm22_pfet w=136n l=22n
+M7 Y B1 n3 VDD ptm22_pfet w=136n l=22n
+M8 n3 B2 VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__oai22_1
+
+.subckt ptm22_sc__nand4_1 A B C D Y VDD VSS
+M1 Y A n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 B n2 VSS ptm22_nfet w=136n l=22n
+M3 n2 C n3 VSS ptm22_nfet w=136n l=22n
+M4 n3 D VSS VSS ptm22_nfet w=136n l=22n
+M5 Y A VDD VDD ptm22_pfet w=136n l=22n
+M6 Y B VDD VDD ptm22_pfet w=136n l=22n
+M7 Y C VDD VDD ptm22_pfet w=136n l=22n
+M8 Y D VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__nand4_1
+
+.subckt ptm22_sc__nor4_1 A B C D Y VDD VSS
+M1 Y A VSS VSS ptm22_nfet w=90n l=22n
+M2 Y B VSS VSS ptm22_nfet w=90n l=22n
+M3 Y C VSS VSS ptm22_nfet w=90n l=22n
+M4 Y D VSS VSS ptm22_nfet w=90n l=22n
+M5 Y A n1 VDD ptm22_pfet w=136n l=22n
+M6 n1 B n2 VDD ptm22_pfet w=136n l=22n
+M7 n2 C n3 VDD ptm22_pfet w=136n l=22n
+M8 n3 D VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__nor4_1
+
+.subckt ptm22_sc__aoi211_1 A1 A2 B1 C1 Y VDD VSS
+M1 Y A1 n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 A2 VSS VSS ptm22_nfet w=136n l=22n
+M3 Y B1 VSS VSS ptm22_nfet w=90n l=22n
+M4 Y C1 VSS VSS ptm22_nfet w=90n l=22n
+M5 Y A1 n2 VDD ptm22_pfet w=136n l=22n
+M6 Y A2 n2 VDD ptm22_pfet w=136n l=22n
+M7 n2 B1 n3 VDD ptm22_pfet w=136n l=22n
+M8 n3 C1 VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__aoi211_1
+
+.subckt ptm22_sc__aoi221_1 A1 A2 B1 B2 C1 Y VDD VSS
+M1 Y A1 n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 A2 VSS VSS ptm22_nfet w=136n l=22n
+M3 Y B1 n2 VSS ptm22_nfet w=136n l=22n
+M4 n2 B2 VSS VSS ptm22_nfet w=136n l=22n
+M5 Y C1 VSS VSS ptm22_nfet w=90n l=22n
+M6 Y A1 n3 VDD ptm22_pfet w=136n l=22n
+M7 Y A2 n3 VDD ptm22_pfet w=136n l=22n
+M8 n3 B1 n4 VDD ptm22_pfet w=136n l=22n
+M9 n3 B2 n4 VDD ptm22_pfet w=136n l=22n
+M10 n4 C1 VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__aoi221_1
+
+.subckt ptm22_sc__aoi222_1 A1 A2 B1 B2 C1 C2 Y VDD VSS
+M1 Y A1 n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 A2 VSS VSS ptm22_nfet w=136n l=22n
+M3 Y B1 n2 VSS ptm22_nfet w=136n l=22n
+M4 n2 B2 VSS VSS ptm22_nfet w=136n l=22n
+M5 Y C1 n3 VSS ptm22_nfet w=136n l=22n
+M6 n3 C2 VSS VSS ptm22_nfet w=136n l=22n
+M7 Y A1 n4 VDD ptm22_pfet w=136n l=22n
+M8 Y A2 n4 VDD ptm22_pfet w=136n l=22n
+M9 n4 B1 n5 VDD ptm22_pfet w=136n l=22n
+M10 n4 B2 n5 VDD ptm22_pfet w=136n l=22n
+M11 n5 C1 VDD VDD ptm22_pfet w=136n l=22n
+M12 n5 C2 VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__aoi222_1
+
+.subckt ptm22_sc__oai211_1 A1 A2 B1 C1 Y VDD VSS
+M1 Y A1 n1 VSS ptm22_nfet w=136n l=22n
+M2 Y A2 n1 VSS ptm22_nfet w=136n l=22n
+M3 n1 B1 n2 VSS ptm22_nfet w=136n l=22n
+M4 n2 C1 VSS VSS ptm22_nfet w=136n l=22n
+M5 Y A1 n3 VDD ptm22_pfet w=136n l=22n
+M6 n3 A2 VDD VDD ptm22_pfet w=136n l=22n
+M7 Y B1 VDD VDD ptm22_pfet w=136n l=22n
+M8 Y C1 VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__oai211_1
+
+.subckt ptm22_sc__and2_1 A B X VDD VSS
+M1 xn A n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 B VSS VSS ptm22_nfet w=136n l=22n
+M3 xn A VDD VDD ptm22_pfet w=136n l=22n
+M4 xn B VDD VDD ptm22_pfet w=136n l=22n
+M5 X xn VSS VSS ptm22_nfet w=90n l=22n
+M6 X xn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__and2_1
+
+.subckt ptm22_sc__and2_2 A B X VDD VSS
+M1 xn A n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 B VSS VSS ptm22_nfet w=136n l=22n
+M3 xn A VDD VDD ptm22_pfet w=136n l=22n
+M4 xn B VDD VDD ptm22_pfet w=136n l=22n
+M5 X xn VSS VSS ptm22_nfet w=90n l=22n
+M6 X xn VSS VSS ptm22_nfet w=90n l=22n
+M7 X xn VDD VDD ptm22_pfet w=136n l=22n
+M8 X xn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__and2_2
+
+.subckt ptm22_sc__and3_1 A B C X VDD VSS
+M1 xn A n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 B n2 VSS ptm22_nfet w=136n l=22n
+M3 n2 C VSS VSS ptm22_nfet w=136n l=22n
+M4 xn A VDD VDD ptm22_pfet w=136n l=22n
+M5 xn B VDD VDD ptm22_pfet w=136n l=22n
+M6 xn C VDD VDD ptm22_pfet w=136n l=22n
+M7 X xn VSS VSS ptm22_nfet w=90n l=22n
+M8 X xn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__and3_1
+
+.subckt ptm22_sc__or2_1 A B X VDD VSS
+M1 xn A VSS VSS ptm22_nfet w=90n l=22n
+M2 xn B VSS VSS ptm22_nfet w=90n l=22n
+M3 xn A n1 VDD ptm22_pfet w=136n l=22n
+M4 n1 B VDD VDD ptm22_pfet w=136n l=22n
+M5 X xn VSS VSS ptm22_nfet w=90n l=22n
+M6 X xn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__or2_1
+
+.subckt ptm22_sc__or2_2 A B X VDD VSS
+M1 xn A VSS VSS ptm22_nfet w=90n l=22n
+M2 xn B VSS VSS ptm22_nfet w=90n l=22n
+M3 xn A n1 VDD ptm22_pfet w=136n l=22n
+M4 n1 B VDD VDD ptm22_pfet w=136n l=22n
+M5 X xn VSS VSS ptm22_nfet w=90n l=22n
+M6 X xn VSS VSS ptm22_nfet w=90n l=22n
+M7 X xn VDD VDD ptm22_pfet w=136n l=22n
+M8 X xn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__or2_2
+
+.subckt ptm22_sc__or3_1 A B C X VDD VSS
+M1 xn A VSS VSS ptm22_nfet w=90n l=22n
+M2 xn B VSS VSS ptm22_nfet w=90n l=22n
+M3 xn C VSS VSS ptm22_nfet w=90n l=22n
+M4 xn A n1 VDD ptm22_pfet w=136n l=22n
+M5 n1 B n2 VDD ptm22_pfet w=136n l=22n
+M6 n2 C VDD VDD ptm22_pfet w=136n l=22n
+M7 X xn VSS VSS ptm22_nfet w=90n l=22n
+M8 X xn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__or3_1
+
+.subckt ptm22_sc__and4_1 A B C D X VDD VSS
+M1 xn A n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 B n2 VSS ptm22_nfet w=136n l=22n
+M3 n2 C n3 VSS ptm22_nfet w=136n l=22n
+M4 n3 D VSS VSS ptm22_nfet w=136n l=22n
+M5 xn A VDD VDD ptm22_pfet w=136n l=22n
+M6 xn B VDD VDD ptm22_pfet w=136n l=22n
+M7 xn C VDD VDD ptm22_pfet w=136n l=22n
+M8 xn D VDD VDD ptm22_pfet w=136n l=22n
+M9 X xn VSS VSS ptm22_nfet w=90n l=22n
+M10 X xn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__and4_1
+
+.subckt ptm22_sc__or4_1 A B C D X VDD VSS
+M1 xn A VSS VSS ptm22_nfet w=90n l=22n
+M2 xn B VSS VSS ptm22_nfet w=90n l=22n
+M3 xn C VSS VSS ptm22_nfet w=90n l=22n
+M4 xn D VSS VSS ptm22_nfet w=90n l=22n
+M5 xn A n1 VDD ptm22_pfet w=136n l=22n
+M6 n1 B n2 VDD ptm22_pfet w=136n l=22n
+M7 n2 C n3 VDD ptm22_pfet w=136n l=22n
+M8 n3 D VDD VDD ptm22_pfet w=136n l=22n
+M9 X xn VSS VSS ptm22_nfet w=90n l=22n
+M10 X xn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__or4_1
+
+.subckt ptm22_sc__xor2_1 A B Y VDD VSS
+M1 an A VSS VSS ptm22_nfet w=90n l=22n
+M2 an A VDD VDD ptm22_pfet w=136n l=22n
+M3 bn B VSS VSS ptm22_nfet w=90n l=22n
+M4 bn B VDD VDD ptm22_pfet w=136n l=22n
+M5 Y A n1 VSS ptm22_nfet w=136n l=22n
+M6 n1 B VSS VSS ptm22_nfet w=136n l=22n
+M7 Y an n2 VSS ptm22_nfet w=136n l=22n
+M8 n2 bn VSS VSS ptm22_nfet w=136n l=22n
+M9 Y A n3 VDD ptm22_pfet w=136n l=22n
+M10 Y B n3 VDD ptm22_pfet w=136n l=22n
+M11 n3 an VDD VDD ptm22_pfet w=136n l=22n
+M12 n3 bn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__xor2_1
+
+.subckt ptm22_sc__xnor2_1 A B Y VDD VSS
+M1 an A VSS VSS ptm22_nfet w=90n l=22n
+M2 an A VDD VDD ptm22_pfet w=136n l=22n
+M3 bn B VSS VSS ptm22_nfet w=90n l=22n
+M4 bn B VDD VDD ptm22_pfet w=136n l=22n
+M5 Y A n1 VSS ptm22_nfet w=136n l=22n
+M6 n1 bn VSS VSS ptm22_nfet w=136n l=22n
+M7 Y an n2 VSS ptm22_nfet w=136n l=22n
+M8 n2 B VSS VSS ptm22_nfet w=136n l=22n
+M9 Y A n3 VDD ptm22_pfet w=136n l=22n
+M10 Y bn n3 VDD ptm22_pfet w=136n l=22n
+M11 n3 an VDD VDD ptm22_pfet w=136n l=22n
+M12 n3 B VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__xnor2_1
+
+.subckt ptm22_sc__mux2_1 A0 A1 S X VDD VSS
+M1 sn S VSS VSS ptm22_nfet w=90n l=22n
+M2 sn S VDD VDD ptm22_pfet w=136n l=22n
+M3 xn A0 n1 VSS ptm22_nfet w=136n l=22n
+M4 n1 sn VSS VSS ptm22_nfet w=136n l=22n
+M5 xn A1 n2 VSS ptm22_nfet w=136n l=22n
+M6 n2 S VSS VSS ptm22_nfet w=136n l=22n
+M7 xn A0 n3 VDD ptm22_pfet w=136n l=22n
+M8 xn sn n3 VDD ptm22_pfet w=136n l=22n
+M9 n3 A1 VDD VDD ptm22_pfet w=136n l=22n
+M10 n3 S VDD VDD ptm22_pfet w=136n l=22n
+M11 X xn VSS VSS ptm22_nfet w=90n l=22n
+M12 X xn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__mux2_1
+
+.subckt ptm22_sc__mux4_1 A0 A1 A2 A3 S0 S1 X VDD VSS
+M1 s0n S0 VSS VSS ptm22_nfet w=90n l=22n
+M2 s0n S0 VDD VDD ptm22_pfet w=136n l=22n
+M3 s1n S1 VSS VSS ptm22_nfet w=90n l=22n
+M4 s1n S1 VDD VDD ptm22_pfet w=136n l=22n
+M5 y0n A0 n1 VSS ptm22_nfet w=136n l=22n
+M6 n1 s0n VSS VSS ptm22_nfet w=136n l=22n
+M7 y0n A1 n2 VSS ptm22_nfet w=136n l=22n
+M8 n2 S0 VSS VSS ptm22_nfet w=136n l=22n
+M9 y0n A0 n3 VDD ptm22_pfet w=136n l=22n
+M10 y0n s0n n3 VDD ptm22_pfet w=136n l=22n
+M11 n3 A1 VDD VDD ptm22_pfet w=136n l=22n
+M12 n3 S0 VDD VDD ptm22_pfet w=136n l=22n
+M13 y1n A2 n4 VSS ptm22_nfet w=136n l=22n
+M14 n4 s0n VSS VSS ptm22_nfet w=136n l=22n
+M15 y1n A3 n5 VSS ptm22_nfet w=136n l=22n
+M16 n5 S0 VSS VSS ptm22_nfet w=136n l=22n
+M17 y1n A2 n6 VDD ptm22_pfet w=136n l=22n
+M18 y1n s0n n6 VDD ptm22_pfet w=136n l=22n
+M19 n6 A3 VDD VDD ptm22_pfet w=136n l=22n
+M20 n6 S0 VDD VDD ptm22_pfet w=136n l=22n
+M21 X y0n n7 VSS ptm22_nfet w=136n l=22n
+M22 X S1 n7 VSS ptm22_nfet w=136n l=22n
+M23 n7 y1n VSS VSS ptm22_nfet w=136n l=22n
+M24 n7 s1n VSS VSS ptm22_nfet w=136n l=22n
+M25 X y0n n8 VDD ptm22_pfet w=136n l=22n
+M26 n8 S1 VDD VDD ptm22_pfet w=136n l=22n
+M27 X y1n n9 VDD ptm22_pfet w=136n l=22n
+M28 n9 s1n VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__mux4_1
+
+.subckt ptm22_sc__ha_1 A B COUT SUM VDD VSS
+M1 an A VSS VSS ptm22_nfet w=90n l=22n
+M2 an A VDD VDD ptm22_pfet w=136n l=22n
+M3 bn B VSS VSS ptm22_nfet w=90n l=22n
+M4 bn B VDD VDD ptm22_pfet w=136n l=22n
+M5 SUM A n1 VSS ptm22_nfet w=136n l=22n
+M6 n1 B VSS VSS ptm22_nfet w=136n l=22n
+M7 SUM an n2 VSS ptm22_nfet w=136n l=22n
+M8 n2 bn VSS VSS ptm22_nfet w=136n l=22n
+M9 SUM A n3 VDD ptm22_pfet w=136n l=22n
+M10 SUM B n3 VDD ptm22_pfet w=136n l=22n
+M11 n3 an VDD VDD ptm22_pfet w=136n l=22n
+M12 n3 bn VDD VDD ptm22_pfet w=136n l=22n
+M13 cn A n4 VSS ptm22_nfet w=136n l=22n
+M14 n4 B VSS VSS ptm22_nfet w=136n l=22n
+M15 cn A VDD VDD ptm22_pfet w=136n l=22n
+M16 cn B VDD VDD ptm22_pfet w=136n l=22n
+M17 COUT cn VSS VSS ptm22_nfet w=90n l=22n
+M18 COUT cn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__ha_1
+
+.subckt ptm22_sc__fa_1 A B CIN COUT SUM VDD VSS
+M1 con A n1 VSS ptm22_nfet w=136n l=22n
+M2 n1 B VSS VSS ptm22_nfet w=136n l=22n
+M3 con CIN n2 VSS ptm22_nfet w=136n l=22n
+M4 n2 A VSS VSS ptm22_nfet w=136n l=22n
+M5 n2 B VSS VSS ptm22_nfet w=136n l=22n
+M6 con A n3 VDD ptm22_pfet w=136n l=22n
+M7 con B n3 VDD ptm22_pfet w=136n l=22n
+M8 n3 CIN VDD VDD ptm22_pfet w=136n l=22n
+M9 n3 A n4 VDD ptm22_pfet w=136n l=22n
+M10 n4 B VDD VDD ptm22_pfet w=136n l=22n
+M11 sn A n5 VSS ptm22_nfet w=136n l=22n
+M12 n5 B n6 VSS ptm22_nfet w=136n l=22n
+M13 n6 CIN VSS VSS ptm22_nfet w=136n l=22n
+M14 sn A n7 VSS ptm22_nfet w=136n l=22n
+M15 sn B n7 VSS ptm22_nfet w=136n l=22n
+M16 sn CIN n7 VSS ptm22_nfet w=136n l=22n
+M17 n7 con VSS VSS ptm22_nfet w=136n l=22n
+M18 sn A n8 VDD ptm22_pfet w=136n l=22n
+M19 sn B n8 VDD ptm22_pfet w=136n l=22n
+M20 sn CIN n8 VDD ptm22_pfet w=136n l=22n
+M21 n8 A n9 VDD ptm22_pfet w=136n l=22n
+M22 n9 B n10 VDD ptm22_pfet w=136n l=22n
+M23 n10 CIN VDD VDD ptm22_pfet w=136n l=22n
+M24 n8 con VDD VDD ptm22_pfet w=136n l=22n
+M25 COUT con VSS VSS ptm22_nfet w=90n l=22n
+M26 COUT con VDD VDD ptm22_pfet w=136n l=22n
+M27 SUM sn VSS VSS ptm22_nfet w=90n l=22n
+M28 SUM sn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__fa_1
+
+.subckt ptm22_sc__tiehi_1 HI VDD VSS
+M1 lo lo VSS VSS ptm22_nfet w=90n l=22n
+M2 HI lo VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__tiehi_1
+
+.subckt ptm22_sc__tielo_1 LO VDD VSS
+M1 hi hi VDD VDD ptm22_pfet w=136n l=22n
+M2 LO hi VSS VSS ptm22_nfet w=90n l=22n
+.ends ptm22_sc__tielo_1
+
+.subckt ptm22_sc__dlxtp_1 D GATE Q VDD VSS
+M1 gn GATE VSS VSS ptm22_nfet w=90n l=22n
+M2 gn GATE VDD VDD ptm22_pfet w=136n l=22n
+M3 a gn n1 VDD ptm22_pfet w=136n l=22n
+M4 n1 D VDD VDD ptm22_pfet w=136n l=22n
+M5 a GATE n2 VSS ptm22_nfet w=90n l=22n
+M6 n2 D VSS VSS ptm22_nfet w=90n l=22n
+M7 b a VSS VSS ptm22_nfet w=90n l=22n
+M8 b a VDD VDD ptm22_pfet w=136n l=22n
+M9 a GATE n3 VDD ptm22_pfet w=136n l=22n
+M10 n3 b VDD VDD ptm22_pfet w=136n l=22n
+M11 a gn n4 VSS ptm22_nfet w=90n l=22n
+M12 n4 b VSS VSS ptm22_nfet w=90n l=22n
+M13 Q a VSS VSS ptm22_nfet w=90n l=22n
+M14 Q a VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__dlxtp_1
+
+.subckt ptm22_sc__dfxtp_1 D CLK Q VDD VSS
+M1 cn CLK VSS VSS ptm22_nfet w=90n l=22n
+M2 cn CLK VDD VDD ptm22_pfet w=136n l=22n
+M3 cb cn VSS VSS ptm22_nfet w=90n l=22n
+M4 cb cn VDD VDD ptm22_pfet w=136n l=22n
+M5 a cb n1 VDD ptm22_pfet w=136n l=22n
+M6 n1 D VDD VDD ptm22_pfet w=136n l=22n
+M7 a cn n2 VSS ptm22_nfet w=90n l=22n
+M8 n2 D VSS VSS ptm22_nfet w=90n l=22n
+M9 b a VSS VSS ptm22_nfet w=90n l=22n
+M10 b a VDD VDD ptm22_pfet w=136n l=22n
+M11 a cn n3 VDD ptm22_pfet w=136n l=22n
+M12 n3 b VDD VDD ptm22_pfet w=136n l=22n
+M13 a cb n4 VSS ptm22_nfet w=90n l=22n
+M14 n4 b VSS VSS ptm22_nfet w=90n l=22n
+M15 s cn n5 VDD ptm22_pfet w=136n l=22n
+M16 n5 a VDD VDD ptm22_pfet w=136n l=22n
+M17 s cb n6 VSS ptm22_nfet w=90n l=22n
+M18 n6 a VSS VSS ptm22_nfet w=90n l=22n
+M19 t s VSS VSS ptm22_nfet w=90n l=22n
+M20 t s VDD VDD ptm22_pfet w=136n l=22n
+M21 s cb n7 VDD ptm22_pfet w=136n l=22n
+M22 n7 t VDD VDD ptm22_pfet w=136n l=22n
+M23 s cn n8 VSS ptm22_nfet w=90n l=22n
+M24 n8 t VSS VSS ptm22_nfet w=90n l=22n
+M25 Q t VSS VSS ptm22_nfet w=90n l=22n
+M26 Q t VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__dfxtp_1
+
+.subckt ptm22_sc__dfrtp_1 D CLK RESET_B Q VDD VSS
+M1 cn CLK VSS VSS ptm22_nfet w=90n l=22n
+M2 cn CLK VDD VDD ptm22_pfet w=136n l=22n
+M3 cb cn VSS VSS ptm22_nfet w=90n l=22n
+M4 cb cn VDD VDD ptm22_pfet w=136n l=22n
+M5 r RESET_B VSS VSS ptm22_nfet w=90n l=22n
+M6 r RESET_B VDD VDD ptm22_pfet w=136n l=22n
+M7 a cb n1 VDD ptm22_pfet w=136n l=22n
+M8 n1 D VDD VDD ptm22_pfet w=136n l=22n
+M9 a cn n2 VSS ptm22_nfet w=90n l=22n
+M10 n2 D VSS VSS ptm22_nfet w=90n l=22n
+M11 b a VSS VSS ptm22_nfet w=90n l=22n
+M12 b r VSS VSS ptm22_nfet w=90n l=22n
+M13 b a n3 VDD ptm22_pfet w=136n l=22n
+M14 n3 r VDD VDD ptm22_pfet w=136n l=22n
+M15 a cn n4 VDD ptm22_pfet w=136n l=22n
+M16 n4 b VDD VDD ptm22_pfet w=136n l=22n
+M17 a cb n5 VSS ptm22_nfet w=90n l=22n
+M18 n5 b VSS VSS ptm22_nfet w=90n l=22n
+M19 s cn n6 VDD ptm22_pfet w=136n l=22n
+M20 n6 a VDD VDD ptm22_pfet w=136n l=22n
+M21 s cb n7 VSS ptm22_nfet w=90n l=22n
+M22 n7 a VSS VSS ptm22_nfet w=90n l=22n
+M23 t s n8 VSS ptm22_nfet w=136n l=22n
+M24 n8 RESET_B VSS VSS ptm22_nfet w=136n l=22n
+M25 t s VDD VDD ptm22_pfet w=136n l=22n
+M26 t RESET_B VDD VDD ptm22_pfet w=136n l=22n
+M27 s cb n9 VDD ptm22_pfet w=136n l=22n
+M28 n9 t VDD VDD ptm22_pfet w=136n l=22n
+M29 s cn n10 VSS ptm22_nfet w=90n l=22n
+M30 n10 t VSS VSS ptm22_nfet w=90n l=22n
+M31 Q t VSS VSS ptm22_nfet w=90n l=22n
+M32 Q t VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__dfrtp_1
+
+.subckt ptm22_sc__dlclkp_1 CLK GATE GCLK VDD VSS
+M1 cn CLK VSS VSS ptm22_nfet w=90n l=22n
+M2 cn CLK VDD VDD ptm22_pfet w=136n l=22n
+M3 a CLK n1 VDD ptm22_pfet w=136n l=22n
+M4 n1 GATE VDD VDD ptm22_pfet w=136n l=22n
+M5 a cn n2 VSS ptm22_nfet w=90n l=22n
+M6 n2 GATE VSS VSS ptm22_nfet w=90n l=22n
+M7 en a VSS VSS ptm22_nfet w=90n l=22n
+M8 en a VDD VDD ptm22_pfet w=136n l=22n
+M9 a cn n3 VDD ptm22_pfet w=136n l=22n
+M10 n3 en VDD VDD ptm22_pfet w=136n l=22n
+M11 a CLK n4 VSS ptm22_nfet w=90n l=22n
+M12 n4 en VSS VSS ptm22_nfet w=90n l=22n
+M13 gn en n5 VSS ptm22_nfet w=136n l=22n
+M14 n5 CLK VSS VSS ptm22_nfet w=136n l=22n
+M15 gn en VDD VDD ptm22_pfet w=136n l=22n
+M16 gn CLK VDD VDD ptm22_pfet w=136n l=22n
+M17 GCLK gn VSS VSS ptm22_nfet w=90n l=22n
+M18 GCLK gn VSS VSS ptm22_nfet w=90n l=22n
+M19 GCLK gn VDD VDD ptm22_pfet w=136n l=22n
+M20 GCLK gn VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__dlclkp_1
+
+.subckt ptm22_sc__tapvpwrvgnd_1 VDD VSS
+.ends ptm22_sc__tapvpwrvgnd_1
+
+.subckt ptm22_sc__fill_1 VDD VSS
+.ends ptm22_sc__fill_1
+
+.subckt ptm22_sc__fill_2 VDD VSS
+.ends ptm22_sc__fill_2
+
+.subckt ptm22_sc__fill_4 VDD VSS
+.ends ptm22_sc__fill_4
+
+.subckt ptm22_sc__fill_8 VDD VSS
+.ends ptm22_sc__fill_8
+
+.subckt ptm22_sc__decap_4 VDD VSS
+M1 VSS VDD VSS VSS ptm22_nfet w=120n l=22n
+M2 VSS VDD VSS VSS ptm22_nfet w=120n l=22n
+M3 VSS VDD VSS VSS ptm22_nfet w=120n l=22n
+M4 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+M5 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+M6 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+M7 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__decap_4
+
+.subckt ptm22_sc__decap_8 VDD VSS
+M1 VSS VDD VSS VSS ptm22_nfet w=120n l=22n
+M2 VSS VDD VSS VSS ptm22_nfet w=120n l=22n
+M3 VSS VDD VSS VSS ptm22_nfet w=120n l=22n
+M4 VSS VDD VSS VSS ptm22_nfet w=120n l=22n
+M5 VSS VDD VSS VSS ptm22_nfet w=120n l=22n
+M6 VSS VDD VSS VSS ptm22_nfet w=120n l=22n
+M7 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+M8 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+M9 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+M10 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+M11 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+M12 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+M13 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+M14 VDD VSS VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__decap_8
+
+.subckt ptm22_sc__diode_2 DIODE VDD VSS
+D1 VSS DIODE ptm22_ndiode area=32400e-18
+.ends ptm22_sc__diode_2

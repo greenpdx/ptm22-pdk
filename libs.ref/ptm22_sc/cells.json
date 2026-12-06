@@ -1,0 +1,728 @@
+{
+ "ptm22_sc__inv_1": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not A"
+  },
+  "devices": 2
+ },
+ "ptm22_sc__buf_1": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 4
+ },
+ "ptm22_sc__inv_2": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not A"
+  },
+  "devices": 4
+ },
+ "ptm22_sc__buf_2": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 6
+ },
+ "ptm22_sc__inv_4": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not A"
+  },
+  "devices": 7
+ },
+ "ptm22_sc__buf_4": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 9
+ },
+ "ptm22_sc__inv_8": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not A"
+  },
+  "devices": 14
+ },
+ "ptm22_sc__buf_8": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 18
+ },
+ "ptm22_sc__clkbuf_1": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 4
+ },
+ "ptm22_sc__clkbuf_4": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 9
+ },
+ "ptm22_sc__nand2_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A and B)"
+  },
+  "devices": 4
+ },
+ "ptm22_sc__nand2_2": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A and B)"
+  },
+  "devices": 10
+ },
+ "ptm22_sc__nand3_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A and B and C)"
+  },
+  "devices": 6
+ },
+ "ptm22_sc__nor2_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A or B)"
+  },
+  "devices": 4
+ },
+ "ptm22_sc__nor2_2": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A or B)"
+  },
+  "devices": 12
+ },
+ "ptm22_sc__nor3_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A or B or C)"
+  },
+  "devices": 6
+ },
+ "ptm22_sc__aoi21_1": {
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 and A2) or B1)"
+  },
+  "devices": 6
+ },
+ "ptm22_sc__aoi22_1": {
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "B2"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 and A2) or (B1 and B2))"
+  },
+  "devices": 8
+ },
+ "ptm22_sc__oai21_1": {
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 or A2) and B1)"
+  },
+  "devices": 6
+ },
+ "ptm22_sc__oai22_1": {
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "B2"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 or A2) and (B1 or B2))"
+  },
+  "devices": 8
+ },
+ "ptm22_sc__nand4_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A and B and C and D)"
+  },
+  "devices": 8
+ },
+ "ptm22_sc__nor4_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not (A or B or C or D)"
+  },
+  "devices": 8
+ },
+ "ptm22_sc__aoi211_1": {
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "C1"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 and A2) or B1 or C1)"
+  },
+  "devices": 8
+ },
+ "ptm22_sc__aoi221_1": {
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "C1"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 and A2) or (B1 and B2) or C1)"
+  },
+  "devices": 10
+ },
+ "ptm22_sc__aoi222_1": {
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "C1",
+   "C2"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 and A2) or (B1 and B2) or (C1 and C2))"
+  },
+  "devices": 12
+ },
+ "ptm22_sc__oai211_1": {
+  "kind": "comb",
+  "inputs": [
+   "A1",
+   "A2",
+   "B1",
+   "C1"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "not ((A1 or A2) and B1 and C1)"
+  },
+  "devices": 8
+ },
+ "ptm22_sc__and2_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A and B"
+  },
+  "devices": 6
+ },
+ "ptm22_sc__and2_2": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A and B"
+  },
+  "devices": 8
+ },
+ "ptm22_sc__and3_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A and B and C"
+  },
+  "devices": 8
+ },
+ "ptm22_sc__or2_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A or B"
+  },
+  "devices": 6
+ },
+ "ptm22_sc__or2_2": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A or B"
+  },
+  "devices": 8
+ },
+ "ptm22_sc__or3_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A or B or C"
+  },
+  "devices": 8
+ },
+ "ptm22_sc__and4_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A and B and C and D"
+  },
+  "devices": 10
+ },
+ "ptm22_sc__or4_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A or B or C or D"
+  },
+  "devices": 10
+ },
+ "ptm22_sc__xor2_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "A != B"
+  },
+  "devices": 12
+ },
+ "ptm22_sc__xnor2_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "Y"
+  ],
+  "function": {
+   "Y": "A == B"
+  },
+  "devices": 12
+ },
+ "ptm22_sc__mux2_1": {
+  "kind": "comb",
+  "inputs": [
+   "A0",
+   "A1",
+   "S"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A1 if S else A0"
+  },
+  "devices": 12
+ },
+ "ptm22_sc__mux4_1": {
+  "kind": "comb",
+  "inputs": [
+   "A0",
+   "A1",
+   "A2",
+   "A3",
+   "S0",
+   "S1"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "(A0, A1, A2, A3)[S0 + 2 * S1]"
+  },
+  "devices": 28
+ },
+ "ptm22_sc__ha_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B"
+  ],
+  "outputs": [
+   "COUT",
+   "SUM"
+  ],
+  "function": {
+   "SUM": "A != B",
+   "COUT": "A and B"
+  },
+  "devices": 18
+ },
+ "ptm22_sc__fa_1": {
+  "kind": "comb",
+  "inputs": [
+   "A",
+   "B",
+   "CIN"
+  ],
+  "outputs": [
+   "COUT",
+   "SUM"
+  ],
+  "function": {
+   "SUM": "(A + B + CIN) % 2 == 1",
+   "COUT": "(A + B + CIN) >= 2"
+  },
+  "devices": 28
+ },
+ "ptm22_sc__tiehi_1": {
+  "kind": "comb",
+  "inputs": [],
+  "outputs": [
+   "HI"
+  ],
+  "function": {
+   "HI": "True"
+  },
+  "devices": 2
+ },
+ "ptm22_sc__tielo_1": {
+  "kind": "comb",
+  "inputs": [],
+  "outputs": [
+   "LO"
+  ],
+  "function": {
+   "LO": "False"
+  },
+  "devices": 2
+ },
+ "ptm22_sc__dlxtp_1": {
+  "kind": "latch",
+  "inputs": [
+   "D",
+   "GATE"
+  ],
+  "outputs": [
+   "Q"
+  ],
+  "function": {
+   "Q": "latch"
+  },
+  "devices": 14
+ },
+ "ptm22_sc__dfxtp_1": {
+  "kind": "flop",
+  "inputs": [
+   "D",
+   "CLK"
+  ],
+  "outputs": [
+   "Q"
+  ],
+  "function": {
+   "Q": "flop"
+  },
+  "devices": 26
+ },
+ "ptm22_sc__dfrtp_1": {
+  "kind": "flop",
+  "inputs": [
+   "D",
+   "CLK",
+   "RESET_B"
+  ],
+  "outputs": [
+   "Q"
+  ],
+  "function": {
+   "Q": "flop"
+  },
+  "devices": 32
+ },
+ "ptm22_sc__dlclkp_1": {
+  "kind": "clockgate",
+  "inputs": [
+   "CLK",
+   "GATE"
+  ],
+  "outputs": [
+   "GCLK"
+  ],
+  "function": {
+   "GCLK": "clock gate"
+  },
+  "devices": 20
+ },
+ "ptm22_sc__tapvpwrvgnd_1": {
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ },
+ "ptm22_sc__fill_1": {
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ },
+ "ptm22_sc__fill_2": {
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ },
+ "ptm22_sc__fill_4": {
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ },
+ "ptm22_sc__fill_8": {
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ },
+ "ptm22_sc__decap_4": {
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 7
+ },
+ "ptm22_sc__decap_8": {
+  "kind": "physical",
+  "inputs": [],
+  "outputs": [],
+  "function": {},
+  "devices": 14
+ },
+ "ptm22_sc__diode_2": {
+  "kind": "physical",
+  "inputs": [
+   "DIODE"
+  ],
+  "outputs": [],
+  "function": {},
+  "devices": 0
+ }
+}
