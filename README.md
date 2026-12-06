@@ -5,6 +5,40 @@ A process that no fab makes, for learning, comparing designs and testing open-so
 Everything else is made here from one file of rules: layers, design rules, stack, tech LEF,
 DRC and LVS decks, a standard-cell library and its timing in three corners.
 
+## The process in brief
+
+The full tables are in [RULES.md](RULES.md).
+
+- **Gate:** 22 nm drawn. Contacted gate pitch 128 nm.
+- **Supply:** 0.8 V nominal.
+- **Corners:**
+  - tt: 0.8 V at 25 °C, the models as published.
+  - ss: 0.72 V at 125 °C.
+  - ff: 0.88 V at −40 °C.
+- **Corners are derived, not published:** vth0 is moved by ±30 mV and mobility by ±10 %.
+- **Metals:**
+  - M1–M3: pitch 64, width 32.
+  - M4–M6: pitch 128.
+  - M7–M8: pitch 720, thick, for power.
+- **Directions:** M1 horizontal, alternating upwards.
+- **Cells:** 11 tracks, 704 nm tall, on a 64 nm site. VDD and VSS run on M1 along the top
+  and bottom.
+- **Device widths:** NMOS 90 nm, PMOS 135 nm. A stack of n in series is n times as wide.
+
+## The cells (ptm22_sc)
+
+| Kind | Cells |
+| --- | --- |
+| Inverters, buffers | inv 1/2/4/8, buf 1/2/4/8, clkbuf 1/4 |
+| One stage | nand2 1/2, nand3, nand4, nor2 1/2, nor3, nor4, aoi21, aoi22, aoi211, aoi221, aoi222, oai21, oai22, oai211 |
+| Two stages | and2 1/2, and3, and4, or2 1/2, or3, or4, xor2, xnor2, mux2, mux4 |
+| Arithmetic | ha (half adder), fa (mirror full adder) |
+| Sequential | dlxtp (latch), dfxtp (flip-flop), dfrtp (flip-flop with RESET_B), dlclkp (clock gate) |
+| Ties | tiehi, tielo |
+| Physical | tapvpwrvgnd, fill 1/2/4/8, decap 4/8, diode |
+
+Names follow sky130's, so that tools' settings read the same: `ptm22_sc__<cell>_<drive>`.
+
 ## Getting the transistor models
 
 The PTM model cards are not in this repository: PTM publishes them without terms for
@@ -86,40 +120,6 @@ Every command below is run from the top of this repository.
 | `python3 tools/check_lvs.py` | each cell's layout against its netlist |
 | `python3 tools/check_fo4.py` | an inverter's FO4 delay from the Liberty against ngspice, in each corner |
 | `python3 tools/check_sta.py` | OpenSTA reads each corner's Liberty without a warning, and times a small design Yosys maps onto it |
-
-## The process in brief
-
-The full tables are in [RULES.md](RULES.md).
-
-- **Gate:** 22 nm drawn. Contacted gate pitch 128 nm.
-- **Supply:** 0.8 V nominal.
-- **Corners:**
-  - tt: 0.8 V at 25 °C, the models as published.
-  - ss: 0.72 V at 125 °C.
-  - ff: 0.88 V at −40 °C.
-- **Corners are derived, not published:** vth0 is moved by ±30 mV and mobility by ±10 %.
-- **Metals:**
-  - M1–M3: pitch 64, width 32.
-  - M4–M6: pitch 128.
-  - M7–M8: pitch 720, thick, for power.
-- **Directions:** M1 horizontal, alternating upwards.
-- **Cells:** 11 tracks, 704 nm tall, on a 64 nm site. VDD and VSS run on M1 along the top
-  and bottom.
-- **Device widths:** NMOS 90 nm, PMOS 135 nm. A stack of n in series is n times as wide.
-
-## The cells (ptm22_sc)
-
-| Kind | Cells |
-| --- | --- |
-| Inverters, buffers | inv 1/2/4/8, buf 1/2/4/8, clkbuf 1/4 |
-| One stage | nand2 1/2, nand3, nand4, nor2 1/2, nor3, nor4, aoi21, aoi22, aoi211, aoi221, aoi222, oai21, oai22, oai211 |
-| Two stages | and2 1/2, and3, and4, or2 1/2, or3, or4, xor2, xnor2, mux2, mux4 |
-| Arithmetic | ha (half adder), fa (mirror full adder) |
-| Sequential | dlxtp (latch), dfxtp (flip-flop), dfrtp (flip-flop with RESET_B), dlclkp (clock gate) |
-| Ties | tiehi, tielo |
-| Physical | tapvpwrvgnd, fill 1/2/4/8, decap 4/8, diode |
-
-Names follow sky130's, so that tools' settings read the same: `ptm22_sc__<cell>_<drive>`.
 
 ## Not yet
 
