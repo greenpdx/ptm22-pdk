@@ -5,6 +5,9 @@ A process that no fab makes, for learning, comparing designs and testing open-so
 Everything else is made here from one file of rules: layers, design rules, stack, tech LEF,
 DRC and LVS decks, a standard-cell library and its timing in three corners.
 
+Its 7 nm sibling, [7nm-pdk](https://github.com/greenpdx/7nm-pdk), has the same 54 cells on a
+gate-all-around nanosheet process built from the physics up: FO4 3.1 ps against 7.4 ps here.
+
 ## The process in brief
 
 The full tables are in [RULES.md](RULES.md).
