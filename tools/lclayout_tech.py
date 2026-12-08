@@ -62,13 +62,15 @@ output_writers = [
     GdsWriter(db_unit=db_unit, output_map=output_map),
 ]
 
-# Diffusion is contacted, not routed; poly, M1 and M2 route.
+# Diffusion is contacted, not routed; poly, M1 and M2 route. M2 goes both
+# ways unless PTM22_M2_WAYS says "v": a cell whose M2 runs across lies over
+# its own pins, where a router's via would land (see layout_cells.py).
 routing_layers = {
     l_ndiffusion: "",
     l_pdiffusion: "",
     l_poly: "hv",
     l_metal1: "hv",
-    l_metal2: "hv",
+    l_metal2: os.environ.get("PTM22_M2_WAYS", "hv"),
 }
 
 min_spacing = {

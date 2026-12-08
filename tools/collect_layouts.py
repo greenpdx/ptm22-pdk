@@ -32,9 +32,11 @@ def laid_out():
     return [name for name in table if summary.get(name, {}).get("status", "").startswith("ok")]
 
 
-def lef_of(name):
-    """A cell's LEF macro, mended."""
-    text = (BUILD / name / f"{name}.lef").read_text()
+def lef_of(name, folder=None):
+    """A cell's LEF macro, mended: the cell laid out in build/layout/, or
+    in the folder given."""
+    folder = folder or BUILD / name
+    text = (folder / f"{name}.lef").read_text()
     big = name.upper()
     text = re.sub(rf"\b{big}\b", name, text)
     text = text.replace(" SYMMETRY X Y R90 ;", " SYMMETRY X Y ;")
@@ -54,21 +56,21 @@ def lef_of(name):
         way = "INPUT" if pin in ins else "OUTPUT" if pin in outs else "INOUT"
         return f"{m.group(1)}\n   DIRECTION {way} ;"
     text = re.sub(r"(\n\s*PIN (\S+))", direction, text)
-    return whole_pins(name, text).strip() + "\n"
+    return whole_pins(name, text, folder).strip() + "\n"
 
 
 def um(nm):
     return f"{nm / 1000:.3f}"
 
 
-def whole_pins(name, text):
+def whole_pins(name, text, folder):
     """Each signal pin as all of its net's M1 and M2 in the cell: lclayout
     gives a pin's M1 only, sometimes a square too small to land a via on,
     and puts the M2 its net jogs on in the obstructions, so no router can
     reach it. The net is followed through V1 in the cell's GDS; what joins
     a pin leaves the M2 obstructions."""
     ly = db.Layout()
-    ly.read(str(BUILD / name / f"{name}.gds"))
+    ly.read(str(folder / f"{name}.gds"))
     cell = ly.top_cell()
 
     def region(*specs):
@@ -156,4 +158,5 @@ def main():
     print(f"{len(names)} cells: {gds.relative_to(ROOT)}, {lef.relative_to(ROOT)}")
 
 
-main()
+if __name__ == "__main__":
+    main()

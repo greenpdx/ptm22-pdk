@@ -89,7 +89,7 @@ library (ptm22_sram_1rw1r_512x32__ff_0p88v_m40c) {
       min_pulse_width_low : 0.0729 ;
       internal_power () {
         when : "EN0 & WE0 & !EN1" ;
-        rise_power (scalar) { values ("1.7485") ; }
+        rise_power (scalar) { values ("1.7484") ; }
         fall_power (scalar) { values ("0") ; }
       }
       internal_power () {
@@ -104,7 +104,7 @@ library (ptm22_sram_1rw1r_512x32__ff_0p88v_m40c) {
       }
       internal_power () {
         when : "EN0 & WE0 & EN1" ;
-        rise_power (scalar) { values ("3.3563") ; }
+        rise_power (scalar) { values ("3.3562") ; }
         fall_power (scalar) { values ("0") ; }
       }
       internal_power () {
@@ -257,7 +257,7 @@ library (ptm22_sram_1rw1r_512x32__ff_0p88v_m40c) {
         timing_type : rising_edge ;
         timing_sense : non_unate ;
         cell_rise (sram_delay) {
-          values ("0.2203, 0.2258, 0.2450", "0.2266, 0.2321, 0.2513", "0.2368, 0.2423, 0.2615") ;
+          values ("0.2203, 0.2258, 0.2449", "0.2266, 0.2321, 0.2513", "0.2368, 0.2423, 0.2615") ;
         }
         rise_transition (sram_delay) {
           values ("0.0052, 0.0117, 0.0397", "0.0053, 0.0116, 0.0397", "0.0051, 0.0117, 0.0397") ;

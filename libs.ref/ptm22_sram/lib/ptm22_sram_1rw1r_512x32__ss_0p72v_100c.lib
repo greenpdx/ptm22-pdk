@@ -74,7 +74,7 @@ library (ptm22_sram_1rw1r_512x32__ss_0p72v_100c) {
     interface_timing : true ;
     dont_use : true ;
     dont_touch : true ;
-    cell_leakage_power : 21663.3 ;
+    cell_leakage_power : 21663.2 ;
     pg_pin (VDD) { voltage_name : VDD ; pg_type : primary_power ; }
     pg_pin (VDDA) { voltage_name : VDDA ; pg_type : primary_power ; }
     pg_pin (VSS) { voltage_name : VSS ; pg_type : primary_ground ; }
@@ -257,16 +257,16 @@ library (ptm22_sram_1rw1r_512x32__ss_0p72v_100c) {
         timing_type : rising_edge ;
         timing_sense : non_unate ;
         cell_rise (sram_delay) {
-          values ("1.5980, 1.6242, 1.7169", "1.6103, 1.6365, 1.7293", "1.6410, 1.6672, 1.7600") ;
+          values ("1.5979, 1.6241, 1.7169", "1.6102, 1.6364, 1.7292", "1.6409, 1.6672, 1.7599") ;
         }
         rise_transition (sram_delay) {
-          values ("0.0252, 0.0673, 0.2321", "0.0252, 0.0673, 0.2321", "0.0252, 0.0673, 0.2321") ;
+          values ("0.0252, 0.0673, 0.2322", "0.0252, 0.0673, 0.2322", "0.0252, 0.0673, 0.2322") ;
         }
         cell_fall (sram_delay) {
-          values ("1.6531, 1.6790, 1.7495", "1.6655, 1.6914, 1.7619", "1.6963, 1.7222, 1.7927") ;
+          values ("1.6530, 1.6789, 1.7494", "1.6654, 1.6913, 1.7618", "1.6962, 1.7221, 1.7926") ;
         }
         fall_transition (sram_delay) {
-          values ("0.0345, 0.0598, 0.1586", "0.0344, 0.0598, 0.1586", "0.0345, 0.0598, 0.1586") ;
+          values ("0.0345, 0.0599, 0.1586", "0.0345, 0.0599, 0.1586", "0.0345, 0.0598, 0.1586") ;
         }
       }
     }
@@ -334,13 +334,13 @@ library (ptm22_sram_1rw1r_512x32__ss_0p72v_100c) {
         timing_type : rising_edge ;
         timing_sense : non_unate ;
         cell_rise (sram_delay) {
-          values ("1.9713, 1.9975, 2.0903", "1.9834, 2.0096, 2.1024", "2.0135, 2.0397, 2.1324") ;
+          values ("1.9713, 1.9975, 2.0903", "1.9834, 2.0097, 2.1024", "2.0135, 2.0397, 2.1324") ;
         }
         rise_transition (sram_delay) {
           values ("0.0251, 0.0672, 0.2320", "0.0251, 0.0672, 0.2320", "0.0251, 0.0672, 0.2320") ;
         }
         cell_fall (sram_delay) {
-          values ("2.0264, 2.0524, 2.1229", "2.0385, 2.0645, 2.1350", "2.0686, 2.0945, 2.1651") ;
+          values ("2.0264, 2.0524, 2.1229", "2.0385, 2.0645, 2.1350", "2.0686, 2.0946, 2.1651") ;
         }
         fall_transition (sram_delay) {
           values ("0.0344, 0.0598, 0.1585", "0.0344, 0.0598, 0.1585", "0.0344, 0.0598, 0.1585") ;

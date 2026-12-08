@@ -167,8 +167,8 @@ library (ptm22_sram_1rw_256x32__ss_0p72v_100c) {
         timing_sense : non_unate ;
         cell_rise (sram_load) { values ("1.2045, 1.2311, 1.3240") ; }
         rise_transition (sram_load) { values ("0.0258, 0.0675, 0.2320") ; }
-        cell_fall (sram_load) { values ("1.2678, 1.2962, 1.3690") ; }
-        fall_transition (sram_load) { values ("0.0384, 0.0641, 0.1612") ; }
+        cell_fall (sram_load) { values ("1.2678, 1.2961, 1.3690") ; }
+        fall_transition (sram_load) { values ("0.0384, 0.0641, 0.1613") ; }
       }
     }
   }

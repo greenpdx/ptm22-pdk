@@ -1,6 +1,6 @@
 /* ptm22_sram_1rw_256x32: 256 words x 32 bits, one read/write port; ptm22, a synthetic 22 nm process,
    not manufacturable. Post-layout: the bank's wires measured from its layout (sram_pex.py), the
-   bank simulated with them (sram_bank_ctl.py, sram_char.py). Leakage: {'array': 3143.5, 'row_drivers': 619.5, 'control': 12755.7, 'groups': 12062.8} nW. */
+   bank simulated with them (sram_bank_ctl.py, sram_char.py). Leakage: {'array': 3143.5, 'row_drivers': 619.5, 'control': 12755.6, 'groups': 12062.8} nW. */
 library (ptm22_sram_1rw_256x32__ff_0p88v_m40c) {
   delay_model : table_lookup ;
   technology (cmos) ;

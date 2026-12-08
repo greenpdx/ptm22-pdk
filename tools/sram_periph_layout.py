@@ -1220,6 +1220,14 @@ def core_netlist(rows, cols, ab=None, extra=(), name=None):
 
 V3_END = SL.CUT["V3"][0] // 2 + SL.CUT["V3"][2]  # M3 and M4 past a V3's centre, along
 M4H = SL.MW["M4"] // 2
+M2_TRACKS = (0, 64)  # the routing tracks across a macro: the first, and their pitch
+M4_TRACKS = (64, 128)
+
+
+def on_track(x, tracks):
+    """The track nearest x."""
+    first, pitch = tracks
+    return first + pitch * round((x - first) / pitch)
 SH = 96  # half a grid strap's width (M4)
 DH = 3 * SH  # the driver column's: its three carry every row's driver, 30 um up
 MAIN = 800  # an M5 supply line's width, over the control
@@ -1311,14 +1319,14 @@ def bus_nets(rows):
     return [f"PA{k}" for k in range(min(8, rows))] + [f"PB{k}" for k in range((rows + 7) // 8)] + ["RA"]
 
 
-def control_block(width, power=()):
+def control_block(width, power=(), pin_grid=None):
     """The control strip, at least width wide (wider if its columns need it),
     its pins labelled."""
     import re
     import sram_logic_layout as LG
     for _ in range(4):
         try:
-            b = LG.control(width, power=power)
+            b = LG.control(width, power=power, pin_grid=pin_grid)
             break
         except AssertionError as e:
             m = re.search(r"columns reach (\d+)", str(e))
@@ -1353,17 +1361,20 @@ def bank_layout(rows, cols):
     parts.append((SL.write(cp, cp.cell, out / "colperiph.gds"), cp.name, XA, 0))
     db = gy["db"]
     y = col_y()
-    # DIN, DOUT: each its M4's x (one jogs right on M3 if it would crowd the last).
+    # DIN, DOUT: each its M4's x, on a routing track (the next one, if the
+    # nearest is the last pin's), reached by a jog on M3.
     pins, last = [], -10 ** 9
     for x in sorted(XA + g * GW + db.port_x[n] for g in range(cols // 4) for n in ("DIN", "DOUT")):
-        last = max(x, last + 2 * M4H + SL.MW["M4"])
+        last = max(on_track(x, M4_TRACKS), last + M4_TRACKS[1])
         pins.append((x, last))
     # The grid's straps: in each group a VSS, a VDD and a VDDA strap, clear of the
     # data pins' M4 and of the control's fixed M2 (its gate contacts).
     # Its via stacks go where the control, routed without them, has no M2
     # across that net's rails: so it routes the same with them.
     import sram_logic_layout as LG
-    b0 = control_block(XA + (cols + 1) * CW - BUSW)
+    pin_grid = (BUSW, 1, M2_TRACKS[1])
+    assert BUSW % M2_TRACKS[1] == M2_TRACKS[0]
+    b0 = control_block(XA + (cols + 1) * CW - BUSW, pin_grid=pin_grid)
 
     def crossing(net):
         ys = [b0.y(p, LG.D[net.lower()]) for p in b0.pairs]
@@ -1384,11 +1395,11 @@ def bank_layout(rows, cols):
                     break
             assert net in got, f"no room for group {g}'s {net} strap"
             straps.append((got[net], net))
-    b = control_block(b0.width, [(x - BUSW, net) for x, net in straps if net != "VDDA"])
+    b = control_block(b0.width, [(x - BUSW, net) for x, net in straps if net != "VDDA"], pin_grid)
 
     # The channel's tracks, top down.
     y_j = db.bot - 100  # DIN, DOUT: V2 and V3 here
-    y_jog = y_j - 64  # or here, when one jogs right on M3 to its M4
+    y_jog = y_j - 64  # or here: a group's two pins jog on a track each
     t0 = y_jog - 128
     order = ["RBL", None] + [n for n in b.port_x if n in bus or n in CTL_COL]
     track = {n: t0 - 64 * k for k, n in enumerate(order) if n}
@@ -1450,11 +1461,11 @@ def bank_layout(rows, cols):
         for x in set(xs):
             w.cut("V2", x, yt)
     # DIN, DOUT: on down M2, V2 and V3 onto M4, to the bottom edge.
-    for x, x4 in pins:
-        yv = y_j if x4 == x else y_jog
+    for i, (x, x4) in enumerate(pins):
+        yv = y_jog if i % 2 else y_j
         w.m("M2", x - M1H, yv - V_END, x + M1H, db.bot + 10)
         w.cut("V2", x, yv)
-        w.m("M3", x - V3_END, yv - M1H, x4 + V3_END, yv + M1H)
+        w.m("M3", min(x, x4) - V3_END, yv - M1H, max(x, x4) + V3_END, yv + M1H)
         w.cut("V3", x4, yv)
         w.m("M4", x4 - M4H, y_cb, x4 + M4H, yv + V3_END)
     grid(w, rows, cols, BUSW, gy, b, dy, straps)
@@ -1477,10 +1488,10 @@ def bank_layout(rows, cols):
     h_top = (rows + 2) * H - TAP_Y0
     # The pins, for the macro's views: the control's inputs on M2 and the
     # data on M4, at the bottom edge; the supplies, the M5 mains.
-    pin_len = 100
+    pin_len = LG.PIN_LEN
     pinmap = {"box": [0, round(y_cb), W, round(h_top)], "signal": {}, "power": {}}
     for n in LG.CTL_DOWN:
-        x = port[n] if n in port else BUSW + b.port_x[n]
+        x = BUSW + b.pin_x[n]
         pinmap["signal"][n] = {"layer": "M2", "rect": [x - M1H, round(y_cb), x + M1H, round(y_cb) + pin_len], "dir": "input"}
     for x, x4 in pins:
         g, k = next((g, n) for g in range(cols // 4) for n in ("DIN", "DOUT") if XA + g * GW + db.port_x[n] == x)
