@@ -1,0 +1,175 @@
+/* ptm22_sram_1rw_256x32: 256 words x 32 bits, one read/write port; ptm22, a synthetic 22 nm process,
+   not manufacturable. Post-layout: the bank's wires measured from its layout (sram_pex.py), the
+   bank simulated with them (sram_bank_ctl.py, sram_char.py). Leakage: {'array': 593.5, 'row_drivers': 373.3, 'control': 4242.7, 'groups': 4143.7} nW. */
+library (ptm22_sram_1rw_256x32__ss_0p72v_100c) {
+  delay_model : table_lookup ;
+  technology (cmos) ;
+  time_unit : "1ns" ;
+  voltage_unit : "1V" ;
+  current_unit : "1mA" ;
+  pulling_resistance_unit : "1kohm" ;
+  leakage_power_unit : "1nW" ;
+  capacitive_load_unit (1, pf) ;
+  nom_process : 1 ;
+  nom_voltage : 0.72 ;
+  nom_temperature : 100 ;
+  voltage_map (VDD, 0.72) ;
+  voltage_map (VDDA, 0.855) ;
+  voltage_map (VSS, 0) ;
+  input_threshold_pct_rise : 50 ;
+  input_threshold_pct_fall : 50 ;
+  output_threshold_pct_rise : 50 ;
+  output_threshold_pct_fall : 50 ;
+  slew_lower_threshold_pct_rise : 20 ;
+  slew_lower_threshold_pct_fall : 20 ;
+  slew_upper_threshold_pct_rise : 80 ;
+  slew_upper_threshold_pct_fall : 80 ;
+  slew_derate_from_library : 1 ;
+  operating_conditions (ss_0p72v_100c) {
+    process : 1 ;
+    voltage : 0.72 ;
+    temperature : 100 ;
+    tree_type : balanced_tree ;
+  }
+  default_operating_conditions : ss_0p72v_100c ;
+  lu_table_template (sram_load) {
+    variable_1 : total_output_net_capacitance ;
+    index_1 ("0.0020, 0.0100, 0.0400") ;
+  }
+  type (bus_8) {
+    base_type : array ;
+    data_type : bit ;
+    bit_width : 8 ;
+    bit_from : 7 ;
+    bit_to : 0 ;
+    downto : true ;
+  }
+  type (bus_32) {
+    base_type : array ;
+    data_type : bit ;
+    bit_width : 32 ;
+    bit_from : 31 ;
+    bit_to : 0 ;
+    downto : true ;
+  }
+  cell (ptm22_sram_1rw_256x32) {
+    area : 3599.987 ;
+    interface_timing : true ;
+    dont_use : true ;
+    dont_touch : true ;
+    cell_leakage_power : 9353.2 ;
+    pg_pin (VDD) { voltage_name : VDD ; pg_type : primary_power ; }
+    pg_pin (VDDA) { voltage_name : VDDA ; pg_type : primary_power ; }
+    pg_pin (VSS) { voltage_name : VSS ; pg_type : primary_ground ; }
+    pin (CLK) {
+      direction : input ;
+      clock : true ;
+      capacitance : 0.00875 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      min_period : 1.6145 ;
+      min_pulse_width_high : 0.0976 ;
+      min_pulse_width_low : 0.0976 ;
+      internal_power () {
+        when : "EN & WE" ;
+        rise_power (scalar) { values ("0.9037") ; }
+        fall_power (scalar) { values ("0") ; }
+      }
+      internal_power () {
+        when : "EN & !WE" ;
+        rise_power (scalar) { values ("0.8637") ; }
+        fall_power (scalar) { values ("0") ; }
+      }
+    }
+    pin (EN) {
+      direction : input ;
+      capacitance : 0.00278 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (scalar) { values ("-0.0041") ; }
+        fall_constraint (scalar) { values ("0.0064") ; }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (scalar) { values ("-0.0023") ; }
+        fall_constraint (scalar) { values ("0.0100") ; }
+      }
+    }
+    pin (WE) {
+      direction : input ;
+      capacitance : 0.00278 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (scalar) { values ("-0.0041") ; }
+        fall_constraint (scalar) { values ("0.0064") ; }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (scalar) { values ("-0.0023") ; }
+        fall_constraint (scalar) { values ("0.0100") ; }
+      }
+    }
+    bus (A) {
+      bus_type : bus_8 ;
+      direction : input ;
+      capacitance : 0.00278 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (scalar) { values ("-0.0041") ; }
+        fall_constraint (scalar) { values ("0.0064") ; }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (scalar) { values ("-0.0023") ; }
+        fall_constraint (scalar) { values ("0.0100") ; }
+      }
+    }
+    bus (DIN) {
+      bus_type : bus_32 ;
+      direction : input ;
+      capacitance : 0.00235 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (scalar) { values ("-0.0375") ; }
+        fall_constraint (scalar) { values ("-0.0287") ; }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (scalar) { values ("0.0346") ; }
+        fall_constraint (scalar) { values ("0.0434") ; }
+      }
+    }
+    bus (DOUT) {
+      bus_type : bus_32 ;
+      direction : output ;
+      max_capacitance : 0.0400 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : rising_edge ;
+        timing_sense : non_unate ;
+        cell_rise (sram_load) { values ("1.2045, 1.2311, 1.3240") ; }
+        rise_transition (sram_load) { values ("0.0258, 0.0675, 0.2320") ; }
+        cell_fall (sram_load) { values ("1.2678, 1.2962, 1.3690") ; }
+        fall_transition (sram_load) { values ("0.0384, 0.0641, 0.1612") ; }
+      }
+    }
+  }
+}
