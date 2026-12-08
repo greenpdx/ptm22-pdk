@@ -111,7 +111,7 @@ python3 tools/make.py
 | `libs.tech/klayout/ptm22.lyt` | KLayout's technology, for LibreLane's stream-out | `make.py` |
 | `libs.tech/magic/ptm22.tech`, `.magicrc`, `.tcl` | Magic's tech file and setup: stream-out, a design's LEF, extraction for LVS | `make.py` |
 | `libs.tech/netgen/ptm22_setup.tcl` | Netgen's setup, for a design's LVS | `make.py` |
-| `libs.tech/librelane/` | LibreLane's PDK config, the cell library's config and tracks, `meta.json`, the flow's steps this PDK leaves out, and `defaults.json`, design settings sized for these cells (the hold margin) | `make.py` |
+| `libs.tech/librelane/` | LibreLane's PDK config, the cell library's config and tracks, `meta.json`, the flow's steps this PDK leaves out, and `defaults.json`, design settings sized for these cells (the hold margin, the clock tree's sink groups) | `make.py` |
 | `libs.tech/openrcx/ptm22.rules` | OpenRCX's rules: capacitance of each metal over, under and between the others, for a routed design's extraction and final timing; `stack.json`, the metals they are made from | `make.py`, `rcx_reference.py`, OpenRCX |
 | `libs.tech/creda/ptm22.stack` | a 3D layer stack for viewers | `make.py` |
 | `libs.ref/ptm22_sc/spice/ptm22_sc.spice` | the 54 cells as transistor netlists | `cells.py` |

@@ -25,7 +25,7 @@ set ::env(STA_CORNERS) "nom_tt_0p80v_25c nom_ss_0p72v_100c nom_ff_0p88v_m40c"
 set ::env(DEFAULT_CORNER) "nom_tt_0p80v_25c"
 set ::env(TIMING_VIOLATION_CORNERS) "*tt*"
 set ::env(MAX_FANOUT_CONSTRAINT) 10
-set ::env(CLOCK_UNCERTAINTY_CONSTRAINT) 0.025
+set ::env(CLOCK_UNCERTAINTY_CONSTRAINT) 0.01
 set ::env(CLOCK_TRANSITION_CONSTRAINT) 0.05
 set ::env(TIME_DERATING_CONSTRAINT) 5
 set ::env(IO_DELAY_CONSTRAINT) 20
@@ -68,12 +68,15 @@ set ::env(FP_PDN_CORE_RING_VOFFSET) 1
 set ::env(FP_PDN_CORE_RING_HOFFSET) 1
 set ::env(MACRO_BLOCKAGES_LAYER) "M1 M2 M3 M4"
 
-# Routing: M2 up (M1 is the cells'), pins on M2 and M3, the clock from M3.
+# Routing: M2 up (M1 is the cells'), pins on M2 and M3, the clock from M4
+# (a sixth of M2's and M3's resistance), and timed as such before routing.
 set ::env(FP_IO_HLAYER) "M3"
 set ::env(FP_IO_VLAYER) "M2"
 set ::env(RT_MIN_LAYER) "M2"
 set ::env(RT_MAX_LAYER) "M6"
-set ::env(RT_CLOCK_MIN_LAYER) "M3"
+set ::env(RT_CLOCK_MIN_LAYER) "M4"
+set ::env(CLOCK_WIRE_RC_LAYERS) "M4 M5"
+set ::env(SIGNAL_WIRE_RC_LAYERS) "M2 M3"
 set ::env(GRT_LAYER_ADJUSTMENTS) "0.99,0,0,0,0,0,0,0"
 set ::env(FP_TAPCELL_DIST) 10
 set ::env(HEURISTIC_ANTENNA_THRESHOLD) 90

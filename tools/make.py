@@ -844,7 +844,9 @@ def librelane():
         f'set ::env(DEFAULT_CORNER) "nom_{tags["tt"]}"',
         'set ::env(TIMING_VIOLATION_CORNERS) "*tt*"',
         "set ::env(MAX_FANOUT_CONSTRAINT) 10",
-        "set ::env(CLOCK_UNCERTAINTY_CONSTRAINT) 0.025",
+        # 10 ps: a flip-flop and a gate are about 40 ps here, so sky130's share
+        # of a period would ask every short path for hold buffers.
+        "set ::env(CLOCK_UNCERTAINTY_CONSTRAINT) 0.01",
         "set ::env(CLOCK_TRANSITION_CONSTRAINT) 0.05",
         "set ::env(TIME_DERATING_CONSTRAINT) 5",
         "set ::env(IO_DELAY_CONSTRAINT) 20",
@@ -887,12 +889,15 @@ def librelane():
         "set ::env(FP_PDN_CORE_RING_HOFFSET) 1",
         'set ::env(MACRO_BLOCKAGES_LAYER) "M1 M2 M3 M4"',
         "",
-        "# Routing: M2 up (M1 is the cells'), pins on M2 and M3, the clock from M3.",
+        "# Routing: M2 up (M1 is the cells'), pins on M2 and M3, the clock from M4",
+        "# (a sixth of M2's and M3's resistance), and timed as such before routing.",
         'set ::env(FP_IO_HLAYER) "M3"',
         'set ::env(FP_IO_VLAYER) "M2"',
         'set ::env(RT_MIN_LAYER) "M2"',
         'set ::env(RT_MAX_LAYER) "M6"',
-        'set ::env(RT_CLOCK_MIN_LAYER) "M3"',
+        'set ::env(RT_CLOCK_MIN_LAYER) "M4"',
+        'set ::env(CLOCK_WIRE_RC_LAYERS) "M4 M5"',
+        'set ::env(SIGNAL_WIRE_RC_LAYERS) "M2 M3"',
         # One per routing layer of the tech LEF, M1 up: M1 is the cells'.
         f'set ::env(GRT_LAYER_ADJUSTMENTS) "{",".join(["0.99"] + ["0"] * (len(R.METALS) - 1))}"',
         "set ::env(FP_TAPCELL_DIST) 10",
@@ -924,7 +929,8 @@ def librelane():
         "set ::env(MAX_TRANSITION_CONSTRAINT) 0.2",
         "set ::env(MAX_CAPACITANCE_CONSTRAINT) 0.05",
         f'set ::env(CTS_ROOT_BUFFER) "{cell("clkbuf_4")}"',
-        f'set ::env(CTS_CLK_BUFFERS) "{cell("clkbuf_4")} {cell("clkbuf_1")}"',
+        # clkbuf_4 alone: a tree with clkbuf_1 in it is twice as slow.
+        f'set ::env(CTS_CLK_BUFFERS) "{cell("clkbuf_4")}"',
         f'set ::env(CELL_PAD_EXCLUDE) "{cell("tap*")} {cell("decap*")} {cell("fill*")}"',
         "set ::env(GPL_CELL_PADDING) 0",
         "set ::env(DPL_CELL_PADDING) 0",
@@ -946,10 +952,13 @@ def librelane():
     write("libs.tech/librelane/meta.json", json.dumps(meta, indent=1) + "\n")
     # Design settings sized for these cells, which LibreLane takes only from a
     # design's config: the server puts them in a run's config unless it sets
-    # them. Hold is repaired to a margin of about one buffer (buf_1 in tt,
-    # mid-table, 24 ps), as LibreLane's 0.1 ns is for sky130's; at 0.1 ns
-    # repair here needs over a hundred buffers for a few flip-flops and stops.
-    defaults = {"PL_RESIZER_HOLD_SLACK_MARGIN": 0.02, "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.02}
+    # them. Hold is repaired to a margin of 10 ps, as LibreLane's 0.1 ns is
+    # for sky130's: a 4096 flip-flop pipeline needs 37 buffers at 10 ps, and
+    # more buffers than it has cells at 20 ps with the clock's old settings.
+    # The clock tree's leaves are groups of 8 sinks within 20 um; LibreLane's
+    # own groups, sized for sky130, make three times the buffers.
+    defaults = {"PL_RESIZER_HOLD_SLACK_MARGIN": 0.01, "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.01,
+                "CTS_SINK_CLUSTERING_SIZE": 8, "CTS_SINK_CLUSTERING_MAX_DIAMETER": 20}
     write("libs.tech/librelane/defaults.json", json.dumps(defaults, indent=1) + "\n")
     tracks = []
     for name, _, pitch, *_ in R.METALS:
