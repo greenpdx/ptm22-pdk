@@ -168,7 +168,7 @@ library (ptm22_sram_1rw_256x32__tt_0p80v_25c) {
         cell_rise (sram_load) { values ("0.3958, 0.4066, 0.4436") ; }
         rise_transition (sram_load) { values ("0.0101, 0.0252, 0.0866") ; }
         cell_fall (sram_load) { values ("0.4150, 0.4280, 0.4664") ; }
-        fall_transition (sram_load) { values ("0.0133, 0.0265, 0.0789") ; }
+        fall_transition (sram_load) { values ("0.0133, 0.0265, 0.0790") ; }
       }
     }
   }

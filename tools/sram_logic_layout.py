@@ -52,6 +52,7 @@ DIFF_OVER = SL.DIFF_OVER
 IMP_ENC = SL.IMP_ENC
 WELL_ENC = SL.WELL_ENC
 PITCH = 64  # M2 and M3 pitch
+PIN_LEN = 100  # a macro pin's length in from the edge (a port that leaves downwards)
 
 # Depths from the PMOS row's outer contacts, towards the NMOS row.
 D = {"vdd": -64, "po": 0, "pg": 64, "pi": 128, "mid": 227, "ni": 326, "ng": 390, "no": 454, "vss": 518}
@@ -81,6 +82,20 @@ class Block:
         self.blocked = []  # (x, y0, y1): M2 already there
         self.port_blocked = []  # x where a port must not leave (M2 outside the block there)
         self.port_x = {}
+        # A port that leaves downwards is a macro's pin: with pin_grid (the
+        # block's x origin in the macro, its x's sign there, the routing
+        # tracks' pitch) its last PIN_LEN are jogged onto a track, pin_x.
+        self.pin_grid = None
+        self.pin_x = {}
+
+    def on_grid(self, x):
+        """The tracks either side of x (the block's own x), the nearer first; x itself if it is on one."""
+        if not self.pin_grid:
+            return [x]
+        origin, sign, pitch = self.pin_grid
+        at = origin + sign * x
+        lo = at // pitch * pitch
+        return [(g - origin) * sign for g in sorted({lo, lo if at == lo else lo + pitch}, key=lambda g: abs(g - at))]
 
     def y(self, pair, d):
         y0, s = pair
@@ -343,27 +358,45 @@ class Block:
             way = port_of.get(id(t))
             if len(nets[net]) < 2 and net not in self.globals and not way and net not in ("VDD", "VSS"):
                 return  # one terminal and nowhere to go
+            xp = None  # a pin's x, on a track
             for x, ys in cands:
                 ya, yb = min(ys + (ty[k],)), max(ys + (ty[k],))
                 if way == "up":
                     yb = top
                 elif way == "down":
                     ya = bot
-                if free(x, ya, yb) and not (way and any(abs(x - b) < PITCH for b in self.port_blocked)):
+                if way and any(abs(x - b) < PITCH for b in self.port_blocked):
+                    continue
+                if way == "down" and self.pin_grid:
+                    # Straight down if x is on a track; else down to PIN_LEN
+                    # from the edge, across, and down the track.
+                    xp = next((g for g in self.on_grid(x) if M1H <= g <= self.width - M1H
+                               and not any(abs(g - b) < PITCH for b in self.port_blocked)
+                               and (free(x, ya, yb) if g == x else
+                                    free(x, bot + PIN_LEN + V_END, yb) and free(g, bot + V_END, bot + PIN_LEN + 2 * M1H - V_END))), None)
+                    if xp is not None:
+                        break
+                elif free(x, ya, yb):
                     break
             else:
                 xs = [x for x, _ in cands]
                 near = [o for o in owners if min(xs) - PITCH < o[0] < max(xs) + PITCH]
                 raise AssertionError(f"no room for a stub of {net}, x {min(xs)}..{max(xs)}; near: {near}")
+            if xp is not None and xp != x:
+                ya = bot + PIN_LEN + V_END
+                take(xp, bot + V_END, bot + PIN_LEN + 2 * M1H - V_END, net + " pin")
+                c.m("M2", xp - M1H, bot, xp + M1H, bot + PIN_LEN + 2 * M1H)
+                c.m("M2", min(x, xp) - M1H, bot + PIN_LEN, max(x, xp) + M1H, bot + PIN_LEN + 2 * M1H)
             take(x, ya, yb, net)
             for yv in ys:
                 c.cut("V1", x, yv)
-            c.m("M2", x - M1H, ya - (0 if way == "down" else V_END), x + M1H, yb + (0 if way == "up" else V_END))
+            c.m("M2", x - M1H, ya - (0 if way == "down" and xp in (None, x) else V_END), x + M1H, yb + (0 if way == "up" else V_END))
             c.cut("V2", x, ty[k])
             xs_on[k].append(x)
             self.labels.setdefault(net, (x, ys[0]))
             if way:
                 self.port_x[net] = x
+                self.pin_x[net] = x if xp is None else xp
 
         def joiner(n):
             """One M2 from the top part's track to the bottom part's."""
@@ -677,14 +710,18 @@ def control_columns(width=None, rows=64, port=0, masks=0):
     return bottom, top, anchored
 
 
-def control(width, name="ptm22_sram__control", y0=0, n_tracks=None, power=(), rows=64, port=0, masks=0, port_blocked=()):
+def control(width, name="ptm22_sram__control", y0=0, n_tracks=None, power=(), rows=64, port=0, masks=0, port_blocked=(),
+            pin_grid=None):
     """The control strip, width wide; its top pair's PMOS outer contacts at y0.
     power: (x, "VDD" or "VSS") where a grid strap comes down: a via stack up
     to an M3 pad on each of that net's rails, kept clear by the router.
-    port_blocked: x where no port may leave (M2 outside the strip there)."""
+    port_blocked: x where no port may leave (M2 outside the strip there).
+    pin_grid: where the strip sits on the macro's routing tracks (see Block),
+    so that its pins are on them."""
     if n_tracks is None:  # a first pass, to count the channel's tracks
-        n_tracks = control(width, name, y0, 400, power, rows, port, masks, port_blocked).n_tracks + 1
+        n_tracks = control(width, name, y0, 400, power, rows, port, masks, port_blocked, pin_grid).n_tracks + 1
     b = Block(name, width)
+    b.pin_grid = pin_grid
     b.share = True
     b.joiner_near = True  # its split nets' joins by their terminals: short address lines
     b.port_blocked = list(port_blocked)

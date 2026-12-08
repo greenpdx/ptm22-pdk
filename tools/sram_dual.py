@@ -117,13 +117,14 @@ def rows1(rows):
     return [(f"PA{i % 8}", f"PB{i // 8}") for i in range(rows)] + [("VSS", "VSS"), ("RA", "RA")]
 
 
-def strip(width, port, rows, masks, power=(), port_blocked=()):
+def strip(width, port, rows, masks, power=(), port_blocked=(), pin_grid=None):
     """A control strip at least width wide, its pins labelled."""
     name = f"ptm22_sram__control{port}"
     crows = 128 if rows > 64 else 64
     for _ in range(4):
         try:
-            b = LG.control(width, name=name, power=power, rows=crows, port=port, masks=masks, port_blocked=port_blocked)
+            b = LG.control(width, name=name, power=power, rows=crows, port=port, masks=masks, port_blocked=port_blocked,
+                           pin_grid=pin_grid)
             break
         except AssertionError as e:
             m = re.search(r"columns reach (\d+)", str(e))
@@ -178,8 +179,10 @@ def layout(rows, cols):
     jog = JOG
     for _ in range(4):
         place(g, jog)
-        b0 = strip(g["wctl"], 0, rows, masks, port_blocked=[x - BUSW for x in wenb_x])
-        b1 = strip(g["wctl"], 1, rows, 0)
+        # Where each strip sits on the macro's M2 tracks (port 1's is turned half a turn).
+        grid0, grid1 = (BUSW, 1, PL.M2_TRACKS[1]), (g["xRBe"], -1, PL.M2_TRACKS[1])
+        b0 = strip(g["wctl"], 0, rows, masks, port_blocked=[x - BUSW for x in wenb_x], pin_grid=grid0)
+        b1 = strip(g["wctl"], 1, rows, 0, pin_grid=grid1)
         need = max(b0.width, b1.width)
         if need <= g["wctl"]:
             break
@@ -198,18 +201,20 @@ def layout(rows, cols):
     def ty(yy):
         return y1 - yy
 
-    # Data pins on M4: port 0's (one jogs right on M3 if it would crowd the last), port 1's.
+    # Data pins on M4, each on a routing track, reached by a jog on M3: port 0's
+    # (the next track, if the nearest is the last pin's), port 1's.
     pins0, last = [], -10 ** 9
     for x in sorted(XA + k * GW + db.port_x[n] for k in range(groups) for n in ("DIN", "DOUT")):
-        last = max(x, last + 2 * M4H + MW4)
+        last = max(PL.on_track(x, PL.M4_TRACKS), last + PL.M4_TRACKS[1])
         pins0.append((x, last))
-    pins1 = [tx(k * GW + db1.port_x["DOUT"]) for k in range(groups)]  # its group k is the array's groups - 1 - k
+    # Port 1's group k is the array's groups - 1 - k.
+    pins1 = [(x, PL.on_track(x, PL.M4_TRACKS)) for x in (tx(k * GW + db1.port_x["DOUT"]) for k in range(groups))]
 
     # The grid's straps: in each group a VSS, a VDD and a VDDA strap, clear of
     # the data pins' M4. Under a strap, in each strip, a via stack onto that
     # net's rails where no M2 crosses them (so the strip routes the same with
     # it), if there is such a place.
-    m4 = [x4 for _, x4 in pins0] + pins1
+    m4 = [x4 for _, x4 in pins0 + pins1]
     cross0 = {n: [BUSW + x for x in b0.crossing(n)] for n in ("VSS", "VDD")}
     cross1 = {n: [xRBe - x for x in b1.crossing(n)] for n in ("VSS", "VDD")}
 
@@ -242,8 +247,8 @@ def layout(rows, cols):
     for net in ("VSS", "VDD"):
         n = [sum(1 for _, m in st if m == net) for st in (st0, st1)]
         assert min(n) >= groups // 2, f"too few of {net}'s straps reach a strip: {n} of {groups}"
-    b0 = strip(b0.width, 0, rows, masks, st0, [x - BUSW for x in wenb_x])
-    b1 = strip(b1.width, 1, rows, 0, st1)
+    b0 = strip(b0.width, 0, rows, masks, st0, [x - BUSW for x in wenb_x], grid0)
+    b1 = strip(b1.width, 1, rows, 0, st1, pin_grid=grid1)
 
     w = SL.Cell(f"ptm22_sram__dwire_{rows}x{cols}")
 
@@ -251,7 +256,7 @@ def layout(rows, cols):
     CTL_COL = [f"WSEL{k}" for k in range(4)] + [f"RSB{k}" for k in range(4)] + ["PREB", "SAE", "CK", "CKB"]
     wen = [f"WENB{m}" for m in range(masks)]
     y_j = db.bot - 100  # DIN, DOUT: V2 and V3 here
-    y_jog = y_j - 64  # or here, when one jogs right on M3 to its M4
+    y_jog = y_j - 64  # or here: a group's two pins jog on a track each
     t0 = y_jog - 128
     order = ["RBL", None] + [n for n in b0.port_x if n in bus or n in CTL_COL] + wen
     track = {n: t0 - 64 * k for k, n in enumerate(order) if n}
@@ -326,11 +331,11 @@ def layout(rows, cols):
             w.m("M2", x - M1H, yt - V_END, x + M1H, db.bot + 10)
             w.cut("V2", x, yt)
     # DIN, DOUT: on down M2, V2 and V3 onto M4, to the bottom edge.
-    for x, x4 in pins0:
-        yv = y_j if x4 == x else y_jog
+    for i, (x, x4) in enumerate(pins0):
+        yv = y_jog if i % 2 else y_j
         w.m("M2", x - M1H, yv - V_END, x + M1H, db.bot + 10)
         w.cut("V2", x, yv)
-        w.m("M3", x - V3_END, yv - M1H, x4 + V3_END, yv + M1H)
+        w.m("M3", min(x, x4) - V3_END, yv - M1H, max(x, x4) + V3_END, yv + M1H)
         w.cut("V3", x4, yv)
         w.m("M4", x4 - M4H, y_cb, x4 + M4H, yv + V3_END)
 
@@ -506,12 +511,12 @@ def layout(rows, cols):
             w.m("M2", x - M1H, y_pf - 10, x + M1H, tie[net] + V_END)
             w.cut("V2", x, tie[net])
             tie_x[net].append(x)
-    for x in pins1:
+    for x, x4 in pins1:
         w.m("M2", x - M1H, y_pf - 10, x + M1H, y_j1 + V_END)
         w.cut("V2", x, y_j1)
-        w.m("M3", x - V3_END, y_j1 - M1H, x + V3_END, y_j1 + M1H)
-        w.cut("V3", x, y_j1)
-        w.m("M4", x - M4H, y_j1 - V3_END, x + M4H, y_top)
+        w.m("M3", min(x, x4) - V3_END, y_j1 - M1H, max(x, x4) + V3_END, y_j1 + M1H)
+        w.cut("V3", x4, y_j1)
+        w.m("M4", x4 - M4H, y_j1 - V3_END, x4 + M4H, y_top)
     for x, net in straps:  # the tie lines onto the straps
         if net != "VDDA":
             t = "TIE0" if net == "VSS" else "TIE1"
@@ -615,16 +620,16 @@ def layout(rows, cols):
         return f"{m.group(1)}{p}_{m.group(2)}" if m else f"{n}{p}"
 
     for n in d0:
-        x = port[n]
-        pinmap["signal"][pin_of(n, 0)] = {"layer": "M2", "rect": [x - M1H, box[1], x + M1H, box[1] + 100], "dir": "input"}
+        x = BUSW + b0.pin_x[n]
+        pinmap["signal"][pin_of(n, 0)] = {"layer": "M2", "rect": [x - M1H, box[1], x + M1H, box[1] + LG.PIN_LEN], "dir": "input"}
     for n in d1[1:]:
-        x = port1[n]
-        pinmap["signal"][pin_of(n, 1)] = {"layer": "M2", "rect": [x - M1H, box[3] - 100, x + M1H, box[3]], "dir": "input"}
+        x = xRBe - b1.pin_x[n]
+        pinmap["signal"][pin_of(n, 1)] = {"layer": "M2", "rect": [x - M1H, box[3] - LG.PIN_LEN, x + M1H, box[3]], "dir": "input"}
     for x, x4 in pins0:
         k, n = next((k, n) for k in range(groups) for n in ("DIN", "DOUT") if XA + k * GW + db.port_x[n] == x)
         pinmap["signal"][f"{n}0_{k}"] = {"layer": "M4", "rect": [x4 - M4H, box[1], x4 + M4H, box[1] + 400],
                                         "dir": "input" if n == "DIN" else "output"}
-    for k, x in enumerate(pins1):
+    for k, (_, x) in enumerate(pins1):
         pinmap["signal"][f"DOUT1_{groups - 1 - k}"] = {"layer": "M4", "rect": [x - M4H, box[3] - 400, x + M4H, box[3]], "dir": "output"}
     for net in MAINS_Y:
         pinmap["power"][net] = {"layer": "M5", "rects": [[BUSW, round(mm[net] - MAIN // 2), xRBe, round(mm[net] + MAIN // 2)] for mm in mains]}

@@ -70,6 +70,8 @@ reads (GDS, LEF, a Verilog model and blackbox, Liberty in the three corners).
   which keeps the array's leakage low. The logic is on VDD (0.8 V). No level shifter is
   needed between them.
 - **Power pins** are M5 lines across the macro. The macros use M1 to M5.
+- **Signal pins on the routing tracks.** Control pins are on M2 and data pins on M4, each
+  centred on a track, so a router reaches them without leaving its grid.
 - **Checked beyond DRC and LVS.** Reads pass with three sigma of transistor mismatch, each
   LVS is shown to reject wrong schematics, and the power grid's IR drop is solved with the
   currents the simulation draws.
@@ -145,10 +147,14 @@ Every command below is run from the top of this repository.
 
 | Command | Makes |
 | --- | --- |
-| `python3 tools/layout_cells.py` | each logic cell laid out by lclayout, kept only DRC and LVS clean (`build/layout/`) |
+| `python3 tools/layout_cells.py` | each logic cell laid out by lclayout, kept only DRC and LVS clean and with every pin where a router can reach it (`build/layout/`) |
 | `python3 tools/draw_physical.py` | the well tap, fills, decaps and antenna diode, drawn from the rules |
 | `python3 tools/collect_layouts.py` | the layouts gathered into `ptm22_sc.gds` and `ptm22_sc.lef` |
 | `python3 tools/liberty.py [--corners tt,ss,ff] [--jobs N]` | each cell timed by lctime in each corner, merged into one Liberty file per corner |
+
+lclayout may run a cell's own M2 across its input pins, where a router's via would land.
+`layout_cells.py` keeps such a layout out: four cells are laid out with M2 running up and
+down only, and two start from the seed that left their pins clear.
 
 `tools/lctime_run.py` runs lctime with two repairs:
 - every simulation runs at the library's temperature, which lctime otherwise applies only to
@@ -212,6 +218,8 @@ openroad -exit tools/rcx/rules.tcl
 | `klayout -b -r tools/check_klayout.py` | KLayout reads the layer properties and the tech LEF |
 | `python3 tools/check_drc.py` | the DRC deck on each cell's layout |
 | `python3 tools/check_lvs.py` | each cell's layout against its netlist |
+| `python3 tools/check_access.py` | every pin of every cell has a place for a router's via or wire, clear of the cell's own wires |
+| `python3 tools/check_routing.py`, `sh build/routing/all.sh`, then `python3 tools/check_routing.py --read` | OpenROAD finds a way in to every pin of every logic cell and routes four copies of it clean |
 | `python3 tools/check_fo4.py` | an inverter's FO4 delay from the Liberty against ngspice, in each corner |
 | `python3 tools/check_sta.py` | OpenSTA reads each corner's Liberty without a warning, and times a small design Yosys maps onto it |
 | `openroad -exit tools/rcx/check.tcl`, then `python3 tools/check_rcx.py` | OpenRCX extracts its own calibration patterns with the rules within 5 % of the field solver |

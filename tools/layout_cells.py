@@ -6,8 +6,9 @@ time limit, and says which came out. Run where lclayout is, from the repository'
                                   [--router steiner] [cell ...]
 
 The layouts go to build/layout/<cell>/ (GDS, LEF and lclayout's log). A layout is
-kept only LVS clean (lclayout's own check) and DRC clean (ptm22's deck);
-with --tries, another seed is tried until one is. Each seed tries the
+kept only LVS clean (lclayout's own check), DRC clean (ptm22's deck) and with
+every pin where a router can reach it (check_access.py: lclayout may lay a
+cell's own M2 over a pin); with --tries, another seed is tried until one is. Each seed tries the
 placers in turn: lclayout's default (`meta`) is quick on small cells and
 gives up on larger ones (the xor, the adders, the latch and flip-flops);
 its SMT placer solves those.
@@ -27,7 +28,9 @@ import shutil
 import subprocess
 import time
 
+import check_access
 import check_drc
+import collect_layouts
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -38,6 +41,13 @@ PLACEMENTS = ROOT / "tools/placements"
 # Where the SMT placer starts, in transistor columns, for the cells it
 # would otherwise spend hours on (the widths that came out).
 SMT_WIDTH = {f"{LIB}__dfxtp_1": 18, f"{LIB}__dfrtp_1": 24}
+# Cells whose M2 lclayout may run up and down only (M2's own way): run
+# across, it lay over the cell's input pins, and no seed kept them clear.
+M2_UP_ONLY = {f"{LIB}__{c}" for c in ("mux2_1", "mux4_1", "ha_1", "dlclkp_1")}
+# The seed a cell's tries start from: the first that gave a layout with
+# every pin within a router's reach. (The flip-flop does not route with
+# M2 one way only.)
+SEED = {f"{LIB}__dlclkp_1": 2, f"{LIB}__dfxtp_1": 77}
 
 
 def netlist():
@@ -57,7 +67,8 @@ def attempt(cell, spice, timeout, extra, seed, placer):
     out.mkdir(parents=True)
     # lclayout's choices depend on Python's hashing: another seed, another
     # placement and routing to try.
-    env = {**os.environ, "PYTHONHASHSEED": str(seed), "PTM22_SMT_WIDTH": str(SMT_WIDTH.get(cell, 0))}
+    env = {**os.environ, "PYTHONHASHSEED": str(seed), "PTM22_SMT_WIDTH": str(SMT_WIDTH.get(cell, 0)),
+           "PTM22_M2_WAYS": "v" if cell in M2_UP_ONLY else "hv"}
     # A placement kept from before is used as it is; else lclayout stores
     # the one it makes, to be kept if it is the SMT placer's.
     kept = PLACEMENTS / f"{cell}.json"
@@ -88,6 +99,9 @@ def attempt(cell, spice, timeout, extra, seed, placer):
         return "DRC did not run", " | ".join(problem)
     if counts:
         return "DRC", ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))
+    _, size, pins, obs = next(check_access.macros(collect_layouts.lef_of(cell)))
+    if shut := check_access.blocked(size, pins, obs):
+        return "pins", "no way in to " + ", ".join(shut)
     if placer == "smt" and not kept.exists() and placement.exists():
         PLACEMENTS.mkdir(exist_ok=True)
         shutil.copy(placement, kept)
@@ -99,7 +113,8 @@ def one(cell, spice, timeout, extra, tries, placers):
     each seed with each placer in turn."""
     start = time.time()
     said = []
-    for seed in range(tries):
+    first = SEED.get(cell, 0)
+    for seed in range(first, first + tries):
         for placer in placers:
             status, why = attempt(cell, spice, timeout, extra, seed, placer)
             said.append(status)

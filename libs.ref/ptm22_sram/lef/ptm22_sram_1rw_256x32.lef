@@ -13,7 +13,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M2 ;
-        RECT 1.528 0.000 1.560 0.100 ;
+        RECT 1.520 0.000 1.552 0.100 ;
     END
   END A[0]
   PIN A[1]
@@ -21,7 +21,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M2 ;
-        RECT 4.796 0.000 4.828 0.100 ;
+        RECT 4.784 0.000 4.816 0.100 ;
     END
   END A[1]
   PIN A[2]
@@ -29,7 +29,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M2 ;
-        RECT 8.064 0.000 8.096 0.100 ;
+        RECT 8.048 0.000 8.080 0.100 ;
     END
   END A[2]
   PIN A[3]
@@ -37,7 +37,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M2 ;
-        RECT 13.622 0.000 13.654 0.100 ;
+        RECT 13.616 0.000 13.648 0.100 ;
     END
   END A[3]
   PIN A[4]
@@ -45,7 +45,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M2 ;
-        RECT 16.890 0.000 16.922 0.100 ;
+        RECT 16.880 0.000 16.912 0.100 ;
     END
   END A[4]
   PIN A[5]
@@ -53,7 +53,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M2 ;
-        RECT 20.158 0.000 20.190 0.100 ;
+        RECT 20.144 0.000 20.176 0.100 ;
     END
   END A[5]
   PIN A[6]
@@ -61,7 +61,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M2 ;
-        RECT 25.716 0.000 25.748 0.100 ;
+        RECT 25.712 0.000 25.744 0.100 ;
     END
   END A[6]
   PIN A[7]
@@ -69,7 +69,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M2 ;
-        RECT 28.984 0.000 29.016 0.100 ;
+        RECT 28.976 0.000 29.008 0.100 ;
     END
   END A[7]
   PIN CLK
@@ -77,7 +77,7 @@ MACRO ptm22_sram_1rw_256x32
     USE CLOCK ;
     PORT
       LAYER M2 ;
-        RECT 42.179 0.000 42.211 0.100 ;
+        RECT 42.160 0.000 42.192 0.100 ;
     END
   END CLK
   PIN DIN[0]
@@ -85,7 +85,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 8.180 0.000 8.244 0.400 ;
+        RECT 8.224 0.000 8.288 0.400 ;
     END
   END DIN[0]
   PIN DIN[1]
@@ -93,7 +93,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 11.580 0.000 11.644 0.400 ;
+        RECT 11.552 0.000 11.616 0.400 ;
     END
   END DIN[1]
   PIN DIN[2]
@@ -101,7 +101,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 14.980 0.000 15.044 0.400 ;
+        RECT 15.008 0.000 15.072 0.400 ;
     END
   END DIN[2]
   PIN DIN[3]
@@ -109,7 +109,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 18.380 0.000 18.444 0.400 ;
+        RECT 18.336 0.000 18.400 0.400 ;
     END
   END DIN[3]
   PIN DIN[4]
@@ -117,7 +117,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 21.780 0.000 21.844 0.400 ;
+        RECT 21.792 0.000 21.856 0.400 ;
     END
   END DIN[4]
   PIN DIN[5]
@@ -125,7 +125,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 25.180 0.000 25.244 0.400 ;
+        RECT 25.120 0.000 25.184 0.400 ;
     END
   END DIN[5]
   PIN DIN[6]
@@ -133,7 +133,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 28.580 0.000 28.644 0.400 ;
+        RECT 28.576 0.000 28.640 0.400 ;
     END
   END DIN[6]
   PIN DIN[7]
@@ -141,7 +141,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 31.980 0.000 32.044 0.400 ;
+        RECT 32.032 0.000 32.096 0.400 ;
     END
   END DIN[7]
   PIN DIN[8]
@@ -149,7 +149,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 35.380 0.000 35.444 0.400 ;
+        RECT 35.360 0.000 35.424 0.400 ;
     END
   END DIN[8]
   PIN DIN[9]
@@ -157,7 +157,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 38.780 0.000 38.844 0.400 ;
+        RECT 38.816 0.000 38.880 0.400 ;
     END
   END DIN[9]
   PIN DIN[10]
@@ -165,7 +165,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 42.180 0.000 42.244 0.400 ;
+        RECT 42.144 0.000 42.208 0.400 ;
     END
   END DIN[10]
   PIN DIN[11]
@@ -173,7 +173,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 45.580 0.000 45.644 0.400 ;
+        RECT 45.600 0.000 45.664 0.400 ;
     END
   END DIN[11]
   PIN DIN[12]
@@ -181,7 +181,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 48.980 0.000 49.044 0.400 ;
+        RECT 48.928 0.000 48.992 0.400 ;
     END
   END DIN[12]
   PIN DIN[13]
@@ -189,7 +189,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 52.380 0.000 52.444 0.400 ;
+        RECT 52.384 0.000 52.448 0.400 ;
     END
   END DIN[13]
   PIN DIN[14]
@@ -197,7 +197,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 55.780 0.000 55.844 0.400 ;
+        RECT 55.840 0.000 55.904 0.400 ;
     END
   END DIN[14]
   PIN DIN[15]
@@ -205,7 +205,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 59.180 0.000 59.244 0.400 ;
+        RECT 59.168 0.000 59.232 0.400 ;
     END
   END DIN[15]
   PIN DIN[16]
@@ -213,7 +213,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 62.580 0.000 62.644 0.400 ;
+        RECT 62.624 0.000 62.688 0.400 ;
     END
   END DIN[16]
   PIN DIN[17]
@@ -221,7 +221,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 65.980 0.000 66.044 0.400 ;
+        RECT 65.952 0.000 66.016 0.400 ;
     END
   END DIN[17]
   PIN DIN[18]
@@ -229,7 +229,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 69.380 0.000 69.444 0.400 ;
+        RECT 69.408 0.000 69.472 0.400 ;
     END
   END DIN[18]
   PIN DIN[19]
@@ -237,7 +237,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 72.780 0.000 72.844 0.400 ;
+        RECT 72.736 0.000 72.800 0.400 ;
     END
   END DIN[19]
   PIN DIN[20]
@@ -245,7 +245,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 76.180 0.000 76.244 0.400 ;
+        RECT 76.192 0.000 76.256 0.400 ;
     END
   END DIN[20]
   PIN DIN[21]
@@ -253,7 +253,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 79.580 0.000 79.644 0.400 ;
+        RECT 79.520 0.000 79.584 0.400 ;
     END
   END DIN[21]
   PIN DIN[22]
@@ -261,7 +261,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 82.980 0.000 83.044 0.400 ;
+        RECT 82.976 0.000 83.040 0.400 ;
     END
   END DIN[22]
   PIN DIN[23]
@@ -269,7 +269,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 86.380 0.000 86.444 0.400 ;
+        RECT 86.432 0.000 86.496 0.400 ;
     END
   END DIN[23]
   PIN DIN[24]
@@ -277,7 +277,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 89.780 0.000 89.844 0.400 ;
+        RECT 89.760 0.000 89.824 0.400 ;
     END
   END DIN[24]
   PIN DIN[25]
@@ -285,7 +285,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 93.180 0.000 93.244 0.400 ;
+        RECT 93.216 0.000 93.280 0.400 ;
     END
   END DIN[25]
   PIN DIN[26]
@@ -293,7 +293,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 96.580 0.000 96.644 0.400 ;
+        RECT 96.544 0.000 96.608 0.400 ;
     END
   END DIN[26]
   PIN DIN[27]
@@ -301,7 +301,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 99.980 0.000 100.044 0.400 ;
+        RECT 100.000 0.000 100.064 0.400 ;
     END
   END DIN[27]
   PIN DIN[28]
@@ -309,7 +309,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 103.380 0.000 103.444 0.400 ;
+        RECT 103.328 0.000 103.392 0.400 ;
     END
   END DIN[28]
   PIN DIN[29]
@@ -317,7 +317,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 106.780 0.000 106.844 0.400 ;
+        RECT 106.784 0.000 106.848 0.400 ;
     END
   END DIN[29]
   PIN DIN[30]
@@ -325,7 +325,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 110.180 0.000 110.244 0.400 ;
+        RECT 110.240 0.000 110.304 0.400 ;
     END
   END DIN[30]
   PIN DIN[31]
@@ -333,7 +333,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 113.580 0.000 113.644 0.400 ;
+        RECT 113.568 0.000 113.632 0.400 ;
     END
   END DIN[31]
   PIN DOUT[0]
@@ -341,7 +341,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 10.921 0.000 10.985 0.400 ;
+        RECT 10.912 0.000 10.976 0.400 ;
     END
   END DOUT[0]
   PIN DOUT[1]
@@ -349,7 +349,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 14.321 0.000 14.385 0.400 ;
+        RECT 14.368 0.000 14.432 0.400 ;
     END
   END DOUT[1]
   PIN DOUT[2]
@@ -357,7 +357,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 17.721 0.000 17.785 0.400 ;
+        RECT 17.696 0.000 17.760 0.400 ;
     END
   END DOUT[2]
   PIN DOUT[3]
@@ -365,7 +365,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 21.121 0.000 21.185 0.400 ;
+        RECT 21.152 0.000 21.216 0.400 ;
     END
   END DOUT[3]
   PIN DOUT[4]
@@ -373,7 +373,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 24.521 0.000 24.585 0.400 ;
+        RECT 24.480 0.000 24.544 0.400 ;
     END
   END DOUT[4]
   PIN DOUT[5]
@@ -381,7 +381,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 27.921 0.000 27.985 0.400 ;
+        RECT 27.936 0.000 28.000 0.400 ;
     END
   END DOUT[5]
   PIN DOUT[6]
@@ -389,7 +389,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 31.321 0.000 31.385 0.400 ;
+        RECT 31.264 0.000 31.328 0.400 ;
     END
   END DOUT[6]
   PIN DOUT[7]
@@ -397,7 +397,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 34.721 0.000 34.785 0.400 ;
+        RECT 34.720 0.000 34.784 0.400 ;
     END
   END DOUT[7]
   PIN DOUT[8]
@@ -405,7 +405,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 38.121 0.000 38.185 0.400 ;
+        RECT 38.176 0.000 38.240 0.400 ;
     END
   END DOUT[8]
   PIN DOUT[9]
@@ -413,7 +413,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 41.521 0.000 41.585 0.400 ;
+        RECT 41.504 0.000 41.568 0.400 ;
     END
   END DOUT[9]
   PIN DOUT[10]
@@ -421,7 +421,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 44.921 0.000 44.985 0.400 ;
+        RECT 44.960 0.000 45.024 0.400 ;
     END
   END DOUT[10]
   PIN DOUT[11]
@@ -429,7 +429,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 48.321 0.000 48.385 0.400 ;
+        RECT 48.288 0.000 48.352 0.400 ;
     END
   END DOUT[11]
   PIN DOUT[12]
@@ -437,7 +437,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 51.721 0.000 51.785 0.400 ;
+        RECT 51.744 0.000 51.808 0.400 ;
     END
   END DOUT[12]
   PIN DOUT[13]
@@ -445,7 +445,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 55.121 0.000 55.185 0.400 ;
+        RECT 55.072 0.000 55.136 0.400 ;
     END
   END DOUT[13]
   PIN DOUT[14]
@@ -453,7 +453,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 58.521 0.000 58.585 0.400 ;
+        RECT 58.528 0.000 58.592 0.400 ;
     END
   END DOUT[14]
   PIN DOUT[15]
@@ -461,7 +461,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 61.921 0.000 61.985 0.400 ;
+        RECT 61.984 0.000 62.048 0.400 ;
     END
   END DOUT[15]
   PIN DOUT[16]
@@ -469,7 +469,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 65.321 0.000 65.385 0.400 ;
+        RECT 65.312 0.000 65.376 0.400 ;
     END
   END DOUT[16]
   PIN DOUT[17]
@@ -477,7 +477,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 68.721 0.000 68.785 0.400 ;
+        RECT 68.768 0.000 68.832 0.400 ;
     END
   END DOUT[17]
   PIN DOUT[18]
@@ -485,7 +485,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 72.121 0.000 72.185 0.400 ;
+        RECT 72.096 0.000 72.160 0.400 ;
     END
   END DOUT[18]
   PIN DOUT[19]
@@ -493,7 +493,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 75.521 0.000 75.585 0.400 ;
+        RECT 75.552 0.000 75.616 0.400 ;
     END
   END DOUT[19]
   PIN DOUT[20]
@@ -501,7 +501,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 78.921 0.000 78.985 0.400 ;
+        RECT 78.880 0.000 78.944 0.400 ;
     END
   END DOUT[20]
   PIN DOUT[21]
@@ -509,7 +509,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 82.321 0.000 82.385 0.400 ;
+        RECT 82.336 0.000 82.400 0.400 ;
     END
   END DOUT[21]
   PIN DOUT[22]
@@ -517,7 +517,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 85.721 0.000 85.785 0.400 ;
+        RECT 85.664 0.000 85.728 0.400 ;
     END
   END DOUT[22]
   PIN DOUT[23]
@@ -525,7 +525,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 89.121 0.000 89.185 0.400 ;
+        RECT 89.120 0.000 89.184 0.400 ;
     END
   END DOUT[23]
   PIN DOUT[24]
@@ -533,7 +533,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 92.521 0.000 92.585 0.400 ;
+        RECT 92.576 0.000 92.640 0.400 ;
     END
   END DOUT[24]
   PIN DOUT[25]
@@ -541,7 +541,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 95.921 0.000 95.985 0.400 ;
+        RECT 95.904 0.000 95.968 0.400 ;
     END
   END DOUT[25]
   PIN DOUT[26]
@@ -549,7 +549,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 99.321 0.000 99.385 0.400 ;
+        RECT 99.360 0.000 99.424 0.400 ;
     END
   END DOUT[26]
   PIN DOUT[27]
@@ -557,7 +557,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 102.721 0.000 102.785 0.400 ;
+        RECT 102.688 0.000 102.752 0.400 ;
     END
   END DOUT[27]
   PIN DOUT[28]
@@ -565,7 +565,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 106.121 0.000 106.185 0.400 ;
+        RECT 106.144 0.000 106.208 0.400 ;
     END
   END DOUT[28]
   PIN DOUT[29]
@@ -573,7 +573,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 109.521 0.000 109.585 0.400 ;
+        RECT 109.472 0.000 109.536 0.400 ;
     END
   END DOUT[29]
   PIN DOUT[30]
@@ -581,7 +581,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 112.921 0.000 112.985 0.400 ;
+        RECT 112.928 0.000 112.992 0.400 ;
     END
   END DOUT[30]
   PIN DOUT[31]
@@ -589,7 +589,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M4 ;
-        RECT 116.321 0.000 116.385 0.400 ;
+        RECT 116.384 0.000 116.448 0.400 ;
     END
   END DOUT[31]
   PIN EN
@@ -597,7 +597,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M2 ;
-        RECT 35.520 0.000 35.552 0.100 ;
+        RECT 35.504 0.000 35.536 0.100 ;
     END
   END EN
   PIN WE
@@ -605,7 +605,7 @@ MACRO ptm22_sram_1rw_256x32
     USE SIGNAL ;
     PORT
       LAYER M2 ;
-        RECT 32.252 0.000 32.284 0.100 ;
+        RECT 32.240 0.000 32.272 0.100 ;
     END
   END WE
   PIN VSS
@@ -636,87 +636,87 @@ MACRO ptm22_sram_1rw_256x32
     LAYER M1 ;
       RECT 0.000 0.000 117.662 30.596 ;
     LAYER M2 ;
-      RECT 0.000 0.000 1.496 0.132 ;
-      RECT 1.592 0.000 4.764 0.132 ;
-      RECT 4.860 0.000 8.032 0.132 ;
-      RECT 8.128 0.000 13.590 0.132 ;
-      RECT 13.686 0.000 16.858 0.132 ;
-      RECT 16.954 0.000 20.126 0.132 ;
-      RECT 20.222 0.000 25.684 0.132 ;
-      RECT 25.780 0.000 28.952 0.132 ;
-      RECT 29.048 0.000 32.220 0.132 ;
-      RECT 32.316 0.000 35.488 0.132 ;
-      RECT 35.584 0.000 42.147 0.132 ;
-      RECT 42.243 0.000 117.662 0.132 ;
+      RECT 0.000 0.000 1.488 0.132 ;
+      RECT 1.584 0.000 4.752 0.132 ;
+      RECT 4.848 0.000 8.016 0.132 ;
+      RECT 8.112 0.000 13.584 0.132 ;
+      RECT 13.680 0.000 16.848 0.132 ;
+      RECT 16.944 0.000 20.112 0.132 ;
+      RECT 20.208 0.000 25.680 0.132 ;
+      RECT 25.776 0.000 28.944 0.132 ;
+      RECT 29.040 0.000 32.208 0.132 ;
+      RECT 32.304 0.000 35.472 0.132 ;
+      RECT 35.568 0.000 42.128 0.132 ;
+      RECT 42.224 0.000 117.662 0.132 ;
       RECT 0.000 0.132 117.662 30.596 ;
     LAYER M3 ;
       RECT 0.000 0.000 117.662 30.596 ;
     LAYER M4 ;
-      RECT 0.000 0.000 8.116 0.464 ;
-      RECT 8.308 0.000 10.857 0.464 ;
-      RECT 11.049 0.000 11.516 0.464 ;
-      RECT 11.708 0.000 14.257 0.464 ;
-      RECT 14.449 0.000 14.916 0.464 ;
-      RECT 15.108 0.000 17.657 0.464 ;
-      RECT 17.849 0.000 18.316 0.464 ;
-      RECT 18.508 0.000 21.057 0.464 ;
-      RECT 21.249 0.000 21.716 0.464 ;
-      RECT 21.908 0.000 24.457 0.464 ;
-      RECT 24.649 0.000 25.116 0.464 ;
-      RECT 25.308 0.000 27.857 0.464 ;
-      RECT 28.049 0.000 28.516 0.464 ;
-      RECT 28.708 0.000 31.257 0.464 ;
-      RECT 31.449 0.000 31.916 0.464 ;
-      RECT 32.108 0.000 34.657 0.464 ;
-      RECT 34.849 0.000 35.316 0.464 ;
-      RECT 35.508 0.000 38.057 0.464 ;
-      RECT 38.249 0.000 38.716 0.464 ;
-      RECT 38.908 0.000 41.457 0.464 ;
-      RECT 41.649 0.000 42.116 0.464 ;
-      RECT 42.308 0.000 44.857 0.464 ;
-      RECT 45.049 0.000 45.516 0.464 ;
-      RECT 45.708 0.000 48.257 0.464 ;
-      RECT 48.449 0.000 48.916 0.464 ;
-      RECT 49.108 0.000 51.657 0.464 ;
-      RECT 51.849 0.000 52.316 0.464 ;
-      RECT 52.508 0.000 55.057 0.464 ;
-      RECT 55.249 0.000 55.716 0.464 ;
-      RECT 55.908 0.000 58.457 0.464 ;
-      RECT 58.649 0.000 59.116 0.464 ;
-      RECT 59.308 0.000 61.857 0.464 ;
-      RECT 62.049 0.000 62.516 0.464 ;
-      RECT 62.708 0.000 65.257 0.464 ;
-      RECT 65.449 0.000 65.916 0.464 ;
-      RECT 66.108 0.000 68.657 0.464 ;
-      RECT 68.849 0.000 69.316 0.464 ;
-      RECT 69.508 0.000 72.057 0.464 ;
-      RECT 72.249 0.000 72.716 0.464 ;
-      RECT 72.908 0.000 75.457 0.464 ;
-      RECT 75.649 0.000 76.116 0.464 ;
-      RECT 76.308 0.000 78.857 0.464 ;
-      RECT 79.049 0.000 79.516 0.464 ;
-      RECT 79.708 0.000 82.257 0.464 ;
-      RECT 82.449 0.000 82.916 0.464 ;
-      RECT 83.108 0.000 85.657 0.464 ;
-      RECT 85.849 0.000 86.316 0.464 ;
-      RECT 86.508 0.000 89.057 0.464 ;
-      RECT 89.249 0.000 89.716 0.464 ;
-      RECT 89.908 0.000 92.457 0.464 ;
-      RECT 92.649 0.000 93.116 0.464 ;
-      RECT 93.308 0.000 95.857 0.464 ;
-      RECT 96.049 0.000 96.516 0.464 ;
-      RECT 96.708 0.000 99.257 0.464 ;
-      RECT 99.449 0.000 99.916 0.464 ;
-      RECT 100.108 0.000 102.657 0.464 ;
-      RECT 102.849 0.000 103.316 0.464 ;
-      RECT 103.508 0.000 106.057 0.464 ;
-      RECT 106.249 0.000 106.716 0.464 ;
-      RECT 106.908 0.000 109.457 0.464 ;
-      RECT 109.649 0.000 110.116 0.464 ;
-      RECT 110.308 0.000 112.857 0.464 ;
-      RECT 113.049 0.000 113.516 0.464 ;
-      RECT 113.708 0.000 116.257 0.464 ;
-      RECT 116.449 0.000 117.662 0.464 ;
+      RECT 0.000 0.000 8.160 0.464 ;
+      RECT 8.352 0.000 10.848 0.464 ;
+      RECT 11.040 0.000 11.488 0.464 ;
+      RECT 11.680 0.000 14.304 0.464 ;
+      RECT 14.496 0.000 14.944 0.464 ;
+      RECT 15.136 0.000 17.632 0.464 ;
+      RECT 17.824 0.000 18.272 0.464 ;
+      RECT 18.464 0.000 21.088 0.464 ;
+      RECT 21.280 0.000 21.728 0.464 ;
+      RECT 21.920 0.000 24.416 0.464 ;
+      RECT 24.608 0.000 25.056 0.464 ;
+      RECT 25.248 0.000 27.872 0.464 ;
+      RECT 28.064 0.000 28.512 0.464 ;
+      RECT 28.704 0.000 31.200 0.464 ;
+      RECT 31.392 0.000 31.968 0.464 ;
+      RECT 32.160 0.000 34.656 0.464 ;
+      RECT 34.848 0.000 35.296 0.464 ;
+      RECT 35.488 0.000 38.112 0.464 ;
+      RECT 38.304 0.000 38.752 0.464 ;
+      RECT 38.944 0.000 41.440 0.464 ;
+      RECT 41.632 0.000 42.080 0.464 ;
+      RECT 42.272 0.000 44.896 0.464 ;
+      RECT 45.088 0.000 45.536 0.464 ;
+      RECT 45.728 0.000 48.224 0.464 ;
+      RECT 48.416 0.000 48.864 0.464 ;
+      RECT 49.056 0.000 51.680 0.464 ;
+      RECT 51.872 0.000 52.320 0.464 ;
+      RECT 52.512 0.000 55.008 0.464 ;
+      RECT 55.200 0.000 55.776 0.464 ;
+      RECT 55.968 0.000 58.464 0.464 ;
+      RECT 58.656 0.000 59.104 0.464 ;
+      RECT 59.296 0.000 61.920 0.464 ;
+      RECT 62.112 0.000 62.560 0.464 ;
+      RECT 62.752 0.000 65.248 0.464 ;
+      RECT 65.440 0.000 65.888 0.464 ;
+      RECT 66.080 0.000 68.704 0.464 ;
+      RECT 68.896 0.000 69.344 0.464 ;
+      RECT 69.536 0.000 72.032 0.464 ;
+      RECT 72.224 0.000 72.672 0.464 ;
+      RECT 72.864 0.000 75.488 0.464 ;
+      RECT 75.680 0.000 76.128 0.464 ;
+      RECT 76.320 0.000 78.816 0.464 ;
+      RECT 79.008 0.000 79.456 0.464 ;
+      RECT 79.648 0.000 82.272 0.464 ;
+      RECT 82.464 0.000 82.912 0.464 ;
+      RECT 83.104 0.000 85.600 0.464 ;
+      RECT 85.792 0.000 86.368 0.464 ;
+      RECT 86.560 0.000 89.056 0.464 ;
+      RECT 89.248 0.000 89.696 0.464 ;
+      RECT 89.888 0.000 92.512 0.464 ;
+      RECT 92.704 0.000 93.152 0.464 ;
+      RECT 93.344 0.000 95.840 0.464 ;
+      RECT 96.032 0.000 96.480 0.464 ;
+      RECT 96.672 0.000 99.296 0.464 ;
+      RECT 99.488 0.000 99.936 0.464 ;
+      RECT 100.128 0.000 102.624 0.464 ;
+      RECT 102.816 0.000 103.264 0.464 ;
+      RECT 103.456 0.000 106.080 0.464 ;
+      RECT 106.272 0.000 106.720 0.464 ;
+      RECT 106.912 0.000 109.408 0.464 ;
+      RECT 109.600 0.000 110.176 0.464 ;
+      RECT 110.368 0.000 112.864 0.464 ;
+      RECT 113.056 0.000 113.504 0.464 ;
+      RECT 113.696 0.000 116.320 0.464 ;
+      RECT 116.512 0.000 117.662 0.464 ;
       RECT 0.000 0.464 117.662 30.596 ;
     LAYER M5 ;
       RECT 0.000 0.000 117.662 0.236 ;

@@ -43,6 +43,15 @@ def metal(name):
 # ---- the tech LEF ----
 
 
+def track_offsets(pitch):
+    """Where a layer's first tracks are, across and up (nm). The cells are
+    drawn on lclayout's grid: across, on multiples of the site's width from
+    a cell's left edge; up, half an M1 pitch off the rail's middle. A layer
+    of that pitch has its tracks there, so that every pin is on a track;
+    a wider layer's tracks are half its pitch in, both ways."""
+    return (0 if pitch == R.SITE_WIDTH else pitch // 2), pitch // 2
+
+
 def capacitance(name):
     """Area (pF/um^2) and edge (pF/um) capacitance of a metal, to the
     layer below: a plate over the dielectric under it, and fringe at
@@ -107,7 +116,7 @@ def tlef():
             "  TYPE ROUTING ;",
             f"  DIRECTION {'HORIZONTAL' if direction == 'H' else 'VERTICAL'} ;",
             f"  PITCH {um(pitch)} ;",
-            f"  OFFSET {um(pitch / 2)} ;",
+            f"  OFFSET {' '.join(um(v) for v in track_offsets(pitch))} ;",
             f"  WIDTH {um(width)} ;",
             f"  MINWIDTH {um(width)} ;",
             f"  SPACING {um(space)} ;",
@@ -944,8 +953,8 @@ def librelane():
     write("libs.tech/librelane/defaults.json", json.dumps(defaults, indent=1) + "\n")
     tracks = []
     for name, _, pitch, *_ in R.METALS:
-        for axis in ("X", "Y"):
-            tracks.append(f"{name} {axis} {um(pitch / 2)} {um(pitch)}")
+        for axis, offset in zip(("X", "Y"), track_offsets(pitch)):
+            tracks.append(f"{name} {axis} {um(offset)} {um(pitch)}")
     write(f"libs.tech/librelane/{SCL}/tracks.info", "\n".join(tracks) + "\n")
 
 
