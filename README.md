@@ -3,7 +3,8 @@
 A process that no fab makes, for learning, comparing designs and testing open-source tools.
 **It cannot be manufactured.** The transistors are PTM's 22 nm high-performance models.
 Everything else is made here from one file of rules: layers, design rules, stack, tech LEF,
-DRC and LVS decks, a standard-cell library and its timing in three corners.
+DRC and LVS decks, a standard-cell library and its timing in three corners, and a generator
+of SRAM macros.
 
 Its 7 nm sibling, [7nm-pdk](https://github.com/greenpdx/7nm-pdk), has the same 54 cells on a
 gate-all-around nanosheet process built from the physics up: FO4 3.1 ps against 7.4 ps here.
@@ -16,7 +17,7 @@ The full tables are in [RULES.md](RULES.md).
 - **Supply:** 0.8 V nominal.
 - **Corners:**
   - tt: 0.8 V at 25 °C, the models as published.
-  - ss: 0.72 V at 125 °C.
+  - ss: 0.72 V at 100 °C.
   - ff: 0.88 V at −40 °C.
 - **Corners are derived, not published:** vth0 is moved by ±30 mV and mobility by ±10 %.
 - **Metals:**
@@ -41,6 +42,40 @@ The full tables are in [RULES.md](RULES.md).
 | Physical | tapvpwrvgnd, fill 1/2/4/8, decap 4/8, diode |
 
 Names follow sky130's, so that tools' settings read the same: `ptm22_sc__<cell>_<drive>`.
+
+## The memories (ptm22_sram)
+
+Two SRAM macros, each made by a generator written here: drawn from the rules, DRC and LVS
+clean, simulated from their extracted layouts, and delivered with the views a design flow
+reads (GDS, LEF, a Verilog model and blackbox, Liberty in the three corners).
+
+| | `ptm22_sram_1rw_256x32` | `ptm22_sram_1rw1r_512x32` |
+| --- | --- | --- |
+| Ports | one, read or write | one read or write with a byte write mask, one read only, on one clock |
+| Bit cell | 6T, 850 x 256 nm | 10T, 1398 x 256 nm |
+| Size | 117.7 x 30.6 um | 199.3 x 62.2 um |
+| Clock to output, tt | 0.42 ns | 0.50 ns, 0.55 ns on the read port |
+| Clock to output, ss | 1.28 ns | 1.66 ns, 2.04 ns |
+| Clock to output, ff | 0.21 ns | 0.23 ns, 0.22 ns |
+| Cycle, tt | 0.59 ns | 0.84 ns |
+| Leakage, tt | 14.5 uW | 35 uW |
+
+- **Read data in the same cycle.** An access starts on the clock's rising edge and times
+  itself from a replica column. The output is valid before the next edge, with no second
+  clock, and holds until the next read.
+- **Two ports at once.** In the two-port macro both ports work in the same cycle, on
+  different words or on the same one. Only a read by the second port of the word the first
+  is writing in that cycle is undefined.
+- **Two supplies.** The cells and word lines use the low-power transistors on VDDA (0.95 V),
+  which keeps the array's leakage low. The logic is on VDD (0.8 V). No level shifter is
+  needed between them.
+- **Power pins** are M5 lines across the macro. The macros use M1 to M5.
+- **Checked beyond DRC and LVS.** Reads pass with three sigma of transistor mismatch, each
+  LVS is shown to reject wrong schematics, and the power grid's IR drop is solved with the
+  currents the simulation draws.
+
+The macros' views are in `libs.ref/ptm22_sram/`. The commands in
+[Making the memories](#making-the-memories) make them again.
 
 ## Getting the transistor models
 
@@ -71,11 +106,17 @@ python3 tools/make.py
 | `libs.tech/klayout/ptm22.lyp` | KLayout's layer properties | `make.py` |
 | `libs.tech/klayout/ptm22.map` | LEF/DEF layers to GDS, for stream-out | `make.py` |
 | `libs.tech/klayout/ptm22.drc`, `ptm22.lvs` | KLayout DRC and LVS decks | `make.py` |
+| `libs.tech/klayout/ptm22.lyt` | KLayout's technology, for LibreLane's stream-out | `make.py` |
+| `libs.tech/magic/ptm22.tech`, `.magicrc`, `.tcl` | Magic's tech file and setup: stream-out, a design's LEF, extraction for LVS | `make.py` |
+| `libs.tech/netgen/ptm22_setup.tcl` | Netgen's setup, for a design's LVS | `make.py` |
+| `libs.tech/librelane/` | LibreLane's PDK config, the cell library's config and tracks, `meta.json`, the flow's steps this PDK leaves out, and `defaults.json`, design settings sized for these cells (the hold margin) | `make.py` |
+| `libs.tech/openrcx/ptm22.rules` | OpenRCX's rules: capacitance of each metal over, under and between the others, for a routed design's extraction and final timing; `stack.json`, the metals they are made from | `make.py`, `rcx_reference.py`, OpenRCX |
 | `libs.tech/creda/ptm22.stack` | a 3D layer stack for viewers | `make.py` |
 | `libs.ref/ptm22_sc/spice/ptm22_sc.spice` | the 54 cells as transistor netlists | `cells.py` |
 | `libs.ref/ptm22_sc/cells.json` | each cell's pins, kind and function | `cells.py` |
 | `libs.ref/ptm22_sc/gds/ptm22_sc.gds`, `lef/ptm22_sc.lef` | the cells' layouts and LEF abstracts | `layout_cells.py`, `draw_physical.py`, `collect_layouts.py` |
-| `libs.ref/ptm22_sc/lib/ptm22_sc__<corner>.lib` | Liberty timing and power: `tt_0p80v_25c`, `ss_0p72v_125c`, `ff_0p88v_m40c` | `liberty.py` |
+| `libs.ref/ptm22_sc/lib/ptm22_sc__<corner>.lib` | Liberty timing and power: `tt_0p80v_25c`, `ss_0p72v_100c`, `ff_0p88v_m40c` | `liberty.py` |
+| `libs.ref/ptm22_sram/gds`, `lef`, `verilog`, `lib` | the two SRAM macros: layout, LEF abstract, Verilog model and blackbox, Liberty in the three corners | the `sram_*.py` tools, copied from `build/sram/macro/` |
 | `models/inv_fo4.sp` | an FO4 inverter chain, to try the models | hand |
 
 To make the rule-derived files again after changing `rules.py` or `cells.py`:
@@ -92,10 +133,11 @@ python3 tools/make.py && python3 tools/cells.py
 
 ## The tools it needs
 
-- **ngspice** for the models and the cell checks.
+- **ngspice** for the models, the cell checks and the memories.
 - **KLayout**, with its Python module, for DRC, LVS and the physical cells.
 - **librecell** (`lclayout` and `lctime`) for the layouts and the timing.
 - **OpenSTA** and **Yosys** for the timing check.
+- **Icarus Verilog** for the memories' model check.
 
 Every command below is run from the top of this repository.
 
@@ -113,6 +155,55 @@ Every command below is run from the top of this repository.
   flip-flops;
 - the flip-flops' clock-to-output window is long enough for the slow corner.
 
+## Making the memories
+
+The cells need the low-power model card (see above). Each step reads what the one before
+wrote under `build/sram/`. The simulations run many ngspice jobs at once.
+
+| Command | Makes |
+| --- | --- |
+| `python3 tools/sram_bitcell.py check` | the bit cells' margins in every corner: read stability, write margin, mismatch |
+| `python3 tools/sram_layout.py` | the bit cells drawn and checked: DRC alone and in an array, LVS |
+
+The one-port macro (64 rows of 128 cells, four columns to a bit):
+
+| Command | Makes |
+| --- | --- |
+| `python3 tools/sram_periph_layout.py bank 64 128` | the layout: array, row drivers, column circuits, control and power grid; DRC, LVS and three wrong schematics that LVS must reject |
+| `python3 tools/sram_pex.py` | each wire's capacitance and resistance from the layout |
+| `python3 tools/sram_bank_ctl.py 64 128 3 --pex tt` (and `ss`, `ff`) | a read, a write and the enable simulated on the extracted macro |
+| `python3 tools/sram_char.py tt` (and `ss`, `ff`) | setup, hold, clock to output, pin capacitance, leakage and energy for Liberty |
+| `python3 tools/sram_ir.py` | IR drop on VDD, VDDA and VSS |
+| `python3 tools/sram_views.py` | GDS, LEF, Verilog and Liberty in `build/sram/macro/` |
+| `python3 tools/check_sram_views.py` | the views read by Icarus Verilog, Yosys, OpenSTA and KLayout |
+
+The two-port macro (128 rows of 128 cells):
+
+| Command | Makes |
+| --- | --- |
+| `python3 tools/sram_dual.py` | the layout, DRC, LVS and three wrong schematics (`--once` leaves those out; a full LVS takes most of an hour) |
+| `python3 tools/sram_dual_pex.py` | each wire's capacitance and resistance |
+| `python3 tools/sram_dual_ctl.py --pex` | fifteen cases in each corner: each port's reads and writes, both ports in one cycle, a masked write, reads with three sigma of mismatch |
+| `python3 tools/sram_dual_char.py tt` (and `ss`, `ff`) | the tables for Liberty |
+| `python3 tools/sram_dual_ir.py` | IR drop with both ports working |
+| `python3 tools/sram_dual_views.py` | the views in `build/sram/macro/` |
+| `python3 tools/check_sram_dual_views.py` | the views read by the same four tools |
+
+Both generators take the rows and cells per row as arguments. Only the sizes above have
+been taken through every step.
+
+### OpenRCX's rules
+
+OpenRCX makes its rules from wire patterns it draws itself and a SPEF saying what each
+pattern's wires have. Here that SPEF comes from a 2D field solver (`tools/rcx_reference.py`),
+on the metals in `libs.tech/openrcx/stack.json`:
+
+```
+openroad -exit tools/rcx/patterns.tcl
+python3 tools/rcx_reference.py libs.tech/openrcx/stack.json build/rcx/patterns.def build/rcx/reference.spef
+openroad -exit tools/rcx/rules.tcl
+```
+
 ## Checks
 
 | Command | Checks |
@@ -123,6 +214,7 @@ Every command below is run from the top of this repository.
 | `python3 tools/check_lvs.py` | each cell's layout against its netlist |
 | `python3 tools/check_fo4.py` | an inverter's FO4 delay from the Liberty against ngspice, in each corner |
 | `python3 tools/check_sta.py` | OpenSTA reads each corner's Liberty without a warning, and times a small design Yosys maps onto it |
+| `openroad -exit tools/rcx/check.tcl`, then `python3 tools/check_rcx.py` | OpenRCX extracts its own calibration patterns with the rules within 5 % of the field solver |
 
 ## Not yet
 
@@ -135,7 +227,16 @@ Every command below is run from the top of this repository.
   to 0.01 ps in every corner, so the tables look right; the gap is thought to come from the
   check itself, which compares a real inverter chain's waveform with tables made from linear
   input ramps. Not yet proven.
-- **A LibreLane PDK configuration.**
+- **The two-port memory's read port** is at 0.55 ns from clock to output in tt, where 0.5 ns
+  was the aim. A faster setting of its replica fails the mismatch check in ff.
+- **The memories' extraction** is this repository's own (plates, a fringe term and each
+  wire's longest run), not a field solver's, and the IR drop's peak has no decoupling in it.
+- **Memory sizes:** one size of each macro is verified. There is no compiler for other
+  word counts or widths yet.
+- **Extraction corners:** one set of OpenRCX rules (nominal wires) serves every timing corner.
+- **Crossing layers as plates:** the rules take the layer over or under a wire as a solid plate, so
+  capacitance to crossing wires is an upper bound. A wire beside one of another layer (OpenRCX's
+  diagonal patterns) and a lone wire come out up to half low in OpenRCX's own check.
 
 ## License
 

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<technology>
+ <name>ptm22</name>
+ <description>ptm22: a synthetic 22 nm process (made by tools/make.py)</description>
+ <dbu>0.001</dbu>
+ <layer-properties_file>ptm22.lyp</layer-properties_file>
+ <add-other-layers>true</add-other-layers>
+</technology>

@@ -3,6 +3,10 @@
     libs.ref/ptm22_sc/techlef/ptm22_sc__nom.tlef   the tech LEF (sites, layers, vias, R and C)
     libs.tech/klayout/ptm22.lyp                     KLayout's layer properties (also CReda's)
     libs.tech/klayout/ptm22.map                     LEF/DEF layers to GDS, for stream-out
+    libs.tech/klayout/ptm22.lyt                     KLayout's technology (LibreLane's stream-out)
+    libs.tech/klayout/ptm22.drc, ptm22.lvs          the DRC and LVS decks
+    libs.tech/librelane/config.tcl                  LibreLane's PDK config
+    libs.tech/librelane/ptm22_sc/                   its cell library's config, tracks.info
     libs.tech/creda/ptm22.stack                     CReda's 3D stack
     libs.tech/ngspice/ptm22.lib                     the models in corners: .lib tt, ss, ff
     RULES.md                                        the rules, as a table
@@ -10,6 +14,7 @@
     python3 tools/make.py        (from the repository's top folder)
 """
 
+import json
 import math
 import re
 from pathlib import Path
@@ -130,12 +135,12 @@ def tlef():
             continue
         half = size / 2
 
-        def rect(layer):
+        def rect(layer, turned=False):
             # The pad: the cut and its enclosure, never narrower than
             # the layer's own wire.
             _, direction, _, width, _, _, _ = metal(layer)
             along, across = max(half + end, width / 2), max(half + side, width / 2)
-            x, y = (along, across) if direction == "H" else (across, along)
+            x, y = (along, across) if (direction == "H") != turned else (across, along)
             return f"    RECT {um(-x)} {um(-y)} {um(x)} {um(y)} ;"
 
         out += [
@@ -149,6 +154,20 @@ def tlef():
             f"END {name}_C",
             "",
         ]
+        # Onto a cell's pin, the metal below may have to lie the other way:
+        # a pin with a wire beside it has no room for the pad along M1.
+        if name == "V1":
+            out += [
+                f"VIA {name}_T DEFAULT",
+                f"  LAYER {below} ;",
+                rect(below, turned=True),
+                f"  LAYER {name} ;",
+                f"    RECT {um(-half)} {um(-half)} {um(half)} {um(half)} ;",
+                f"  LAYER {above} ;",
+                rect(above),
+                f"END {name}_T",
+                "",
+            ]
     # Arrays of cuts for power, generated to fit.
     for name, below, above, size, space, side, end, ohm in R.CUTS:
         if below == "DIFF":
@@ -221,14 +240,19 @@ def lyp():
 
 
 def layer_map():
-    """KLayout's LEF/DEF layer map: a LEF layer and purpose to GDS."""
-    purposes = {"drawing": "NET,SPNET,VIA", "pin": "PIN", "label": "LEFPIN,LABEL"}
+    """KLayout's LEF/DEF layer map: a LEF layer and purpose to GDS. A pin
+    is metal: drawn on the layer itself and again on its pin datatype,
+    with its name as text on the label datatype (as Magic writes them)."""
     out = ["# LEF/DEF layer, purpose, GDS layer, datatype (KLayout's map)"]
     for name, purpose, layer, dt in layers():
-        if name in ("NWELL", "DIFF", "NIMP", "PIMP", "POLY", "BOUNDARY"):
-            out.append(f"{name} {purposes.get(purpose, 'NET')} {layer} {dt}")
+        if name in ("NWELL", "DIFF", "NIMP", "PIMP", "POLY", "LPDEV", "BOUNDARY"):
+            out.append(f"{name} NET {layer} {dt}")
+        elif purpose == "drawing":
+            out.append(f"{name} {'NET,SPNET,PIN,LEFPIN,VIA' if name.startswith('M') else 'NET,SPNET,VIA'} {layer} {dt}")
+        elif purpose == "pin":
+            out.append(f"{name} PIN,LEFPIN {layer} {dt}")
         else:
-            out.append(f"{name} {purposes[purpose]} {layer} {dt}")
+            out.append(f"NAME {name}/PIN {layer} {dt}")
     out.append(f"DIEAREA ALL {R.BOUNDARY[1]} {R.BOUNDARY[2]}")
     write("libs.tech/klayout/ptm22.map", "\n".join(out) + "\n")
 
@@ -250,22 +274,17 @@ def stack():
         layer, dt = gds[name]
         out.append(f"{layer}/{dt:<6} {bottom:<8} {thick:<9} # {name}")
     write("libs.tech/creda/ptm22.stack", "\n".join(out) + "\n")
-    # The server hands clients their drawing files from its tech folder.
-    serve = ROOT.parent.parent / "tech/ptm22"
-    serve.mkdir(parents=True, exist_ok=True)
-    for made in ("libs.tech/creda/ptm22.stack", "libs.tech/klayout/ptm22.lyp"):
-        (serve / Path(made).name).write_text((ROOT / made).read_text())
 
 
 # ---- the models in corners ----
 
 
 def corners():
-    card = (ROOT / "models/22nm_hp.pm").read_text()
+    cards = {"": (ROOT / "models/22nm_hp.pm").read_text(), "_lp": (ROOT / "models/22nm_lp.pm").read_text()}
 
-    def shifted(corner):
+    def shifted(corner, suffix):
         c = R.CORNERS[corner]
-        text = card
+        text = cards[suffix]
 
         def model(kind, body):
             def vth(m):
@@ -285,8 +304,8 @@ def corners():
         for part in parts:
             kind = re.match(r"\.model\s+\S+\s+(\S+)", part)
             out.append(model(kind.group(1).lower(), part) if kind else part)
-        return "".join(out).replace(".model  nmos  nmos", ".model ptm22_nfet nmos").replace(
-            ".model  pmos  pmos", ".model ptm22_pfet pmos"
+        return "".join(out).replace(".model  nmos  nmos", f".model ptm22_nfet{suffix} nmos").replace(
+            ".model  pmos  pmos", f".model ptm22_pfet{suffix} pmos"
         )
 
     out = [
@@ -296,13 +315,16 @@ def corners():
         "* Made by tools/make.py: tt as published; ss and ff with vth0 moved by dvth",
         "* (both slower or both faster) and u0 scaled.",
         "* Use: .lib ptm22.lib tt   then the devices ptm22_nfet and ptm22_pfet.",
+        "* Each corner also has PTM 22 nm LP, ptm22_nfet_lp and ptm22_pfet_lp, shifted the",
+        "* same way: the SRAM arrays' devices (under LPDEV), on their supply VDDA.",
         "",
     ]
     for corner, c in R.CORNERS.items():
         out += [
             f".lib {corner}",
-            f"* vdd {c['vdd']} V, {c['temp']} C, dvth {c['dvth']:+} V, mobility x{c['mobility']}",
-            shifted(corner).strip(),
+            f"* vdd {c['vdd']} V, vdda {c['vdda']} V, {c['temp']} C, dvth {c['dvth']:+} V, mobility x{c['mobility']}",
+            shifted(corner, "").strip(),
+            shifted(corner, "_lp").strip(),
             f".endl {corner}",
             "",
         ]
@@ -374,6 +396,8 @@ def drc_deck():
     out = [
         "# ptm22's DRC deck, for KLayout. Made by tools/make.py from tools/rules.py.",
         "#   klayout -b -r ptm22.drc -rd input=<gds> -rd report=<lyrdb> [-rd top=<cell>]",
+        "# (LibreLane's KLayout.DRC names the cell topcell.)",
+        "$top ||= $topcell",
         '$top ? source($input, $top) : source($input)',
         'report("ptm22 DRC", $report)',
         "deep",
@@ -406,6 +430,10 @@ def drc_deck():
         f'diff.not(nimp + pimp).output("IM.0", "diffusion with no implant")',
         f'(nimp & pimp).output("IM.1", "n+ and p+ implants overlap")',
         f'poly.width({nm(rule["PO.1"])}).output("PO.1", "poly width < {rule["PO.1"]} nm (the gate length)")',
+        f'lpdev.enclosing(gate.inside(lpdev), {nm(rule["LP.1"])}).output("LP.1", "LPDEV enclosure of a gate < {rule["LP.1"]} nm")',
+        'gate.interacting(lpdev).not_inside(lpdev).output("LP.2", "a gate partly under LPDEV")',
+        f'lpdev.width({nm(rule["LP.3"])}).output("LP.3", "LPDEV width < {rule["LP.3"]} nm")',
+        f'lpdev.space({nm(rule["LP.4"])}).output("LP.4", "LPDEV spacing < {rule["LP.4"]} nm")',
         f'poly.space({nm(rule["PO.2"])}).output("PO.2", "poly spacing < {rule["PO.2"]} nm")',
         f'poly.enclosing(gate, {nm(rule["PO.3"])}, projection).polygons.not(diff).output("PO.3", "poly past diffusion < {rule["PO.3"]} nm")',
         # Poly beside diffusion, not the gate's own edges where it crosses.
@@ -484,17 +512,24 @@ def lvs_deck():
         "",
         "pdiff = diff & pimp",
         "ndiff = diff & nimp",
-        "pgate = (pdiff & poly) & nwell",
-        "ngate = (ndiff & poly).not(nwell)",
-        "psd = (pdiff & nwell) - pgate",
-        "nsd = ndiff.not(nwell) - ngate",
+        "pgate_all = (pdiff & poly) & nwell",
+        "ngate_all = (ndiff & poly).not(nwell)",
+        "# Under LPDEV, a gate is an LP device.",
+        "pgate = pgate_all.not(lpdev)",
+        "ngate = ngate_all.not(lpdev)",
+        "pgate_lp = pgate_all & lpdev",
+        "ngate_lp = ngate_all & lpdev",
+        "psd = (pdiff & nwell) - pgate_all",
+        "nsd = ndiff.not(nwell) - ngate_all",
         "ntap = ndiff & nwell",
         "ptap = pdiff.not(nwell)",
         "# n+ diffusion with no gate: an antenna diode to the substrate.",
-        "ndio = nsd.not_interacting(ngate)",
+        "ndio = nsd.not_interacting(ngate_all)",
         "",
         'extract_devices(mos4("ptm22_pfet"), { "SD" => psd, "G" => pgate, "W" => nwell, "tS" => psd, "tD" => psd, "tG" => poly, "tW" => nwell })',
         'extract_devices(mos4("ptm22_nfet"), { "SD" => nsd, "G" => ngate, "W" => bulk, "tS" => nsd, "tD" => nsd, "tG" => poly, "tW" => bulk })',
+        'extract_devices(mos4("ptm22_pfet_lp"), { "SD" => psd, "G" => pgate_lp, "W" => nwell, "tS" => psd, "tD" => psd, "tG" => poly, "tW" => nwell })',
+        'extract_devices(mos4("ptm22_nfet_lp"), { "SD" => nsd, "G" => ngate_lp, "W" => bulk, "tS" => nsd, "tD" => nsd, "tG" => poly, "tW" => bulk })',
         'extract_devices(diode("ptm22_ndiode"), { "P" => ndio, "N" => ndio, "tA" => bulk, "tC" => ndio })',
         "",
         "connect(psd, cont)",
@@ -526,6 +561,392 @@ def lvs_deck():
         'puts(compare ? "LVS match" : "LVS mismatch")',
     ]
     write("libs.tech/klayout/ptm22.lvs", "\n".join(out) + "\n")
+
+
+# ---- Magic and Netgen ----
+
+
+def magic_tech():
+    """Magic's tech file: each GDS layer a type of its own, the metals
+    joined through their vias, and LEF's layer names, for LibreLane's
+    Magic steps (stream-out, the design's LEF, extraction for LVS).
+
+    A via is a contact type exactly as big as its cut: no squares are
+    made on output, so a GDS read in and written out is unchanged. The
+    base layers are kept but not made into devices: LVS of a design is
+    cell by cell (each cell's transistors are checked by ptm22.lvs).
+    One lambda is one grid step, 1 nm."""
+    metals = [name for name, *_ in R.METALS]
+    n = len(metals)
+    base = [name for name, *_ in R.BASE]
+    via = {f"V{i + 1}": (metals[i], metals[i + 1]) for i in range(n - 1)}
+
+    def t(name):  # a layer's Magic type
+        return name.lower()
+
+    out = [
+        "# ptm22's Magic tech: a synthetic 22 nm process, which no fab makes.",
+        "# Made by tools/make.py from tools/rules.py. Lengths in nm (one lambda).",
+        "tech",
+        "  format 35",
+        "  ptm22",
+        "end",
+        "",
+        "version",
+        "  version 1",
+        '  description "ptm22: synthetic 22 nm, for LibreLane (stream-out, LEF, LVS extraction)"',
+        "end",
+        "",
+        "planes",
+        *(f"  {t(b)}" for b in base),
+        *(f"  metal{i + 1}" for i in range(n)),
+        "  comment",
+        "end",
+        "",
+        "types",
+        *(f"  {t(b)} {t(b)}" for b in base),
+    ]
+    for i, m in enumerate(metals):
+        out.append(f"  metal{i + 1} {t(m)},metal{i + 1}")
+        if f"V{i + 1}" in via:
+            out.append(f"  metal{i + 1} v{i + 1}")
+        out.append(f" -metal{i + 1} obs{t(m)}")
+    out += ["  comment boundary", "end", "", "contact"]
+    out += [f"  {t(v)} {t(lo)} {t(hi)}" for v, (lo, hi) in via.items()]
+    out += ["  stackable", "end", "", "aliases"]
+    out += [f"  all{t(m)} *{t(m)}" for m in metals]
+    out += ["end", "", "styles", "  styletype mos"]
+    looks = {"nwell": 12, "diff": 2, "nimp": 50, "pimp": 51, "poly": 1, "cont": 32, "lpdev": 52}
+    out += [f"  {t(b)} {looks.get(t(b), 53)}" for b in base]
+    for i, m in enumerate(metals):
+        out.append(f"  {t(m)} {20 + i % 8}")
+        out.append(f"  obs{t(m)} {20 + i % 8}")
+        if f"V{i + 1}" in via:
+            out.append(f"  v{i + 1} {20 + i % 8} 32")
+    out += ["  boundary 33", "end", "", "compose"]
+    # An obstruction painted over metal (a cell's LEF has them over its own
+    # rails) leaves the metal: else a pin would be lost under it.
+    for i, m in enumerate(metals):
+        on_plane = [t(m)] + [f"v{k}" for k in (i, i + 1) if f"V{k}" in via]
+        out += [f"  paint {have} obs{t(m)} {have}" for have in on_plane]
+    out += ["end", "", "connect"]
+    out += [f"  {t(b)} {t(b)}" for b in base]
+    out += [f"  all{t(m)} all{t(m)}" for m in metals]
+    out += ["end", ""]
+
+    # GDS out and in: drawing, pins (from port labels), labels.
+    gds = {name: (layer, dt) for name, layer, dt, _ in R.BASE}
+    out += ["cifoutput", "style gdsii", " scalefactor 1 nanometers", " options calma-permissive-labels",
+            " gridlimit 1", ""]
+    for b in base:
+        out += [f" layer {b} {t(b)}", f"  calma {gds[b][0]} {gds[b][1]}"]
+    for i, m in enumerate(metals):
+        g = R.METAL_GDS[m]
+        out += [f" layer {m} all{t(m)}", f"  calma {g} {R.DRAWING}",
+                f" layer {m}PIN", f"  labels all{t(m)} port", f"  calma {g} {R.PIN}",
+                f" layer {m}TXT", f"  labels all{t(m)}", f"  calma {g} {R.LABEL}"]
+        if f"V{i + 1}" in via:
+            out += [f" layer V{i + 1} v{i + 1}", f"  calma {R.VIA_GDS[f'V{i + 1}']} {R.DRAWING}"]
+    # The outline: drawn, or a cell's fixed box (the design's die area).
+    out += [" templayer CELLBOUND", "  boundary", f" layer {R.BOUNDARY[0]} boundary", "  or CELLBOUND",
+            f"  calma {R.BOUNDARY[1]} {R.BOUNDARY[2]}", "end", ""]
+
+    out += ["cifinput", "style gdsii", " scalefactor 1 nanometers", " gridlimit 1",
+            " options ignore-unknown-layer-labels", ""]
+    for b in base:
+        out += [f" layer {t(b)} {b}", f"  labels {b}", f" calma {b} {gds[b][0]} {gds[b][1]}"]
+    for m in metals:
+        g = R.METAL_GDS[m]
+        out += [f" layer {t(m)} {m},{m}PIN,{m}TXT", f"  labels {m}", f"  labels {m}PIN port",
+                f"  labels {m}TXT text", f" calma {m} {g} {R.DRAWING}", f" calma {m}PIN {g} {R.PIN}",
+                f" calma {m}TXT {g} {R.LABEL}"]
+    # The cuts last: a contact painted over its metals.
+    for v in via:
+        out += [f" layer {t(v)} {v}", f" calma {v} {R.VIA_GDS[v]} {R.DRAWING}"]
+    out += [f" layer boundary {R.BOUNDARY[0]}", f" calma {R.BOUNDARY[0]} {R.BOUNDARY[1]} {R.BOUNDARY[2]}",
+            "end", ""]
+
+    # Width and spacing of the metals and cuts: a partial deck (the
+    # signoff is ptm22.drc), so that Magic's own checks mean something.
+    # Before `lef`, which takes a wire's width from here.
+    out += ["drc", " style drc variants (fast),(full)", ""]
+    for name, _, _, width, space, *_ in R.METALS:
+        out += [f' width all{t(name)} {width} "{name}.W: {name} width < {width} nm"',
+                f' spacing all{t(name)} all{t(name)} {space} touching_ok "{name}.S: {name} spacing < {space} nm"']
+    for name, below, _, size, space, *_ in R.CUTS:
+        if below != "DIFF":
+            out += [f' width {t(name)} {size} "{name}.1: {name} width < {size} nm"',
+                    f' spacing {t(name)} {t(name)} {space} touching_ok "{name}.2: {name} spacing < {space} nm"']
+    out += ["end", ""]
+
+    out += ["lef"]
+    out += [f"  masterslice {t(b)} {b}" for b in ("NWELL", "DIFF", "POLY")]
+    out += [f"  routing {t(m)} {m}" for m in metals]
+    out += ["  cut cont CONT"] + [f"  cut {t(v)} {v}" for v in via]
+    out += [f"  obs obs{t(m)} {m}" for m in metals]
+    # A via in a cell's obstructions is an obstruction on the metal under it.
+    out += [f"  obs obs{t(lo)} {v}" for v, (lo, _) in via.items()]
+    out += ["end", ""]
+
+    # Extraction: nets only (no devices), with each metal's sheet
+    # resistance in milliohms.
+    out += ["extract", " style ngspice", " cscale 1", " lambda 0.1", " units microns", " step 10",
+            " sidehalo 1", ""]
+    out += [f" planeorder {t(b)} {k}" for k, b in enumerate(base)]
+    out += [f" planeorder metal{i + 1} {len(base) + i}" for i in range(n)]
+    out.append(f" planeorder comment {len(base) + n}")
+    for name, _, _, _, _, thick, rho in R.METALS:
+        out.append(f" resist all{t(name)}/metal{metals.index(name) + 1} {round(rho * 1e-8 / (thick * 1e-9) * 1000)}")
+    for name, *_, ohm in R.CUTS:
+        if name in via:
+            out.append(f" contact {t(name)} {ohm * 1000:g}")
+    out += ["end", "", "wiring", "end", "", "router", "end", "", "plowing", "end", "", "plot", "end", ""]
+    write("libs.tech/magic/ptm22.tech", "\n".join(out))
+    write("libs.tech/magic/ptm22.magicrc", "\n".join([
+        "# ptm22's .magicrc: LibreLane's Magic steps start from this. Made by tools/make.py.",
+        "set PTM22_MAGIC [file dirname [file normalize [info script]]]",
+        "tech load $PTM22_MAGIC/ptm22.tech",
+        'if {[tech name] != "ptm22"} {quit -noprompt}',
+        "source $PTM22_MAGIC/ptm22.tcl",
+        "snap internal",
+        "ext2spice scale off",
+        "",
+    ]))
+    write("libs.tech/magic/ptm22.tcl", "\n".join([
+        "# ptm22's Magic setup (LibreLane's MAGIC_PDK_SETUP), sourced by ptm22.magicrc.",
+        "set VDD VDD",
+        "set GND VSS",
+        "set SUB VSS",
+        "",
+    ]))
+
+
+def netgen_setup():
+    """Netgen's setup for LVS: the transistors (for a netlist with
+    them in it), and the cells that carry no logic left out."""
+    devices = ["ptm22_nfet", "ptm22_pfet", "ptm22_nfet_lp", "ptm22_pfet_lp"]
+    out = [
+        "# ptm22's Netgen setup, for LVS. Made by tools/make.py.",
+        "permute default",
+        "property default",
+        "property parallel none",
+        "set cells1 [cells list -all -circuit1]",
+        "set cells2 [cells list -all -circuit2]",
+        "",
+        "# Transistors: source and drain swap; fingers side by side are one.",
+        f"foreach dev {{{' '.join(devices)}}} {{",
+        "    foreach c {1 2} {",
+        '        if {[lsearch [set cells$c] $dev] >= 0} {',
+        '            permute "-circuit$c $dev" 1 3',
+        '            property "-circuit$c $dev" parallel enable',
+        '            property "-circuit$c $dev" parallel {l critical}',
+        '            property "-circuit$c $dev" parallel {w add}',
+        '            property "-circuit$c $dev" tolerance {l 0.01} {w 0.01}',
+        '            property "-circuit$c $dev" delete mult',
+        "        }",
+        "    }",
+        "}",
+        "",
+        "# Fills, the tap and decaps only join the rails: not compared.",
+        "foreach c {1 2} {",
+        "    foreach cell [set cells$c] {",
+        f"        if {{[regexp {{^{SCL}__(fill|tapvpwrvgnd|decap)_[0-9]+$}} $cell]}} {{",
+        '            ignore class "-circuit$c $cell"',
+        "        }",
+        "    }",
+        "}",
+        "",
+        "# A cell black-boxed in LVS: its pins matched by name.",
+        "if {[model blackbox]} {",
+        "    foreach cell $cells1 {",
+        '        if {[model "-circuit1 $cell"] == "blackbox" && [lsearch $cells2 $cell] >= 0} {',
+        '            equate pins "-circuit1 $cell" "-circuit2 $cell"',
+        "        }",
+        "    }",
+        "}",
+        "",
+    ]
+    write("libs.tech/netgen/ptm22_setup.tcl", "\n".join(out))
+
+
+# ---- LibreLane ----
+
+SCL = "ptm22_sc"
+
+
+def lib_tag(corner):
+    """The Liberty files' corner tag, as liberty.py names them: tt_0p80v_25c."""
+    v = R.CORNERS[corner]
+    volts = f"{v['vdd']:.2f}".replace(".", "p")
+    temp = f"m{-v['temp']}" if v["temp"] < 0 else f"{v['temp']}"
+    return f"{corner}_{volts}v_{temp}c"
+
+
+def lyt():
+    """KLayout's technology: the DBU and the layer properties. LibreLane's
+    stream-out reads it, with the layer map and the cells' GDS."""
+    out = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        "<technology>",
+        " <name>ptm22</name>",
+        " <description>ptm22: a synthetic 22 nm process (made by tools/make.py)</description>",
+        f" <dbu>{1 / R.DBU_PER_UM}</dbu>",
+        " <layer-properties_file>ptm22.lyp</layer-properties_file>",
+        " <add-other-layers>true</add-other-layers>",
+        "</technology>",
+    ]
+    write("libs.tech/klayout/ptm22.lyt", "\n".join(out) + "\n")
+
+
+def librelane():
+    """LibreLane's PDK config (libs.tech/librelane/config.tcl) and the cell
+    library's (ptm22_sc/config.tcl, tracks.info). Signoff is KLayout's:
+    the stream-out, and DRC with ptm22.drc; there is no Magic tech."""
+    tags = {c: lib_tag(c) for c in R.CORNERS}
+    root = "$::env(PDK_ROOT)/$::env(PDK)"
+    ref = f"{root}/libs.ref/$::env(STD_CELL_LIBRARY)"
+    lib_dict = " ".join(f'"*_{tags[c]}" "{ref}/lib/{SCL}__{tags[c]}.lib"' for c in R.CORNERS)
+    rail = R.RAIL_WIDTH / 1000
+    out = [
+        "# ptm22's LibreLane config: a synthetic 22 nm process, which no fab makes.",
+        "# Made by tools/make.py from tools/rules.py.",
+        "set ::env(PROCESS) 22",
+        f"set ::env(DEF_UNITS_PER_MICRON) {R.DBU_PER_UM}",
+        "",
+        f"if {{ ![info exist ::env(STD_CELL_LIBRARY)] }} {{ set ::env(STD_CELL_LIBRARY) {SCL} }}",
+        f"if {{ ![info exist ::env(STD_CELL_LIBRARY_OPT)] }} {{ set ::env(STD_CELL_LIBRARY_OPT) {SCL} }}",
+        "",
+        'set ::env(VDD_PIN) "VDD"',
+        'set ::env(GND_PIN) "VSS"',
+        f'set ::env(VDD_PIN_VOLTAGE) "{R.CORNERS["tt"]["vdd"]:.2f}"',
+        'set ::env(GND_PIN_VOLTAGE) "0.00"',
+        'set ::env(SCL_POWER_PINS) "VDD"',
+        'set ::env(SCL_GROUND_PINS) "VSS"',
+        "",
+        "# The tech LEF (one: nominal); the cells.",
+        f'set ::env(TECH_LEFS) "nom_* {ref}/techlef/$::env(STD_CELL_LIBRARY)__nom.tlef"',
+        f'set ::env(CELL_LEFS) [glob "{ref}/lef/*.lef"]',
+        f'set ::env(CELL_GDS) [glob "{ref}/gds/*.gds"]',
+        f'set ::env(CELL_SPICE_MODELS) [glob "{ref}/spice/*.spice"]',
+        "",
+        "# Timing: a Liberty per corner, nominal wires.",
+        f"set ::env(LIB) [dict create {lib_dict}]",
+        f'set ::env(STA_CORNERS) "{" ".join(f"nom_{tags[c]}" for c in R.CORNERS)}"',
+        f'set ::env(DEFAULT_CORNER) "nom_{tags["tt"]}"',
+        'set ::env(TIMING_VIOLATION_CORNERS) "*tt*"',
+        "set ::env(MAX_FANOUT_CONSTRAINT) 10",
+        "set ::env(CLOCK_UNCERTAINTY_CONSTRAINT) 0.025",
+        "set ::env(CLOCK_TRANSITION_CONSTRAINT) 0.05",
+        "set ::env(TIME_DERATING_CONSTRAINT) 5",
+        "set ::env(IO_DELAY_CONSTRAINT) 20",
+        "",
+        "# Signoff: KLayout's stream-out and DRC; Magic's stream-out beside it (the two",
+        "# compared by XOR), the design's LEF, and extraction for Netgen's LVS. OpenRCX",
+        "# extracts the wires for the final timing (one set of rules for every corner).",
+        f'set ::env(RCX_RULESETS) "nom_* {root}/libs.tech/openrcx/ptm22.rules"',
+        'set ::env(PRIMARY_GDSII_STREAMOUT_TOOL) "klayout"',
+        f'set ::env(KLAYOUT_TECH) "{root}/libs.tech/klayout/ptm22.lyt"',
+        f'set ::env(KLAYOUT_PROPERTIES) "{root}/libs.tech/klayout/ptm22.lyp"',
+        f'set ::env(KLAYOUT_DEF_LAYER_MAP) "{root}/libs.tech/klayout/ptm22.map"',
+        f'set ::env(KLAYOUT_DRC_RUNSET) "{root}/libs.tech/klayout/ptm22.drc"',
+        f'set ::env(MAGICRC) "{root}/libs.tech/magic/ptm22.magicrc"',
+        f'set ::env(MAGIC_TECH) "{root}/libs.tech/magic/ptm22.tech"',
+        f'set ::env(MAGIC_PDK_SETUP) "{root}/libs.tech/magic/ptm22.tcl"',
+        f'set ::env(NETGEN_SETUP) "{root}/libs.tech/netgen/ptm22_setup.tcl"',
+        "",
+        f'set ::env(TRACKS_INFO_FILE) "{root}/libs.tech/librelane/$::env(STD_CELL_LIBRARY)/tracks.info"',
+        "",
+        "# Power: M1 rails, M4 straps up, M5 across.",
+        "set ::env(FP_PDN_RAIL_LAYER) M1",
+        "set ::env(FP_PDN_VERTICAL_LAYER) M4",
+        "set ::env(FP_PDN_HORIZONTAL_LAYER) M5",
+        "set ::env(FP_PDN_RAIL_OFFSET) 0",
+        f"set ::env(FP_PDN_RAIL_WIDTH) {rail}",
+        "set ::env(FP_PDN_VWIDTH) 0.256",
+        "set ::env(FP_PDN_HWIDTH) 0.256",
+        "set ::env(FP_PDN_VSPACING) 0.256",
+        "set ::env(FP_PDN_HSPACING) 0.256",
+        "set ::env(FP_PDN_VOFFSET) 2",
+        "set ::env(FP_PDN_VPITCH) 12.8",
+        "set ::env(FP_PDN_HOFFSET) 2",
+        "set ::env(FP_PDN_HPITCH) 12.8",
+        "set ::env(FP_PDN_CORE_RING_VWIDTH) 0.256",
+        "set ::env(FP_PDN_CORE_RING_HWIDTH) 0.256",
+        "set ::env(FP_PDN_CORE_RING_VSPACING) 0.256",
+        "set ::env(FP_PDN_CORE_RING_HSPACING) 0.256",
+        "set ::env(FP_PDN_CORE_RING_VOFFSET) 1",
+        "set ::env(FP_PDN_CORE_RING_HOFFSET) 1",
+        'set ::env(MACRO_BLOCKAGES_LAYER) "M1 M2 M3 M4"',
+        "",
+        "# Routing: M2 up (M1 is the cells'), pins on M2 and M3, the clock from M3.",
+        'set ::env(FP_IO_HLAYER) "M3"',
+        'set ::env(FP_IO_VLAYER) "M2"',
+        'set ::env(RT_MIN_LAYER) "M2"',
+        'set ::env(RT_MAX_LAYER) "M6"',
+        'set ::env(RT_CLOCK_MIN_LAYER) "M3"',
+        # One per routing layer of the tech LEF, M1 up: M1 is the cells'.
+        f'set ::env(GRT_LAYER_ADJUSTMENTS) "{",".join(["0.99"] + ["0"] * (len(R.METALS) - 1))}"',
+        "set ::env(FP_TAPCELL_DIST) 10",
+        "set ::env(HEURISTIC_ANTENNA_THRESHOLD) 90",
+        "",
+        f'source "{root}/libs.tech/librelane/$::env(STD_CELL_LIBRARY)/config.tcl"',
+    ]
+    write("libs.tech/librelane/config.tcl", "\n".join(out) + "\n")
+
+    def cell(name):
+        return f"{SCL}__{name}"
+
+    out = [
+        f"# {SCL}'s LibreLane config. Made by tools/make.py.",
+        f'set ::env(PLACE_SITE) "ptm22_site"',
+        f'set ::env(WELLTAP_CELL) "{cell("tapvpwrvgnd_1")}"',
+        # The row's ends: a fill, whose n-well stops at its edges; the logic
+        # cells' and decaps' n-well reach 35 nm past theirs, which beside a
+        # fill lands in its well, but at a row's open end is a sliver.
+        f'set ::env(ENDCAP_CELL) "{cell("fill_2")}"',
+        f'set ::env(FILL_CELLS) "{cell("fill_1")} {cell("fill_2")} {cell("fill_4")} {cell("fill_8")}"',
+        f'set ::env(DECAP_CELLS) "{cell("decap_4")} {cell("decap_8")}"',
+        f'set ::env(DIODE_CELL) "{cell("diode_2")}/DIODE"',
+        f'set ::env(SYNTH_DRIVING_CELL) "{cell("inv_2")}/Y"',
+        f'set ::env(SYNTH_BUFFER_CELL) "{cell("buf_1")}/A/X"',
+        f'set ::env(SYNTH_TIEHI_CELL) "{cell("tiehi_1")}/HI"',
+        f'set ::env(SYNTH_TIELO_CELL) "{cell("tielo_1")}/LO"',
+        "set ::env(OUTPUT_CAP_LOAD) 5",
+        "set ::env(MAX_TRANSITION_CONSTRAINT) 0.2",
+        "set ::env(MAX_CAPACITANCE_CONSTRAINT) 0.05",
+        f'set ::env(CTS_ROOT_BUFFER) "{cell("clkbuf_4")}"',
+        f'set ::env(CTS_CLK_BUFFERS) "{cell("clkbuf_4")} {cell("clkbuf_1")}"',
+        f'set ::env(CELL_PAD_EXCLUDE) "{cell("tap*")} {cell("decap*")} {cell("fill*")}"',
+        "set ::env(GPL_CELL_PADDING) 0",
+        "set ::env(DPL_CELL_PADDING) 0",
+        f'set ::env(SYNTH_EXCLUDED_CELL_FILE) "{root}/libs.tech/librelane/{SCL}/synth_exclude.cells"',
+        f'set ::env(PNR_EXCLUDED_CELL_FILE) "{root}/libs.tech/librelane/{SCL}/pnr_exclude.cells"',
+    ]
+    write(f"libs.tech/librelane/{SCL}/config.tcl", "\n".join(out) + "\n")
+    # Synthesis never picks the physical cells; placement may use every cell.
+    physical = ["tapvpwrvgnd_1", "fill_1", "fill_2", "fill_4", "fill_8", "decap_4", "decap_8", "diode_2"]
+    write(f"libs.tech/librelane/{SCL}/synth_exclude.cells", "\n".join(cell(c) for c in physical) + "\n")
+    write(f"libs.tech/librelane/{SCL}/pnr_exclude.cells", "")
+    # The flow's steps this PDK has no files for yet, taken out (or one put
+    # in another's place): LibreLane reads `meta` from a design's config, and
+    # the server puts this there for a run on ptm22. Magic's DRC is left out:
+    # its deck is partial, and KLayout's is the signoff.
+    no_magic_drc = ["Magic.DRC", "Checker.MagicDRC"]
+    steps = {s: None for s in no_magic_drc + ["OpenROAD.IRDropReport"]}
+    meta = {"version": 2, "flow": "Classic", "substituting_steps": steps}
+    write("libs.tech/librelane/meta.json", json.dumps(meta, indent=1) + "\n")
+    # Design settings sized for these cells, which LibreLane takes only from a
+    # design's config: the server puts them in a run's config unless it sets
+    # them. Hold is repaired to a margin of about one buffer (buf_1 in tt,
+    # mid-table, 24 ps), as LibreLane's 0.1 ns is for sky130's; at 0.1 ns
+    # repair here needs over a hundred buffers for a few flip-flops and stops.
+    defaults = {"PL_RESIZER_HOLD_SLACK_MARGIN": 0.02, "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.02}
+    write("libs.tech/librelane/defaults.json", json.dumps(defaults, indent=1) + "\n")
+    tracks = []
+    for name, _, pitch, *_ in R.METALS:
+        for axis in ("X", "Y"):
+            tracks.append(f"{name} {axis} {um(pitch / 2)} {um(pitch)}")
+    write(f"libs.tech/librelane/{SCL}/tracks.info", "\n".join(tracks) + "\n")
 
 
 def check():
@@ -563,6 +984,16 @@ def check():
         raise SystemExit("rules.py does not hold together:\n  " + "\n  ".join(wrong))
 
 
+def rcx_stack():
+    """The metals as tools/rcx_reference.py reads them, for OpenRCX's rules:
+    each one's bottom, thickness and width (nm) and sheet resistance."""
+    layers = {}
+    for name, _, _, width, _, thick, rho in R.METALS:
+        bottom, _ = R.STACK_UM[name]
+        layers[name] = {"z": round(bottom * 1000), "t": thick, "w": width, "rsq": round(rho * 1e-8 / (thick * 1e-9), 4)}
+    write("libs.tech/openrcx/stack.json", json.dumps({"eps": R.DIELECTRIC_K, "layers": layers}, indent=1) + "\n")
+
+
 if __name__ == "__main__":
     check()
     tlef()
@@ -573,3 +1004,8 @@ if __name__ == "__main__":
     rules_md()
     drc_deck()
     lvs_deck()
+    lyt()
+    magic_tech()
+    netgen_setup()
+    rcx_stack()
+    librelane()

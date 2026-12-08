@@ -103,6 +103,23 @@
   <source>6/0@1</source>
  </properties>
  <properties>
+  <frame-color>#8080ff</frame-color>
+  <fill-color>#8080ff</fill-color>
+  <frame-brightness>0</frame-brightness>
+  <fill-brightness>0</fill-brightness>
+  <dither-pattern>I3</dither-pattern>
+  <line-style/>
+  <valid>true</valid>
+  <visible>true</visible>
+  <transparent>false</transparent>
+  <width>1</width>
+  <marked>false</marked>
+  <xfill>false</xfill>
+  <animation>0</animation>
+  <name>LPDEV.drawing - 7/0</name>
+  <source>7/0@1</source>
+ </properties>
+ <properties>
   <frame-color>#3c8cff</frame-color>
   <fill-color>#3c8cff</fill-color>
   <frame-brightness>0</frame-brightness>

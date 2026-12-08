@@ -38,11 +38,99 @@ def lef_of(name):
     big = name.upper()
     text = re.sub(rf"\b{big}\b", name, text)
     text = text.replace(" SYMMETRY X Y R90 ;", " SYMMETRY X Y ;")
-    # VSS is ground.
-    text = re.sub(r"(PIN VSS\n(?:.*\n)*?\s*USE )POWER", r"\1GROUND", text, count=1)
+    # VSS is ground (within its own PIN: the physical cells have it GROUND
+    # already, and their VDD's POWER must stay).
+    text = re.sub(r"PIN VSS\n.*?END VSS", lambda m: m.group(0).replace("USE POWER", "USE GROUND"), text, count=1, flags=re.S)
     # A LAYER with nothing after it, before another LAYER or the END.
     text = re.sub(r"\n\s*LAYER \w+ ;\s*(?=\n\s*(?:LAYER|END))", "", text)
-    return text.strip() + "\n"
+    # Each pin's direction, from cells.json: lclayout gives none, or INOUT to
+    # all, and OpenROAD takes a cell with no INPUT for no buffer at all.
+    cell = CELLS.get(name, {})
+    ins, outs = set(cell.get("inputs", [])), set(cell.get("outputs", []))
+    text = re.sub(r"\n\s*DIRECTION \w+ ;", "", text)
+
+    def direction(m):
+        pin = m.group(2)
+        way = "INPUT" if pin in ins else "OUTPUT" if pin in outs else "INOUT"
+        return f"{m.group(1)}\n   DIRECTION {way} ;"
+    text = re.sub(r"(\n\s*PIN (\S+))", direction, text)
+    return whole_pins(name, text).strip() + "\n"
+
+
+def um(nm):
+    return f"{nm / 1000:.3f}"
+
+
+def whole_pins(name, text):
+    """Each signal pin as all of its net's M1 and M2 in the cell: lclayout
+    gives a pin's M1 only, sometimes a square too small to land a via on,
+    and puts the M2 its net jogs on in the obstructions, so no router can
+    reach it. The net is followed through V1 in the cell's GDS; what joins
+    a pin leaves the M2 obstructions."""
+    ly = db.Layout()
+    ly.read(str(BUILD / name / f"{name}.gds"))
+    cell = ly.top_cell()
+
+    def region(*specs):
+        r = db.Region()
+        for spec in specs:
+            li = ly.find_layer(*spec)
+            if li is not None:
+                r.insert(cell.begin_shapes_rec(li))
+        return r.merged()
+    m1, v1, m2 = region((10, 0), (10, 2)), region((11, 0)), region((12, 0), (12, 2))
+    taken = db.Region()
+
+    def mend(m):
+        nonlocal taken
+        pin, body = m.group(1), m.group(2)
+        if "USE SIGNAL" not in body:
+            return m.group(0)
+        rects = [[round(float(v) * 1000) for v in r.split()] for r in re.findall(r"RECT ([-\d. ]+);", body)]
+        a1, a2 = m1.interacting(db.Region([db.Box(*r) for r in rects])), db.Region()
+        while True:
+            cuts = v1.interacting(a1) + v1.interacting(a2)
+            n1, n2 = (m1.interacting(cuts) + a1).merged(), m2.interacting(cuts).merged()
+            if n1.area() == a1.area() and n2.area() == a2.area():
+                break
+            a1, a2 = n1, n2
+        if a2.is_empty():
+            return m.group(0)
+        taken += a2
+        port = ["    PORT", "     CLASS CORE ;"]
+        for layer, reg in (("M1", a1), ("M2", a2)):
+            port.append(f"       LAYER {layer} ;")
+            for piece in reg.each():
+                for t in piece.decompose_trapezoids(0):
+                    b = t.bbox()
+                    port.append(f"        RECT {um(b.left)} {um(b.bottom)} {um(b.right)} {um(b.top)} ;")
+        port.append("    END")
+        body = re.sub(r"    PORT\n.*?\n    END", "\n".join(port), body, count=1, flags=re.S)
+        return f"PIN {pin}\n{body}END {pin}"
+    text = re.sub(r"PIN (\S+)\n(.*?)END \1", mend, text, flags=re.S)
+    # The cell's own V1 cuts, as obstructions: without them the power grid's
+    # via arrays and the router's vias land beside them, closer than V1.2.
+    cuts = [p.bbox() for p in v1.each()]
+    if cuts:
+        lines = ["    LAYER V1 ;"] + [f"     RECT {um(b.left)} {um(b.bottom)} {um(b.right)} {um(b.top)} ;" for b in cuts]
+        text = re.sub(r"\n OBS\n", "\n OBS\n" + "\n".join(lines) + "\n", text, count=1)
+    if taken.is_empty():
+        return text
+
+    def obs(m):
+        rects = [[round(float(v) * 1000) for v in r.split()] for r in re.findall(r"RECT ([-\d. ]+);", m.group(1))]
+        left = db.Region([db.Box(*r) for r in rects]) - taken
+        lines = ["    LAYER M2 ;"]
+        for piece in left.merged().each():
+            for t in piece.decompose_trapezoids(0):
+                b = t.bbox()
+                lines.append(f"     RECT {um(b.left)} {um(b.bottom)} {um(b.right)} {um(b.top)} ;")
+        return "\n".join(lines) + "\n" if len(lines) > 1 else ""
+    head, sep, tail = text.partition("\n OBS\n")
+    return head + sep + re.sub(r"(?m)^    LAYER M2 ;\n((?:\s*RECT [^\n]*\n)*)", obs, tail)
+
+
+CELLS = json.loads((OUT / "cells.json").read_text())
 
 
 def main():

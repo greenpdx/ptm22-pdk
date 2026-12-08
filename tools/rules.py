@@ -32,6 +32,9 @@ BASE = [
     ("PIMP", 4, 0, "p+ implant: PMOS diffusion and substrate taps"),
     ("POLY", 5, 0, "gate (metal gate in the process; poly by name)"),
     ("CONT", 6, 0, "contact: diffusion or gate up to M1"),
+    # Transistors under LPDEV are PTM's LP ones (thicker oxide, higher
+    # threshold): the SRAM arrays', on their own supply VDDA.
+    ("LPDEV", 7, 0, "low-power devices: SRAM arrays' transistors (PTM LP)"),
 ]
 
 # Routing layers, bottom up. Direction, pitch, width, spacing (nm),
@@ -92,6 +95,10 @@ BASE_RULES = [
     ("CO.5", "POLY CONT", 5, "poly enclosure of contact"),
     ("IM.1", "NIMP PIMP", 0, "n+ and p+ implants abut, never overlap"),
     ("IM.2", "NIMP DIFF", 20, "implant enclosure of diffusion"),
+    ("LP.1", "LPDEV POLY", 40, "LPDEV enclosure of a gate under it"),
+    ("LP.2", "LPDEV POLY", 0, "a gate is wholly under LPDEV or wholly out of it"),
+    ("LP.3", "LPDEV", 300, "width"),
+    ("LP.4", "LPDEV", 300, "spacing"),
 ]
 
 # Where each layer sits: bottom and thickness, in microns above the
@@ -127,6 +134,7 @@ LOOK = {
     "PIMP": ("#cc9c00", "I1"),
     "POLY": ("#ff0000", "I9"),
     "CONT": ("#ffffff", "I0"),
+    "LPDEV": ("#8080ff", "I3"),
     "M1": ("#3c8cff", "I5"),
     "V1": ("#90c0ff", "I0"),
     "M2": ("#ff66cc", "I9"),
@@ -152,10 +160,12 @@ VDD = 0.8
 
 # Corners: the models' threshold shifted (V, NMOS and PMOS alike made
 # slower or faster) and mobility scaled, with the supply and temperature.
+# VDDA is the SRAM arrays' supply, for the LP devices (PTM made them for
+# 0.95 V), moved with the corner as VDD is.
 CORNERS = {
-    "tt": {"dvth": 0.0, "mobility": 1.00, "vdd": 0.80, "temp": 25},
-    "ss": {"dvth": 0.03, "mobility": 0.90, "vdd": 0.72, "temp": 125},
-    "ff": {"dvth": -0.03, "mobility": 1.10, "vdd": 0.88, "temp": -40},
+    "tt": {"dvth": 0.0, "mobility": 1.00, "vdd": 0.80, "vdda": 0.95, "temp": 25},
+    "ss": {"dvth": 0.03, "mobility": 0.90, "vdd": 0.72, "vdda": 0.855, "temp": 100},
+    "ff": {"dvth": -0.03, "mobility": 1.10, "vdd": 0.88, "vdda": 1.045, "temp": -40},
 }
 
 # The widest transistor drawn in one piece: a row of a cell holds about

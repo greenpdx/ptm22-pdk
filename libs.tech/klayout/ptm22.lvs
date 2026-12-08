@@ -11,6 +11,7 @@ nimp = input(3, 0)
 pimp = input(4, 0)
 poly = input(5, 0)
 cont = input(6, 0)
+lpdev = input(7, 0)
 m1 = input(10, 0) + input(10, 2)
 m2 = input(12, 0) + input(12, 2)
 m3 = input(14, 0) + input(14, 2)
@@ -31,17 +32,24 @@ bulk = polygon_layer
 
 pdiff = diff & pimp
 ndiff = diff & nimp
-pgate = (pdiff & poly) & nwell
-ngate = (ndiff & poly).not(nwell)
-psd = (pdiff & nwell) - pgate
-nsd = ndiff.not(nwell) - ngate
+pgate_all = (pdiff & poly) & nwell
+ngate_all = (ndiff & poly).not(nwell)
+# Under LPDEV, a gate is an LP device.
+pgate = pgate_all.not(lpdev)
+ngate = ngate_all.not(lpdev)
+pgate_lp = pgate_all & lpdev
+ngate_lp = ngate_all & lpdev
+psd = (pdiff & nwell) - pgate_all
+nsd = ndiff.not(nwell) - ngate_all
 ntap = ndiff & nwell
 ptap = pdiff.not(nwell)
 # n+ diffusion with no gate: an antenna diode to the substrate.
-ndio = nsd.not_interacting(ngate)
+ndio = nsd.not_interacting(ngate_all)
 
 extract_devices(mos4("ptm22_pfet"), { "SD" => psd, "G" => pgate, "W" => nwell, "tS" => psd, "tD" => psd, "tG" => poly, "tW" => nwell })
 extract_devices(mos4("ptm22_nfet"), { "SD" => nsd, "G" => ngate, "W" => bulk, "tS" => nsd, "tD" => nsd, "tG" => poly, "tW" => bulk })
+extract_devices(mos4("ptm22_pfet_lp"), { "SD" => psd, "G" => pgate_lp, "W" => nwell, "tS" => psd, "tD" => psd, "tG" => poly, "tW" => nwell })
+extract_devices(mos4("ptm22_nfet_lp"), { "SD" => nsd, "G" => ngate_lp, "W" => bulk, "tS" => nsd, "tD" => nsd, "tG" => poly, "tW" => bulk })
 extract_devices(diode("ptm22_ndiode"), { "P" => ndio, "N" => ndio, "tA" => bulk, "tC" => ndio })
 
 connect(psd, cont)
