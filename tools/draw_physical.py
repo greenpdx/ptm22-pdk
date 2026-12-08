@@ -97,7 +97,7 @@ class Drawing:
             x0, y0, x1, y1 = pdiff
             e = RULE["NW.3"]
             self.box("NWELL", min(0, x0 - e), y0 - e, max(w, x1 + e), min(H, y1 + e))
-        self.box(*R.BOUNDARY[1:3], 0, 0, w, H)
+        self.box(R.BOUNDARY[1], 0, 0, w, H, R.BOUNDARY[2])
 
     def contact(self, cx, cy):
         self.box("CONT", cx - CONT // 2, cy - CONT // 2, cx + CONT // 2, cy + CONT // 2)

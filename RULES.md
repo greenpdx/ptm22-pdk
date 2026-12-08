@@ -27,6 +27,10 @@ Grid 1 nm. Gate length 22, contacted gate pitch 128. Standard cells 11 tracks, 7
 | CO.5 | POLY CONT | 5 | poly enclosure of contact |
 | IM.1 | NIMP PIMP | 0 | n+ and p+ implants abut, never overlap |
 | IM.2 | NIMP DIFF | 20 | implant enclosure of diffusion |
+| LP.1 | LPDEV POLY | 40 | LPDEV enclosure of a gate under it |
+| LP.2 | LPDEV POLY | 0 | a gate is wholly under LPDEV or wholly out of it |
+| LP.3 | LPDEV | 300 | width |
+| LP.4 | LPDEV | 300 | spacing |
 
 ## Metals
 
@@ -64,6 +68,7 @@ Grid 1 nm. Gate length 22, contacted gate pitch 128. Standard cells 11 tracks, 7
 | PIMP | drawing | 4/0 |
 | POLY | drawing | 5/0 |
 | CONT | drawing | 6/0 |
+| LPDEV | drawing | 7/0 |
 | M1 | drawing | 10/0 |
 | M1 | pin | 10/2 |
 | M1 | label | 10/5 |

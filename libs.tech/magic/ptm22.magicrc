@@ -1,0 +1,7 @@
+# ptm22's .magicrc: LibreLane's Magic steps start from this. Made by tools/make.py.
+set PTM22_MAGIC [file dirname [file normalize [info script]]]
+tech load $PTM22_MAGIC/ptm22.tech
+if {[tech name] != "ptm22"} {quit -noprompt}
+source $PTM22_MAGIC/ptm22.tcl
+snap internal
+ext2spice scale off

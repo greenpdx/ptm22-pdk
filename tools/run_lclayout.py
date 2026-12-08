@@ -1,4 +1,5 @@
-"""lclayout, with its SMT placer started at a width of our choosing.
+"""lclayout, with the rails' edges kept clear of M2 (see rails_clear), and
+its SMT placer started at a width of our choosing.
 
 lclayout's SMT placer tries cell widths from the narrowest a cell could be,
 one column at a time, proving each too narrow before the next. For a
@@ -12,6 +13,8 @@ lclayout is run:
 import os
 import sys
 
+from lclayout import router
+from lclayout.layout.layers import l_metal2
 from lclayout.place import smt_placer
 from lclayout.standalone import main
 
@@ -34,6 +37,22 @@ def placed_from(self, transistors):
         else:
             smt_placer.logger.info(f"Placement of width {width} is impossible")
 
+
+graph_of = router.create_routing_graph_base_v2
+
+
+def rails_clear(xs, ys, tech):
+    """The routing graph without M2 on the rows at the rails' edges, so
+    without V1 there either. A power grid's via stack lands on a rail with
+    an M2 pad as wide as the rail: a cell's M2 on that row would be shorted
+    to it, and a V1 there sits too close to the stack's own cuts."""
+    graph = graph_of(xs, ys, tech)
+    rows = {min(ys), max(ys)}
+    graph.remove_nodes_from([n for n in graph if n[0] == l_metal2 and n[1][1] in rows])
+    return graph
+
+
+router.create_routing_graph_base_v2 = rails_clear
 
 if start:
     smt_placer.SMTPlacer.place = placed_from

@@ -1,5 +1,7 @@
 # ptm22's DRC deck, for KLayout. Made by tools/make.py from tools/rules.py.
 #   klayout -b -r ptm22.drc -rd input=<gds> -rd report=<lyrdb> [-rd top=<cell>]
+# (LibreLane's KLayout.DRC names the cell topcell.)
+$top ||= $topcell
 $top ? source($input, $top) : source($input)
 report("ptm22 DRC", $report)
 deep
@@ -10,6 +12,7 @@ nimp = input(3, 0)
 pimp = input(4, 0)
 poly = input(5, 0)
 cont = input(6, 0)
+lpdev = input(7, 0)
 m1 = input(10, 0) + input(10, 2)
 m2 = input(12, 0) + input(12, 2)
 m3 = input(14, 0) + input(14, 2)
@@ -42,6 +45,10 @@ pdiff.not(nwell).separation(nwell, 0.08).output("TP.1", "substrate tap to n-well
 diff.not(nimp + pimp).output("IM.0", "diffusion with no implant")
 (nimp & pimp).output("IM.1", "n+ and p+ implants overlap")
 poly.width(0.022).output("PO.1", "poly width < 22 nm (the gate length)")
+lpdev.enclosing(gate.inside(lpdev), 0.04).output("LP.1", "LPDEV enclosure of a gate < 40 nm")
+gate.interacting(lpdev).not_inside(lpdev).output("LP.2", "a gate partly under LPDEV")
+lpdev.width(0.3).output("LP.3", "LPDEV width < 300 nm")
+lpdev.space(0.3).output("LP.4", "LPDEV spacing < 300 nm")
 poly.space(0.04).output("PO.2", "poly spacing < 40 nm")
 poly.enclosing(gate, 0.03, projection).polygons.not(diff).output("PO.3", "poly past diffusion < 30 nm")
 poly.not(diff).edges.not(diff.edges).separation(diff.edges, 0.02, projection).output("PO.5", "poly to unrelated diffusion < 20 nm")

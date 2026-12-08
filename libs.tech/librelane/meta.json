@@ -1,0 +1,9 @@
+{
+ "version": 2,
+ "flow": "Classic",
+ "substituting_steps": {
+  "Magic.DRC": null,
+  "Checker.MagicDRC": null,
+  "OpenROAD.IRDropReport": null
+ }
+}

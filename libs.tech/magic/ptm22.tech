@@ -1,0 +1,495 @@
+# ptm22's Magic tech: a synthetic 22 nm process, which no fab makes.
+# Made by tools/make.py from tools/rules.py. Lengths in nm (one lambda).
+tech
+  format 35
+  ptm22
+end
+
+version
+  version 1
+  description "ptm22: synthetic 22 nm, for LibreLane (stream-out, LEF, LVS extraction)"
+end
+
+planes
+  nwell
+  diff
+  nimp
+  pimp
+  poly
+  cont
+  lpdev
+  metal1
+  metal2
+  metal3
+  metal4
+  metal5
+  metal6
+  metal7
+  metal8
+  comment
+end
+
+types
+  nwell nwell
+  diff diff
+  nimp nimp
+  pimp pimp
+  poly poly
+  cont cont
+  lpdev lpdev
+  metal1 m1,metal1
+  metal1 v1
+ -metal1 obsm1
+  metal2 m2,metal2
+  metal2 v2
+ -metal2 obsm2
+  metal3 m3,metal3
+  metal3 v3
+ -metal3 obsm3
+  metal4 m4,metal4
+  metal4 v4
+ -metal4 obsm4
+  metal5 m5,metal5
+  metal5 v5
+ -metal5 obsm5
+  metal6 m6,metal6
+  metal6 v6
+ -metal6 obsm6
+  metal7 m7,metal7
+  metal7 v7
+ -metal7 obsm7
+  metal8 m8,metal8
+ -metal8 obsm8
+  comment boundary
+end
+
+contact
+  v1 m1 m2
+  v2 m2 m3
+  v3 m3 m4
+  v4 m4 m5
+  v5 m5 m6
+  v6 m6 m7
+  v7 m7 m8
+  stackable
+end
+
+aliases
+  allm1 *m1
+  allm2 *m2
+  allm3 *m3
+  allm4 *m4
+  allm5 *m5
+  allm6 *m6
+  allm7 *m7
+  allm8 *m8
+end
+
+styles
+  styletype mos
+  nwell 12
+  diff 2
+  nimp 50
+  pimp 51
+  poly 1
+  cont 32
+  lpdev 52
+  m1 20
+  obsm1 20
+  v1 20 32
+  m2 21
+  obsm2 21
+  v2 21 32
+  m3 22
+  obsm3 22
+  v3 22 32
+  m4 23
+  obsm4 23
+  v4 23 32
+  m5 24
+  obsm5 24
+  v5 24 32
+  m6 25
+  obsm6 25
+  v6 25 32
+  m7 26
+  obsm7 26
+  v7 26 32
+  m8 27
+  obsm8 27
+  boundary 33
+end
+
+compose
+  paint m1 obsm1 m1
+  paint v1 obsm1 v1
+  paint m2 obsm2 m2
+  paint v1 obsm2 v1
+  paint v2 obsm2 v2
+  paint m3 obsm3 m3
+  paint v2 obsm3 v2
+  paint v3 obsm3 v3
+  paint m4 obsm4 m4
+  paint v3 obsm4 v3
+  paint v4 obsm4 v4
+  paint m5 obsm5 m5
+  paint v4 obsm5 v4
+  paint v5 obsm5 v5
+  paint m6 obsm6 m6
+  paint v5 obsm6 v5
+  paint v6 obsm6 v6
+  paint m7 obsm7 m7
+  paint v6 obsm7 v6
+  paint v7 obsm7 v7
+  paint m8 obsm8 m8
+  paint v7 obsm8 v7
+end
+
+connect
+  nwell nwell
+  diff diff
+  nimp nimp
+  pimp pimp
+  poly poly
+  cont cont
+  lpdev lpdev
+  allm1 allm1
+  allm2 allm2
+  allm3 allm3
+  allm4 allm4
+  allm5 allm5
+  allm6 allm6
+  allm7 allm7
+  allm8 allm8
+end
+
+cifoutput
+style gdsii
+ scalefactor 1 nanometers
+ options calma-permissive-labels
+ gridlimit 1
+
+ layer NWELL nwell
+  calma 1 0
+ layer DIFF diff
+  calma 2 0
+ layer NIMP nimp
+  calma 3 0
+ layer PIMP pimp
+  calma 4 0
+ layer POLY poly
+  calma 5 0
+ layer CONT cont
+  calma 6 0
+ layer LPDEV lpdev
+  calma 7 0
+ layer M1 allm1
+  calma 10 0
+ layer M1PIN
+  labels allm1 port
+  calma 10 2
+ layer M1TXT
+  labels allm1
+  calma 10 5
+ layer V1 v1
+  calma 11 0
+ layer M2 allm2
+  calma 12 0
+ layer M2PIN
+  labels allm2 port
+  calma 12 2
+ layer M2TXT
+  labels allm2
+  calma 12 5
+ layer V2 v2
+  calma 13 0
+ layer M3 allm3
+  calma 14 0
+ layer M3PIN
+  labels allm3 port
+  calma 14 2
+ layer M3TXT
+  labels allm3
+  calma 14 5
+ layer V3 v3
+  calma 15 0
+ layer M4 allm4
+  calma 16 0
+ layer M4PIN
+  labels allm4 port
+  calma 16 2
+ layer M4TXT
+  labels allm4
+  calma 16 5
+ layer V4 v4
+  calma 17 0
+ layer M5 allm5
+  calma 18 0
+ layer M5PIN
+  labels allm5 port
+  calma 18 2
+ layer M5TXT
+  labels allm5
+  calma 18 5
+ layer V5 v5
+  calma 19 0
+ layer M6 allm6
+  calma 20 0
+ layer M6PIN
+  labels allm6 port
+  calma 20 2
+ layer M6TXT
+  labels allm6
+  calma 20 5
+ layer V6 v6
+  calma 21 0
+ layer M7 allm7
+  calma 22 0
+ layer M7PIN
+  labels allm7 port
+  calma 22 2
+ layer M7TXT
+  labels allm7
+  calma 22 5
+ layer V7 v7
+  calma 23 0
+ layer M8 allm8
+  calma 24 0
+ layer M8PIN
+  labels allm8 port
+  calma 24 2
+ layer M8TXT
+  labels allm8
+  calma 24 5
+ templayer CELLBOUND
+  boundary
+ layer BOUNDARY boundary
+  or CELLBOUND
+  calma 100 0
+end
+
+cifinput
+style gdsii
+ scalefactor 1 nanometers
+ gridlimit 1
+ options ignore-unknown-layer-labels
+
+ layer nwell NWELL
+  labels NWELL
+ calma NWELL 1 0
+ layer diff DIFF
+  labels DIFF
+ calma DIFF 2 0
+ layer nimp NIMP
+  labels NIMP
+ calma NIMP 3 0
+ layer pimp PIMP
+  labels PIMP
+ calma PIMP 4 0
+ layer poly POLY
+  labels POLY
+ calma POLY 5 0
+ layer cont CONT
+  labels CONT
+ calma CONT 6 0
+ layer lpdev LPDEV
+  labels LPDEV
+ calma LPDEV 7 0
+ layer m1 M1,M1PIN,M1TXT
+  labels M1
+  labels M1PIN port
+  labels M1TXT text
+ calma M1 10 0
+ calma M1PIN 10 2
+ calma M1TXT 10 5
+ layer m2 M2,M2PIN,M2TXT
+  labels M2
+  labels M2PIN port
+  labels M2TXT text
+ calma M2 12 0
+ calma M2PIN 12 2
+ calma M2TXT 12 5
+ layer m3 M3,M3PIN,M3TXT
+  labels M3
+  labels M3PIN port
+  labels M3TXT text
+ calma M3 14 0
+ calma M3PIN 14 2
+ calma M3TXT 14 5
+ layer m4 M4,M4PIN,M4TXT
+  labels M4
+  labels M4PIN port
+  labels M4TXT text
+ calma M4 16 0
+ calma M4PIN 16 2
+ calma M4TXT 16 5
+ layer m5 M5,M5PIN,M5TXT
+  labels M5
+  labels M5PIN port
+  labels M5TXT text
+ calma M5 18 0
+ calma M5PIN 18 2
+ calma M5TXT 18 5
+ layer m6 M6,M6PIN,M6TXT
+  labels M6
+  labels M6PIN port
+  labels M6TXT text
+ calma M6 20 0
+ calma M6PIN 20 2
+ calma M6TXT 20 5
+ layer m7 M7,M7PIN,M7TXT
+  labels M7
+  labels M7PIN port
+  labels M7TXT text
+ calma M7 22 0
+ calma M7PIN 22 2
+ calma M7TXT 22 5
+ layer m8 M8,M8PIN,M8TXT
+  labels M8
+  labels M8PIN port
+  labels M8TXT text
+ calma M8 24 0
+ calma M8PIN 24 2
+ calma M8TXT 24 5
+ layer v1 V1
+ calma V1 11 0
+ layer v2 V2
+ calma V2 13 0
+ layer v3 V3
+ calma V3 15 0
+ layer v4 V4
+ calma V4 17 0
+ layer v5 V5
+ calma V5 19 0
+ layer v6 V6
+ calma V6 21 0
+ layer v7 V7
+ calma V7 23 0
+ layer boundary BOUNDARY
+ calma BOUNDARY 100 0
+end
+
+drc
+ style drc variants (fast),(full)
+
+ width allm1 32 "M1.W: M1 width < 32 nm"
+ spacing allm1 allm1 32 touching_ok "M1.S: M1 spacing < 32 nm"
+ width allm2 32 "M2.W: M2 width < 32 nm"
+ spacing allm2 allm2 32 touching_ok "M2.S: M2 spacing < 32 nm"
+ width allm3 32 "M3.W: M3 width < 32 nm"
+ spacing allm3 allm3 32 touching_ok "M3.S: M3 spacing < 32 nm"
+ width allm4 64 "M4.W: M4 width < 64 nm"
+ spacing allm4 allm4 64 touching_ok "M4.S: M4 spacing < 64 nm"
+ width allm5 64 "M5.W: M5 width < 64 nm"
+ spacing allm5 allm5 64 touching_ok "M5.S: M5 spacing < 64 nm"
+ width allm6 64 "M6.W: M6 width < 64 nm"
+ spacing allm6 allm6 64 touching_ok "M6.S: M6 spacing < 64 nm"
+ width allm7 360 "M7.W: M7 width < 360 nm"
+ spacing allm7 allm7 360 touching_ok "M7.S: M7 spacing < 360 nm"
+ width allm8 360 "M8.W: M8 width < 360 nm"
+ spacing allm8 allm8 360 touching_ok "M8.S: M8 spacing < 360 nm"
+ width v1 28 "V1.1: V1 width < 28 nm"
+ spacing v1 v1 36 touching_ok "V1.2: V1 spacing < 36 nm"
+ width v2 28 "V2.1: V2 width < 28 nm"
+ spacing v2 v2 36 touching_ok "V2.2: V2 spacing < 36 nm"
+ width v3 28 "V3.1: V3 width < 28 nm"
+ spacing v3 v3 36 touching_ok "V3.2: V3 spacing < 36 nm"
+ width v4 56 "V4.1: V4 width < 56 nm"
+ spacing v4 v4 72 touching_ok "V4.2: V4 spacing < 72 nm"
+ width v5 56 "V5.1: V5 width < 56 nm"
+ spacing v5 v5 72 touching_ok "V5.2: V5 spacing < 72 nm"
+ width v6 56 "V6.1: V6 width < 56 nm"
+ spacing v6 v6 72 touching_ok "V6.2: V6 spacing < 72 nm"
+ width v7 320 "V7.1: V7 width < 320 nm"
+ spacing v7 v7 400 touching_ok "V7.2: V7 spacing < 400 nm"
+end
+
+lef
+  masterslice nwell NWELL
+  masterslice diff DIFF
+  masterslice poly POLY
+  routing m1 M1
+  routing m2 M2
+  routing m3 M3
+  routing m4 M4
+  routing m5 M5
+  routing m6 M6
+  routing m7 M7
+  routing m8 M8
+  cut cont CONT
+  cut v1 V1
+  cut v2 V2
+  cut v3 V3
+  cut v4 V4
+  cut v5 V5
+  cut v6 V6
+  cut v7 V7
+  obs obsm1 M1
+  obs obsm2 M2
+  obs obsm3 M3
+  obs obsm4 M4
+  obs obsm5 M5
+  obs obsm6 M6
+  obs obsm7 M7
+  obs obsm8 M8
+  obs obsm1 V1
+  obs obsm2 V2
+  obs obsm3 V3
+  obs obsm4 V4
+  obs obsm5 V5
+  obs obsm6 V6
+  obs obsm7 V7
+end
+
+extract
+ style ngspice
+ cscale 1
+ lambda 0.1
+ units microns
+ step 10
+ sidehalo 1
+
+ planeorder nwell 0
+ planeorder diff 1
+ planeorder nimp 2
+ planeorder pimp 3
+ planeorder poly 4
+ planeorder cont 5
+ planeorder lpdev 6
+ planeorder metal1 7
+ planeorder metal2 8
+ planeorder metal3 9
+ planeorder metal4 10
+ planeorder metal5 11
+ planeorder metal6 12
+ planeorder metal7 13
+ planeorder metal8 14
+ planeorder comment 15
+ resist allm1/metal1 750
+ resist allm2/metal2 750
+ resist allm3/metal3 750
+ resist allm4/metal4 267
+ resist allm5/metal5 267
+ resist allm6/metal6 267
+ resist allm7/metal7 31
+ resist allm8/metal8 31
+ contact v1 15000
+ contact v2 15000
+ contact v3 12000
+ contact v4 5000
+ contact v5 5000
+ contact v6 4000
+ contact v7 500
+end
+
+wiring
+end
+
+router
+end
+
+plowing
+end
+
+plot
+end
