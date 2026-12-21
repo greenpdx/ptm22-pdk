@@ -1,0 +1,179 @@
+/* ptm22_otp_1024: 32 words of 32 antifuses, a word read at once, programmed a bit at a time from VQPS (tools/otp.py). ptm22, a predictive process that no fab makes.
+   An unprogrammed cell reads 0, a programmed one 1; the bit turns over at 1.28e+06 ohm (3.06e+04 ohm with MARGIN). A read takes 22 ns of the clock before the edge. No layout stands behind the area. */
+library (ptm22_otp_1024__tt_0p80v_25c) {
+  delay_model : table_lookup ;
+  technology (cmos) ;
+  time_unit : "1ns" ;
+  voltage_unit : "1V" ;
+  current_unit : "1mA" ;
+  pulling_resistance_unit : "1kohm" ;
+  leakage_power_unit : "1nW" ;
+  capacitive_load_unit (1, pf) ;
+  nom_process : 1 ;
+  nom_voltage : 0.8 ;
+  nom_temperature : 25 ;
+  voltage_map (VDD, 0.8) ;
+  voltage_map (VSS, 0) ;
+  input_threshold_pct_rise : 50 ;
+  input_threshold_pct_fall : 50 ;
+  output_threshold_pct_rise : 50 ;
+  output_threshold_pct_fall : 50 ;
+  slew_lower_threshold_pct_rise : 20 ;
+  slew_lower_threshold_pct_fall : 20 ;
+  slew_upper_threshold_pct_rise : 80 ;
+  slew_upper_threshold_pct_fall : 80 ;
+  slew_derate_from_library : 1 ;
+  operating_conditions (tt_0p80v_25c) {
+    process : 1 ;
+    voltage : 0.8 ;
+    temperature : 25 ;
+    tree_type : balanced_tree ;
+  }
+  default_operating_conditions : tt_0p80v_25c ;
+  type (bus_5) {
+    base_type : array ;
+    data_type : bit ;
+    bit_width : 5 ;
+    bit_from : 4 ;
+    bit_to : 0 ;
+    downto : true ;
+  }
+  type (bus_32) {
+    base_type : array ;
+    data_type : bit ;
+    bit_width : 32 ;
+    bit_from : 31 ;
+    bit_to : 0 ;
+    downto : true ;
+  }
+  cell (ptm22_otp_1024) {
+    area : 96328.286 ;
+    interface_timing : true ;
+    dont_use : true ;
+    dont_touch : true ;
+    cell_leakage_power : 0.0000 ;
+    pg_pin (VDD) { voltage_name : VDD ; pg_type : primary_power ; }
+    pg_pin (VSS) { voltage_name : VSS ; pg_type : primary_ground ; }
+    pin (CLK) {
+      direction : input ;
+      capacitance : 0.011360 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      clock : true ;
+      minimum_period : 22.2152 ;
+    }
+    bus (ADDR) {
+      bus_type : bus_5 ;
+      direction : input ;
+      capacitance : 0.000220 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (scalar) { values ("0.215190") ; }
+        fall_constraint (scalar) { values ("0.215190") ; }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (scalar) { values ("0.145918") ; }
+        fall_constraint (scalar) { values ("0.145918") ; }
+      }
+    }
+    bus (BIT) {
+      bus_type : bus_5 ;
+      direction : input ;
+      capacitance : 0.000220 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (scalar) { values ("0.215190") ; }
+        fall_constraint (scalar) { values ("0.215190") ; }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (scalar) { values ("0.145918") ; }
+        fall_constraint (scalar) { values ("0.145918") ; }
+      }
+    }
+    pin (SENSE) {
+      direction : input ;
+      capacitance : 0.000220 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (scalar) { values ("0.215190") ; }
+        fall_constraint (scalar) { values ("0.215190") ; }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (scalar) { values ("0.145918") ; }
+        fall_constraint (scalar) { values ("0.145918") ; }
+      }
+    }
+    pin (MARGIN) {
+      direction : input ;
+      capacitance : 0.000220 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (scalar) { values ("0.215190") ; }
+        fall_constraint (scalar) { values ("0.215190") ; }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (scalar) { values ("0.145918") ; }
+        fall_constraint (scalar) { values ("0.145918") ; }
+      }
+    }
+    pin (PROG) {
+      direction : input ;
+      capacitance : 0.000220 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : setup_rising ;
+        rise_constraint (scalar) { values ("0.215190") ; }
+        fall_constraint (scalar) { values ("0.215190") ; }
+      }
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : hold_rising ;
+        rise_constraint (scalar) { values ("0.145918") ; }
+        fall_constraint (scalar) { values ("0.145918") ; }
+      }
+    }
+    bus (DATA) {
+      bus_type : bus_32 ;
+      direction : output ;
+      max_capacitance : 0.007483 ;
+      related_power_pin : "VDD" ;
+      related_ground_pin : "VSS" ;
+      timing () {
+        related_pin : "CLK" ;
+        timing_type : rising_edge ;
+        timing_sense : non_unate ;
+        cell_rise (scalar) { values ("0.074287") ; }
+        rise_transition (scalar) { values ("0.049651") ; }
+        cell_fall (scalar) { values ("0.074287") ; }
+        fall_transition (scalar) { values ("0.049651") ; }
+      }
+    }
+    pin (VQPS) {
+      direction : input ;
+      capacitance : 0 ;
+      /* the program supply, 3.3 V only while programming, else ground: a wide wire, not a signal */
+    }
+  }
+}
