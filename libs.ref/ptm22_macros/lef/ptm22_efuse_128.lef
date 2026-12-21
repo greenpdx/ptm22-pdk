@@ -1,0 +1,137 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+MACRO ptm22_efuse_128
+  CLASS BLOCK ;
+  FOREIGN ptm22_efuse_128 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 160.256 BY 160.512 ;
+  SYMMETRY X Y ;
+  PIN CLK
+    DIRECTION INPUT ;
+    USE CLOCK ;
+    PORT
+      LAYER M2 ;
+        RECT 0.24 0 0.272 0.2 ;
+    END
+  END CLK
+  PIN ADDR[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.496 0 0.528 0.2 ;
+    END
+  END ADDR[0]
+  PIN ADDR[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.752 0 0.784 0.2 ;
+    END
+  END ADDR[1]
+  PIN ADDR[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.008 0 1.04 0.2 ;
+    END
+  END ADDR[2]
+  PIN ADDR[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.264 0 1.296 0.2 ;
+    END
+  END ADDR[3]
+  PIN ADDR[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.52 0 1.552 0.2 ;
+    END
+  END ADDR[4]
+  PIN ADDR[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.776 0 1.808 0.2 ;
+    END
+  END ADDR[5]
+  PIN ADDR[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.032 0 2.064 0.2 ;
+    END
+  END ADDR[6]
+  PIN SENSE
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.288 0 2.32 0.2 ;
+    END
+  END SENSE
+  PIN PROG
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.544 0 2.576 0.2 ;
+    END
+  END PROG
+  PIN BIT
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.24 160.312 0.272 160.512 ;
+    END
+  END BIT
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER M5 ;
+        RECT 0.128 0.576 160.128 0.832 ;
+    END
+  END VSS
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER M5 ;
+        RECT 0.128 159.68 160.128 159.936 ;
+    END
+  END VDD
+  PIN VQPS
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 0.128 79.68 160.128 80.704 ;
+    END
+  END VQPS
+  OBS
+    LAYER M1 ;
+      RECT 0 0.552 160.256 159.96 ;
+    LAYER M2 ;
+      RECT 0 0.552 160.256 159.96 ;
+    LAYER M3 ;
+      RECT 0 0.552 160.256 159.96 ;
+    LAYER M4 ;
+      RECT 0 0.552 160.256 159.96 ;
+    LAYER M1 ;
+      RECT 0 0 160.256 160.512 ;
+  END
+END ptm22_efuse_128
+
+END LIBRARY

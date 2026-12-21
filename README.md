@@ -79,6 +79,71 @@ reads (GDS, LEF, a Verilog model and blackbox, Liberty in the three corners).
 The macros' views are in `libs.ref/ptm22_sram/`. The commands in
 [Making the memories](#making-the-memories) make them again.
 
+## The macros (ptm22_macros)
+
+Three non-volatile macros for a chip's identity, keys, trim and settings. None has a layout:
+they are abstracts (LEF, a GDS of the outline and pins, a Verilog model and blackbox,
+Liberty in the three corners) whose circuits ngspice has checked around an assumed storage
+element, with their sizes taken from their devices' area. Where the circuit sees more than
+VDD it is built from PTM's 22 nm low-power device drawn 150 nm, the stand-in for a 1.8 V
+device. A tool each: `tools/efuse.py`, `tools/otp.py`, `tools/reram.py`.
+
+| | `ptm22_efuse_128` | `ptm22_otp_1024` | `ptm22_reram_1024x32` / `_2048x32` |
+| --- | --- | --- | --- |
+| What | 128 bits blown once, one at a time, with 1.8 V | 32 words of 32 antifuse bits, programmed one bit at a time with 3.3 V | 1024 (or 2048) words of 32 bits, written word by word and read on 1.8 V |
+| Element | a polysilicon fuse, 100 ohm intact, 10 kohm or more blown | a thin-oxide capacitor, breaking down at 2.2 V to 10 kohm | a resistive element, 10 kohm set, 300 kohm reset, switching at 0.80 V (SET) and 1.35 V (RESET) |
+| Size | 160.3 x 160.5 um | 310.3 x 310.5 um | 315.3 x 315.4 um (2048: 437.0 x 436.5) |
+| Pins | CLK, ADDR[6:0], SENSE, PROG, BIT; VQPS, VDD, VSS | CLK, ADDR[4:0], BIT[4:0], SENSE, MARGIN, PROG, DATA[31:0]; VQPS, VDD, VSS | CLK, EN, WE, A[9:0], DIN[31:0], DOUT[31:0], RDY; VPP, VDD, VSS |
+| Supply for the element | VQPS, 1.8 V while programming, else ground (a signal pin) | VQPS, 3.3 V while programming, else ground (a signal pin) | VPP, 1.8 V, at least 1.764 V to write (a signal pin) |
+| Programming, tt | 15.1 mA through the fuse, 2.6 x what blows it; 5 us | 3.3 V on the oxide, 1.5 x its breakdown; 100 us a bit, 0.3 mA once broken down | 0.96 V across a reset element (SET needs 0.80), 1.68 V across a set one (RESET needs 1.35); 200 ns pulses |
+| Programming, ss to ff | 7.5 mA (1.3 x) to 19.5 mA (3.4 x) | 2.97 V (1.35 x) to 3.63 V (1.65 x); 0.1 to 0.36 mA | 0.87 to 1.21 V for SET, its compliance 101 to 213 uA; 1.43 to 1.95 V for RESET |
+| Reading, tt | the sense amplifier turns over at 1021 ohm, 981 to 1049 with mismatch | at 1.3 Mohm (0.94 to 2.1 with mismatch), 31 kohm with MARGIN | at 51.5 kohm, 47 to 55 with mismatch |
+| Reading, ss to ff | 1063 ohm (917 to 1184) to 1007 ohm (994 to 1021) | 1.5 Mohm (1.0 to 3.6) to 0.92 Mohm (0.76 to 3.6) | 51.8 kohm (47 to 56) to 51.1 kohm (47 to 54) |
+| Clocks | the bit addressed is read in the cycle after SENSE; PROG held P_BLOW_CLKS edges (200) | the word is read in the cycle after SENSE; PROG held P_PROG_CLKS edges (4012) | a read takes P_RD_CLKS (2), a write P_WR_CLKS (92, 2.3 us); RDY marks the last |
+| Clock to output | 3.2 ns (BIT, from SENSE's edge) | 0.07 to 0.18 ns (DATA, registered) | 0.07 to 0.18 ns (DOUT, registered) |
+
+- **eFuse.** The fuse's neck is drawn to blow at 5.8 mA; a 1.8 V program transistor and a
+  cascode put 15 mA through it, and nothing on the core side sees more than VDD. The
+  reader is a latch over the fuse's bit line and a reference of 1 kohm, decided within one
+  clock. With VQPS at ground nothing can blow.
+- **OTP.** Every device that sees 3.3 V is a stack of two 1.8 V ones around a rail at
+  VQPS / 2, so no device sees more than 1.98 V in the steady states (programming, after
+  breakdown, idle); the checks `program`, `shift`, `grounded` say so for each corner.
+  While a word is programmed the other 31 bits of the word are inhibited with their bit
+  lines at VDD (`disturb`). A read is a current comparison through a clamp against a
+  reference cell: 1 Mohm plain, 30 kohm with MARGIN, which tells a weakly programmed cell
+  (100 kohm) from a good one. The read decides in 12 ns; the Liberty gives CLK a minimum
+  period of 22 ns.
+- **ReRAM.** A 1T1R cell: the element from the bit line to one 3 um NMOS select to the
+  source line, with the word line swinging 0 to VPP and nothing boosted, so no device can see
+  more than the supply. In series with an element, one write polarity leaves the select's
+  source at ground (common source, the whole supply as gate drive) and the other at the
+  element's node (a follower, gate drive less a body-biased threshold). This macro gives the
+  common-source polarity to RESET, which wants current, and the follower to SET, which wants
+  its current limited, since a filament must form into a compliance and a follower is one. So
+  RESET drives the bit line to VPP and SET the source line, and the macro asks for an element
+  that switches at 1.35 V and 0.80 V, each 0.05 V inside what the worst corner delivers. A
+  write reads the word, SETs the bits going up and RESETs those going down, reads to verify,
+  and repeats up to four times; `write` counts the clocks that takes from the checks'
+  switching times and sets P_WR_CLKS. The read clamps the bit line near 0.1 V, so a high
+  element sits at 0.19 V at most, and decides against a 50 kohm reference. A stuck cell
+  (plusarg `+reram_stuck=<cell>`) keeps its value; the model's `+reram=<file>` loads an image.
+  **Writes need VPP at 1.764 V or more** (1.8 V less 2 %, a regulated write rail): at 1.62 V
+  the slow corners leave a low element 1.3 V and it would not reset. Reads and every
+  device-stress check hold over the supply's whole 1.62 to 1.98 V range.
+  Two earlier builds of this macro are worth knowing about, both recorded in the tool's
+  docstring. A 2T1R cell with a 20 um PMOS beside the NMOS met a 1.4 V SET in the follower
+  polarity, but 32,768 of them made the macro 837.8 um square, 0.70 mm2, as large as the whole
+  chip. A charge pump feeding a boosted word line rail then collapsed in the ss corner, where
+  its level shifter is slower than the clock driving it. Swapping which operation gets the
+  follower removed the need for either.
+
+The storage elements themselves are assumptions: BSIM has no fuse, breakdown or resistive
+switching (see [Not yet](#not-yet)). The numbers above are in `build/efuse/efuse.json`,
+`build/otp/otp.json` and `build/reram/reram.json`, with the circuits' sizes and every corner;
+`tools/otp.py` and `tools/reram.py` say in their docstrings where they departed from the
+plan and why. The commands in [Making the macros](#making-the-macros) make the views again.
+
 ## Getting the transistor models
 
 The PTM model cards are not in this repository: PTM publishes them without terms for
@@ -119,6 +184,8 @@ python3 tools/make.py
 | `libs.ref/ptm22_sc/gds/ptm22_sc.gds`, `lef/ptm22_sc.lef` | the cells' layouts and LEF abstracts | `layout_cells.py`, `draw_physical.py`, `collect_layouts.py` |
 | `libs.ref/ptm22_sc/lib/ptm22_sc__<corner>.lib` | Liberty timing and power: `tt_0p80v_25c`, `ss_0p72v_100c`, `ff_0p88v_m40c` | `liberty.py` |
 | `libs.ref/ptm22_sram/gds`, `lef`, `verilog`, `lib` | the two SRAM macros: layout, LEF abstract, Verilog model and blackbox, Liberty in the three corners | the `sram_*.py` tools, copied from `build/sram/macro/` |
+| `libs.ref/ptm22_macros/lef`, `gds`, `verilog`, `lib` | the eFuse, OTP and ReRAM macros: LEF abstract, a GDS of the outline and pins, Verilog model and blackbox, Liberty in the three corners (no layout: see [The macros](#the-macros-ptm22_macros)) | `efuse.py`, `otp.py`, `reram.py` with `macro_views.py` |
+| `build/efuse/efuse.json`, `build/otp/otp.json`, `build/reram/reram.json` | every number the macros' checks measured, which their views are made from | the same tools |
 | `models/inv_fo4.sp` | an FO4 inverter chain, to try the models | hand |
 
 To make the rule-derived files again after changing `rules.py` or `cells.py`:
@@ -198,6 +265,22 @@ The two-port macro (128 rows of 128 cells):
 Both generators take the rows and cells per row as arguments. Only the sizes above have
 been taken through every step.
 
+## Making the macros
+
+Each tool simulates its circuits in ngspice (`EFUSE_JOBS` jobs at once, 16 by default; the
+checks of all three macros share it), writes what it measured to `build/<macro>/<macro>.json`, and
+refuses to make the views unless every check passed. `SAMPLES` in each tool (`OTP_SAMPLES`,
+`RERAM_SAMPLES`) is the Monte Carlo's sense amplifiers.
+
+| Command | Makes |
+| --- | --- |
+| `python3 tools/efuse.py` | the eFuse's checks: `program`, `sense`, `shift`, `grounded` |
+| `python3 tools/efuse.py views` | `ptm22_efuse_128` in `libs.ref/ptm22_macros/` |
+| `python3 tools/otp.py` | the OTP's checks: `program`, `shift`, `grounded`, `disturb`, `sense` (any subset as arguments) |
+| `python3 tools/otp.py views` | `ptm22_otp_1024` |
+| `python3 tools/reram.py` | the ReRAM's checks: `set`, `reset`, `shift`, `disturb`, `sense`, then `write`, which sets P_WR_CLKS from the others; with `RERAM_WORDS=2048` the double macro (same bit lines, twice the columns, an 8:1 mux) |
+| `python3 tools/reram.py views` | `ptm22_reram_1024x32` (`RERAM_WORDS=2048`: `ptm22_reram_2048x32`) |
+
 ### OpenRCX's rules
 
 OpenRCX makes its rules from wire patterns it draws itself and a SPEF saying what each
@@ -223,6 +306,7 @@ openroad -exit tools/rcx/rules.tcl
 | `python3 tools/check_fo4.py` | an inverter's FO4 delay from the Liberty against ngspice, in each corner |
 | `python3 tools/check_sta.py` | OpenSTA reads each corner's Liberty without a warning, and times a small design Yosys maps onto it |
 | `openroad -exit tools/rcx/check.tcl`, then `python3 tools/check_rcx.py` | OpenRCX extracts its own calibration patterns with the rules within 5 % of the field solver |
+| `python3 tools/check_otp_views.py`, `python3 tools/check_reram_views.py` | the OTP's and the ReRAM's views: the model in Icarus Verilog with its plusargs (loaded words, a weak or stuck cell, programming or writing and reading back, the request timing), the blackbox parsed, Yosys keeping the macro as a cell, OpenSTA timing a wrapper with each corner's Liberty, KLayout reading the LEF with the tech LEF, the blackbox's pins all in the LEF, the GDS the LEF's size with every pin shape and label |
 
 ## Not yet
 
@@ -245,6 +329,50 @@ openroad -exit tools/rcx/rules.tcl
 - **Crossing layers as plates:** the rules take the layer over or under a wire as a solid plate, so
   capacitance to crossing wires is an upper bound. A wire beside one of another layer (OpenRCX's
   diagonal patterns) and a lone wire come out up to half low in OpenRCX's own check.
+- **The macros have no layout.** The eFuse, OTP and ReRAM are abstracts: their sizes are their
+  devices' area over a fill factor, and nothing was drawn or extracted. The LEF and GDS hold
+  the outline, the pins and the obstructions only.
+- **The storage elements are not simulated.** BSIM has no fuse, no oxide breakdown and no
+  resistive switching. The fuse's blow current, the antifuse's breakdown voltage and the
+  ReRAM's SET and RESET points are assumptions written in the tools' docstrings, taken from
+  published devices; the circuits around them are what ngspice checks.
+- **No thick-oxide device.** PTM's 22 nm low-power card drawn 150 nm stands in for a 1.8 V
+  device wherever the macros see 1.8 or 3.3 V. Its 1.4 nm gate oxide tunnels: an inhibited
+  OTP cell's node is clamped by it (`tools/otp.py` says what that costs), and a real process's
+  thick-oxide devices would replace it. Its drain junction also leaks 4.9 uA/um at tt and
+  31.9 uA/um at ff, which is not physical for a 150 nm device: two in series leak exactly as
+  much as one, the signature of a junction rather than a channel. So any node these macros
+  hold at 1.8 V above an off device draws microamps, which is why a ReRAM row driver draws
+  24 to 267 uA while it sits still, and why its level shifter's high output settles a few
+  hundred mV under the rail. The figure is reported, not designed around;
+  `runlogs/p3/probe_leak.py` measures it.
+- **The OTP's stacked drivers** keep every device within 1.98 V in their steady states, but a
+  cascode whose gate sits at VQPS / 2 sees up to 2.7 V for a few nanoseconds while the program
+  line moves. A real design biases the cascode gates dynamically.
+- **No supply rules for the macros' VQPS and VPP.** The rules say nothing about 3.3 V or 1.8 V
+  wiring; the macros' supply pins are M5 lines like VDD's. Neither is a power pin in the chip: both
+  are signal pins driven from a chip input, VQPS from a pad while programming and grounded
+  otherwise, VPP from a regulated 1.8 V rail. They are signals so that the power grid cannot tie
+  them to the 0.8 V VDD, which would leave a ReRAM that can never write, and the cost is that the
+  timing flow checks them as logic nets: see the next item.
+- **The ReRAM's VPP is reported as a slew and capacitance violation.** The macro's VPP pin is 5 pF,
+  which no standard cell can drive, and no buffer tree can help because the load is a single sink
+  pin and buffering only divides a load across several. The net is therefore left alone
+  (`RSZ_DONT_TOUCH_LIST` in `build/chip_32k/mk_config.py`, not the SDC, since `set_dont_touch` is
+  not an OpenSTA command), so the chip input drives the macro pin directly, which is what a rail
+  should look like. OpenSTA cannot be told to skip the two checks: a limit on a pin is refused
+  outright, and a looser limit on a port is ignored because the tightest limit wins.
+  `set_disable_timing` on the macro pin removes the third. So the run reports one max slew and one
+  max capacitance violation on `i_VPP` and they are expected.
+- **One hold path in the enrollment block does not close.** Up to three adjacent bit pairs of
+  `r_Key`, the 256 bit key shifter in `RV_ENROLL.v`, miss hold by 4 to 40 ps depending on the
+  corner. The cause is clock skew with almost no common path: two flops 9 um apart straddle the
+  centre of the placeable region, which is where the clock tree's first bisection falls, so they are
+  served by opposite halves of it and the 5 % derate on 0.68 ns of insertion delay is not cancelled.
+  It is not the hold repair margin, the buffer budget, setup, or placement; each was measured and
+  ruled out. A hold violation is a functional risk that clocking slower does not remove, and
+  `r_Key` turns only during boot enrollment. The full measurements, what was ruled out and what
+  would fix it are in `runlogs/p3/hold_u_enr.md`.
 
 ## License
 

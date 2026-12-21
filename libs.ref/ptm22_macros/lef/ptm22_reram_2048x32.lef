@@ -1,0 +1,681 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+MACRO ptm22_reram_2048x32
+  CLASS BLOCK ;
+  FOREIGN ptm22_reram_2048x32 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 436.992 BY 436.48 ;
+  SYMMETRY X Y ;
+  PIN CLK
+    DIRECTION INPUT ;
+    USE CLOCK ;
+    PORT
+      LAYER M2 ;
+        RECT 0.24 0 0.272 0.2 ;
+    END
+  END CLK
+  PIN EN
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.496 0 0.528 0.2 ;
+    END
+  END EN
+  PIN WE
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.752 0 0.784 0.2 ;
+    END
+  END WE
+  PIN A[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.008 0 1.04 0.2 ;
+    END
+  END A[0]
+  PIN A[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.264 0 1.296 0.2 ;
+    END
+  END A[1]
+  PIN A[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.52 0 1.552 0.2 ;
+    END
+  END A[2]
+  PIN A[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.776 0 1.808 0.2 ;
+    END
+  END A[3]
+  PIN A[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.032 0 2.064 0.2 ;
+    END
+  END A[4]
+  PIN A[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.288 0 2.32 0.2 ;
+    END
+  END A[5]
+  PIN A[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.544 0 2.576 0.2 ;
+    END
+  END A[6]
+  PIN A[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.8 0 2.832 0.2 ;
+    END
+  END A[7]
+  PIN A[8]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 3.056 0 3.088 0.2 ;
+    END
+  END A[8]
+  PIN A[9]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 3.312 0 3.344 0.2 ;
+    END
+  END A[9]
+  PIN A[10]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 3.568 0 3.6 0.2 ;
+    END
+  END A[10]
+  PIN DIN[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 3.824 0 3.856 0.2 ;
+    END
+  END DIN[0]
+  PIN DIN[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 4.08 0 4.112 0.2 ;
+    END
+  END DIN[1]
+  PIN DIN[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 4.336 0 4.368 0.2 ;
+    END
+  END DIN[2]
+  PIN DIN[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 4.592 0 4.624 0.2 ;
+    END
+  END DIN[3]
+  PIN DIN[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 4.848 0 4.88 0.2 ;
+    END
+  END DIN[4]
+  PIN DIN[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 5.104 0 5.136 0.2 ;
+    END
+  END DIN[5]
+  PIN DIN[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 5.36 0 5.392 0.2 ;
+    END
+  END DIN[6]
+  PIN DIN[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 5.616 0 5.648 0.2 ;
+    END
+  END DIN[7]
+  PIN DIN[8]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 5.872 0 5.904 0.2 ;
+    END
+  END DIN[8]
+  PIN DIN[9]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 6.128 0 6.16 0.2 ;
+    END
+  END DIN[9]
+  PIN DIN[10]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 6.384 0 6.416 0.2 ;
+    END
+  END DIN[10]
+  PIN DIN[11]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 6.64 0 6.672 0.2 ;
+    END
+  END DIN[11]
+  PIN DIN[12]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 6.896 0 6.928 0.2 ;
+    END
+  END DIN[12]
+  PIN DIN[13]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 7.152 0 7.184 0.2 ;
+    END
+  END DIN[13]
+  PIN DIN[14]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 7.408 0 7.44 0.2 ;
+    END
+  END DIN[14]
+  PIN DIN[15]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 7.664 0 7.696 0.2 ;
+    END
+  END DIN[15]
+  PIN DIN[16]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 7.92 0 7.952 0.2 ;
+    END
+  END DIN[16]
+  PIN DIN[17]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 8.176 0 8.208 0.2 ;
+    END
+  END DIN[17]
+  PIN DIN[18]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 8.432 0 8.464 0.2 ;
+    END
+  END DIN[18]
+  PIN DIN[19]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 8.688 0 8.72 0.2 ;
+    END
+  END DIN[19]
+  PIN DIN[20]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 8.944 0 8.976 0.2 ;
+    END
+  END DIN[20]
+  PIN DIN[21]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 9.2 0 9.232 0.2 ;
+    END
+  END DIN[21]
+  PIN DIN[22]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 9.456 0 9.488 0.2 ;
+    END
+  END DIN[22]
+  PIN DIN[23]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 9.712 0 9.744 0.2 ;
+    END
+  END DIN[23]
+  PIN DIN[24]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 9.968 0 10 0.2 ;
+    END
+  END DIN[24]
+  PIN DIN[25]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 10.224 0 10.256 0.2 ;
+    END
+  END DIN[25]
+  PIN DIN[26]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 10.48 0 10.512 0.2 ;
+    END
+  END DIN[26]
+  PIN DIN[27]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 10.736 0 10.768 0.2 ;
+    END
+  END DIN[27]
+  PIN DIN[28]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 10.992 0 11.024 0.2 ;
+    END
+  END DIN[28]
+  PIN DIN[29]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 11.248 0 11.28 0.2 ;
+    END
+  END DIN[29]
+  PIN DIN[30]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 11.504 0 11.536 0.2 ;
+    END
+  END DIN[30]
+  PIN DIN[31]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 11.76 0 11.792 0.2 ;
+    END
+  END DIN[31]
+  PIN DOUT[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.24 436.28 0.272 436.48 ;
+    END
+  END DOUT[0]
+  PIN DOUT[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.496 436.28 0.528 436.48 ;
+    END
+  END DOUT[1]
+  PIN DOUT[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 0.752 436.28 0.784 436.48 ;
+    END
+  END DOUT[2]
+  PIN DOUT[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.008 436.28 1.04 436.48 ;
+    END
+  END DOUT[3]
+  PIN DOUT[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.264 436.28 1.296 436.48 ;
+    END
+  END DOUT[4]
+  PIN DOUT[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.52 436.28 1.552 436.48 ;
+    END
+  END DOUT[5]
+  PIN DOUT[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.776 436.28 1.808 436.48 ;
+    END
+  END DOUT[6]
+  PIN DOUT[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.032 436.28 2.064 436.48 ;
+    END
+  END DOUT[7]
+  PIN DOUT[8]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.288 436.28 2.32 436.48 ;
+    END
+  END DOUT[8]
+  PIN DOUT[9]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.544 436.28 2.576 436.48 ;
+    END
+  END DOUT[9]
+  PIN DOUT[10]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 2.8 436.28 2.832 436.48 ;
+    END
+  END DOUT[10]
+  PIN DOUT[11]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 3.056 436.28 3.088 436.48 ;
+    END
+  END DOUT[11]
+  PIN DOUT[12]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 3.312 436.28 3.344 436.48 ;
+    END
+  END DOUT[12]
+  PIN DOUT[13]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 3.568 436.28 3.6 436.48 ;
+    END
+  END DOUT[13]
+  PIN DOUT[14]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 3.824 436.28 3.856 436.48 ;
+    END
+  END DOUT[14]
+  PIN DOUT[15]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 4.08 436.28 4.112 436.48 ;
+    END
+  END DOUT[15]
+  PIN DOUT[16]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 4.336 436.28 4.368 436.48 ;
+    END
+  END DOUT[16]
+  PIN DOUT[17]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 4.592 436.28 4.624 436.48 ;
+    END
+  END DOUT[17]
+  PIN DOUT[18]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 4.848 436.28 4.88 436.48 ;
+    END
+  END DOUT[18]
+  PIN DOUT[19]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 5.104 436.28 5.136 436.48 ;
+    END
+  END DOUT[19]
+  PIN DOUT[20]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 5.36 436.28 5.392 436.48 ;
+    END
+  END DOUT[20]
+  PIN DOUT[21]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 5.616 436.28 5.648 436.48 ;
+    END
+  END DOUT[21]
+  PIN DOUT[22]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 5.872 436.28 5.904 436.48 ;
+    END
+  END DOUT[22]
+  PIN DOUT[23]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 6.128 436.28 6.16 436.48 ;
+    END
+  END DOUT[23]
+  PIN DOUT[24]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 6.384 436.28 6.416 436.48 ;
+    END
+  END DOUT[24]
+  PIN DOUT[25]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 6.64 436.28 6.672 436.48 ;
+    END
+  END DOUT[25]
+  PIN DOUT[26]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 6.896 436.28 6.928 436.48 ;
+    END
+  END DOUT[26]
+  PIN DOUT[27]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 7.152 436.28 7.184 436.48 ;
+    END
+  END DOUT[27]
+  PIN DOUT[28]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 7.408 436.28 7.44 436.48 ;
+    END
+  END DOUT[28]
+  PIN DOUT[29]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 7.664 436.28 7.696 436.48 ;
+    END
+  END DOUT[29]
+  PIN DOUT[30]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 7.92 436.28 7.952 436.48 ;
+    END
+  END DOUT[30]
+  PIN DOUT[31]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 8.176 436.28 8.208 436.48 ;
+    END
+  END DOUT[31]
+  PIN RDY
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 8.432 436.28 8.464 436.48 ;
+    END
+  END RDY
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER M5 ;
+        RECT 0.128 0.576 436.864 0.832 ;
+    END
+  END VSS
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER M5 ;
+        RECT 0.128 435.648 436.864 435.904 ;
+    END
+  END VDD
+  PIN VPP
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M5 ;
+        RECT 0.128 217.664 436.864 218.688 ;
+    END
+  END VPP
+  OBS
+    LAYER M1 ;
+      RECT 0 0.552 436.992 435.928 ;
+    LAYER M2 ;
+      RECT 0 0.552 436.992 435.928 ;
+    LAYER M3 ;
+      RECT 0 0.552 436.992 435.928 ;
+    LAYER M4 ;
+      RECT 0 0.552 436.992 435.928 ;
+    LAYER M1 ;
+      RECT 0 0 436.992 436.48 ;
+  END
+END ptm22_reram_2048x32
+
+END LIBRARY
