@@ -6,7 +6,7 @@ Everything else is made here from one file of rules: layers, design rules, stack
 DRC and LVS decks, a standard-cell library and its timing in three corners, and a generator
 of SRAM macros.
 
-Its 7 nm sibling, [7nm-pdk](https://github.com/greenpdx/7nm-pdk), has the same 54 cells on a
+Its 7 nm sibling, [7nm-pdk](https://github.com/greenpdx/7nm-pdk), has the same cells (54 of the 56) on a
 gate-all-around nanosheet process built from the physics up: FO4 3.1 ps against 7.4 ps here.
 
 ## The process in brief
@@ -33,7 +33,7 @@ The full tables are in [RULES.md](RULES.md).
 
 | Kind | Cells |
 | --- | --- |
-| Inverters, buffers | inv 1/2/4/8, buf 1/2/4/8, clkbuf 1/4 |
+| Inverters, buffers | inv 1/2/4/8, buf 1/2/4/8, clkbuf 1/4/8, dly (a hold-repair delay of 123 ps at tt) |
 | One stage | nand2 1/2, nand3, nand4, nor2 1/2, nor3, nor4, aoi21, aoi22, aoi211, aoi221, aoi222, oai21, oai22, oai211 |
 | Two stages | and2 1/2, and3, and4, or2 1/2, or3, or4, xor2, xnor2, mux2, mux4 |
 | Arithmetic | ha (half adder), fa (mirror full adder) |
@@ -179,7 +179,7 @@ python3 tools/make.py
 | `libs.tech/librelane/` | LibreLane's PDK config, the cell library's config and tracks, `meta.json`, the flow's steps this PDK leaves out, and `defaults.json`, design settings sized for these cells (the hold margin, the clock tree's sink groups) | `make.py` |
 | `libs.tech/openrcx/ptm22.rules` | OpenRCX's rules: capacitance of each metal over, under and between the others, for a routed design's extraction and final timing; `stack.json`, the metals they are made from | `make.py`, `rcx_reference.py`, OpenRCX |
 | `libs.tech/creda/ptm22.stack` | a 3D layer stack for viewers | `make.py` |
-| `libs.ref/ptm22_sc/spice/ptm22_sc.spice` | the 54 cells as transistor netlists | `cells.py` |
+| `libs.ref/ptm22_sc/spice/ptm22_sc.spice` | the 56 cells as transistor netlists | `cells.py` |
 | `libs.ref/ptm22_sc/cells.json` | each cell's pins, kind and function | `cells.py` |
 | `libs.ref/ptm22_sc/gds/ptm22_sc.gds`, `lef/ptm22_sc.lef` | the cells' layouts and LEF abstracts | `layout_cells.py`, `draw_physical.py`, `collect_layouts.py` |
 | `libs.ref/ptm22_sc/lib/ptm22_sc__<corner>.lib` | Liberty timing and power: `tt_0p80v_25c`, `ss_0p72v_100c`, `ff_0p88v_m40c` | `liberty.py` |

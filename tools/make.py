@@ -928,9 +928,13 @@ def librelane():
         "set ::env(OUTPUT_CAP_LOAD) 5",
         "set ::env(MAX_TRANSITION_CONSTRAINT) 0.2",
         "set ::env(MAX_CAPACITANCE_CONSTRAINT) 0.05",
-        f'set ::env(CTS_ROOT_BUFFER) "{cell("clkbuf_4")}"',
-        # clkbuf_4 alone: a tree with clkbuf_1 in it is twice as slow.
-        f'set ::env(CTS_CLK_BUFFERS) "{cell("clkbuf_4")}"',
+        f'set ::env(CTS_ROOT_BUFFER) "{cell("clkbuf_8")}"',
+        # clkbuf_4 and _8; not clkbuf_1, a tree with it in is twice as slow.
+        # With clkbuf_4 alone the tree covers distance in chains of one
+        # fanout and cannot upsize a loaded stage, and the load differences
+        # become skew: RV_CHIP's reg tree was 34 buffers deep with 60 to
+        # 200 ps between same-depth branches.
+        f'set ::env(CTS_CLK_BUFFERS) "{cell("clkbuf_4")} {cell("clkbuf_8")}"',
         f'set ::env(CELL_PAD_EXCLUDE) "{cell("tap*")} {cell("decap*")} {cell("fill*")}"',
         "set ::env(GPL_CELL_PADDING) 0",
         "set ::env(DPL_CELL_PADDING) 0",
@@ -938,8 +942,11 @@ def librelane():
         f'set ::env(PNR_EXCLUDED_CELL_FILE) "{root}/libs.tech/librelane/{SCL}/pnr_exclude.cells"',
     ]
     write(f"libs.tech/librelane/{SCL}/config.tcl", "\n".join(out) + "\n")
-    # Synthesis never picks the physical cells; placement may use every cell.
-    physical = ["tapvpwrvgnd_1", "fill_1", "fill_2", "fill_4", "fill_8", "decap_4", "decap_8", "diode_2"]
+    # Synthesis never picks the physical cells, nor dly_1: its function is
+    # buf_1's, and mapping to a cell made of series resistance would hand
+    # synthesis a buffer a hundred times too slow. The repair passes keep
+    # it: repair_timing -hold picks the slowest buffer the library offers.
+    physical = ["tapvpwrvgnd_1", "fill_1", "fill_2", "fill_4", "fill_8", "decap_4", "decap_8", "diode_2", "dly_1"]
     write(f"libs.tech/librelane/{SCL}/synth_exclude.cells", "\n".join(cell(c) for c in physical) + "\n")
     write(f"libs.tech/librelane/{SCL}/pnr_exclude.cells", "")
     # The flow's steps this PDK has no files for yet, taken out (or one put

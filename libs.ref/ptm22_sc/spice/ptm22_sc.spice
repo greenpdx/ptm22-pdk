@@ -109,6 +109,56 @@ M8 X an VDD VDD ptm22_pfet w=136n l=22n
 M9 X an VDD VDD ptm22_pfet w=136n l=22n
 .ends ptm22_sc__clkbuf_4
 
+.subckt ptm22_sc__clkbuf_8 A X VDD VSS
+M1 an A VSS VSS ptm22_nfet w=90n l=22n
+M2 an A VSS VSS ptm22_nfet w=90n l=22n
+M3 an A VDD VDD ptm22_pfet w=136n l=22n
+M4 an A VDD VDD ptm22_pfet w=136n l=22n
+M5 X an VSS VSS ptm22_nfet w=120n l=22n
+M6 X an VSS VSS ptm22_nfet w=120n l=22n
+M7 X an VSS VSS ptm22_nfet w=120n l=22n
+M8 X an VSS VSS ptm22_nfet w=120n l=22n
+M9 X an VSS VSS ptm22_nfet w=120n l=22n
+M10 X an VSS VSS ptm22_nfet w=120n l=22n
+M11 X an VDD VDD ptm22_pfet w=136n l=22n
+M12 X an VDD VDD ptm22_pfet w=136n l=22n
+M13 X an VDD VDD ptm22_pfet w=136n l=22n
+M14 X an VDD VDD ptm22_pfet w=136n l=22n
+M15 X an VDD VDD ptm22_pfet w=136n l=22n
+M16 X an VDD VDD ptm22_pfet w=136n l=22n
+M17 X an VDD VDD ptm22_pfet w=136n l=22n
+M18 X an VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__clkbuf_8
+
+.subckt ptm22_sc__dly_1 A X VDD VSS
+M1 d1 A n1 VDD ptm22_pfet w=136n l=22n
+M2 d1 A n4 VSS ptm22_nfet w=90n l=22n
+M3 n1 A n2 VDD ptm22_pfet w=136n l=22n
+M4 n4 A n5 VSS ptm22_nfet w=90n l=22n
+M5 n2 A n3 VDD ptm22_pfet w=136n l=22n
+M6 n5 A n6 VSS ptm22_nfet w=90n l=22n
+M7 n3 A VDD VDD ptm22_pfet w=136n l=22n
+M8 n6 A VSS VSS ptm22_nfet w=90n l=22n
+M9 d2 d1 n7 VDD ptm22_pfet w=136n l=22n
+M10 d2 d1 n10 VSS ptm22_nfet w=90n l=22n
+M11 n7 d1 n8 VDD ptm22_pfet w=136n l=22n
+M12 n10 d1 n11 VSS ptm22_nfet w=90n l=22n
+M13 n8 d1 n9 VDD ptm22_pfet w=136n l=22n
+M14 n11 d1 n12 VSS ptm22_nfet w=90n l=22n
+M15 n9 d1 VDD VDD ptm22_pfet w=136n l=22n
+M16 n12 d1 VSS VSS ptm22_nfet w=90n l=22n
+M17 d3 d2 n13 VDD ptm22_pfet w=136n l=22n
+M18 d3 d2 n16 VSS ptm22_nfet w=90n l=22n
+M19 n13 d2 n14 VDD ptm22_pfet w=136n l=22n
+M20 n16 d2 n17 VSS ptm22_nfet w=90n l=22n
+M21 n14 d2 n15 VDD ptm22_pfet w=136n l=22n
+M22 n17 d2 n18 VSS ptm22_nfet w=90n l=22n
+M23 n15 d2 VDD VDD ptm22_pfet w=136n l=22n
+M24 n18 d2 VSS VSS ptm22_nfet w=90n l=22n
+M25 X d3 VSS VSS ptm22_nfet w=90n l=22n
+M26 X d3 VDD VDD ptm22_pfet w=136n l=22n
+.ends ptm22_sc__dly_1
+
 .subckt ptm22_sc__nand2_1 A B Y VDD VSS
 M1 Y A n1 VSS ptm22_nfet w=136n l=22n
 M2 n1 B VSS VSS ptm22_nfet w=136n l=22n
