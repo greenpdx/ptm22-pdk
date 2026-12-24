@@ -114,10 +114,29 @@ def build():
         c = comb(f"buf_{x}", ["A"], ["X"], {"X": "A"})
         c.inv("A", "an", max(1, x // 4) if x > 2 else 1)
         c.inv("an", "X", x)
-    for x in (1, 4):
+    for x in (1, 4, 8):
         c = comb(f"clkbuf_{x}", ["A"], ["X"], {"X": "A"})
-        c.inv("A", "an", 1)
+        c.inv("A", "an", max(1, x // 4) if x > 2 else 1)
         c.inv("an", "X", x)
+
+    # A delay cell, for repairing hold: three starved inverters, each a
+    # stack of four a side on one gate (the series resistance is the delay;
+    # unit widths, bypassing network()'s widening of stacks), and a unit
+    # inverter to drive the output. Into a unit gate load: 123 ps at tt,
+    # 52 ps at ff, 376 ps at ss, with the output edge the inverter's.
+    c = comb("dly_1", ["A"], ["X"], {"X": "A"})
+
+    def starved(cell, a, y, stack):
+        pn = [y] + [cell.node() for _ in range(stack - 1)] + ["VDD"]
+        nn = [y] + [cell.node() for _ in range(stack - 1)] + ["VSS"]
+        for k in range(stack):
+            cell.fet("p", pn[k], a, pn[k + 1], R.WP)
+            cell.fet("n", nn[k], a, nn[k + 1], R.WN)
+
+    starved(c, "A", "d1", 4)
+    starved(c, "d1", "d2", 4)
+    starved(c, "d2", "d3", 4)
+    c.inv("d3", "X", 1)
 
     # One-stage gates: NAND, NOR, AOI, OAI.
     one = {

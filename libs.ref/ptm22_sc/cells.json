@@ -129,6 +129,32 @@
   },
   "devices": 9
  },
+ "ptm22_sc__clkbuf_8": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 18
+ },
+ "ptm22_sc__dly_1": {
+  "kind": "comb",
+  "inputs": [
+   "A"
+  ],
+  "outputs": [
+   "X"
+  ],
+  "function": {
+   "X": "A"
+  },
+  "devices": 26
+ },
  "ptm22_sc__nand2_1": {
   "kind": "comb",
   "inputs": [

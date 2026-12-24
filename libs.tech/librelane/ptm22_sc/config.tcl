@@ -12,8 +12,8 @@ set ::env(SYNTH_TIELO_CELL) "ptm22_sc__tielo_1/LO"
 set ::env(OUTPUT_CAP_LOAD) 5
 set ::env(MAX_TRANSITION_CONSTRAINT) 0.2
 set ::env(MAX_CAPACITANCE_CONSTRAINT) 0.05
-set ::env(CTS_ROOT_BUFFER) "ptm22_sc__clkbuf_4"
-set ::env(CTS_CLK_BUFFERS) "ptm22_sc__clkbuf_4"
+set ::env(CTS_ROOT_BUFFER) "ptm22_sc__clkbuf_8"
+set ::env(CTS_CLK_BUFFERS) "ptm22_sc__clkbuf_4 ptm22_sc__clkbuf_8"
 set ::env(CELL_PAD_EXCLUDE) "ptm22_sc__tap* ptm22_sc__decap* ptm22_sc__fill*"
 set ::env(GPL_CELL_PADDING) 0
 set ::env(DPL_CELL_PADDING) 0
